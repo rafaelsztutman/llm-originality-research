@@ -141,3 +141,34 @@ batch and follows the Claude study's T2 design.
   At p of 0.05 or more, say “not shown to differ”.
 
 Everything else stands. Score once after all 112 slots finish, then stop at C.
+
+## 21 December 2026 — checkpoint D follow-up, decided after scoring the batch
+
+The user requested this follow-up after the results at C were known. Beat the drafts
+gave 26 of 28 originals against 10 of 28 for medium plain, with mean output of
+9,229.964 against 3,456.714 tokens including drafts. The question is whether the
+difference persists when a plain request is allowed more reasoning. G3 is secondary,
+uncorrected and selected after seeing those results.
+
+Use `gpt-6.2-astra` and the identical plain prompt. In batch task order (queens,
+no3line, addchain, spread, heilbronn, snake, divchain), run four high then four
+xhigh replies per task, 56 slots. Keep the same isolation, log, privacy, claim,
+failure and retry rules, including the 3,600-second batch timeout. Check both
+efforts offline. Write `results/gpt-6.2-astra-follow.jsonl`. Stop and report as
+soon as recorded output for all follow-up attempts exceeds 1,500,000 tokens.
+
+After completion, match by mean recorded output per slot, reasoning included,
+before judging any new reply. Choose high if its mean reaches 9,230, otherwise
+choose xhigh. If neither reaches 9,230, explicitly report unequal tokens. Report
+both means even if the chosen arm exceeds the target. As at C, count final slot
+records in arm means and report missing usage and superseded attempts separately.
+
+Use the existing checkers to recover only the comparison values of the eight
+plain batch replies per task. Score originality only for new replies against
+those values. Reuse C's beat counts in task order (4, 3, 4, 4, 4, 3, 4 out of
+four each). Never rerun or rescore the batch or write to its score file.
+For G3 subtract the matched arm's original share from beat's per task, then
+report the mean, exact two-sided sign-flip p and individual 95% interval by
+the same inversion as at C. At p of 0.05 or more say “not shown to differ”.
+Describe the remaining arm without a test. Score once into
+`results/gpt-6.2-astra-follow-score.txt`, commit locally and stop at D.

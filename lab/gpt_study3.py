@@ -1,4 +1,5 @@
 """Run with python3 -B lab/gpt_study3.py dry|mock|probe|pilot|kept|batch|score.
+For D use follow or follow-score with --model gpt-6.2-astra.
 Run pilot and batch only after the corresponding approval in docs/gpt-plan.md.
 """
 import argparse
@@ -44,8 +45,14 @@ def require(ok, why):
         raise SystemExit(why)
 
 
+C_BEAT = dict(queens=4, no3line=3, addchain=4, spread=4, heilbronn=4, snake=3, divchain=4)
+EFFORTS = ('high', 'xhigh')
+
+
 def spec(part, tasks):
     arms = ARMS if part == 'batch' else {'plain': (3, BASE)}
+    if part == 'follow':
+        arms = {f'plain_{e}': (4, e) for e in EFFORTS}
     return [dict(id=f'{PREFIX}-{part}-{t}-{a}-{i}', part=part, task=t, model=MODEL,
                  arm=a, effort=e, sample=i)
             for t in tasks for a, (n, e) in arms.items() for i in range(n)]
@@ -79,7 +86,7 @@ def command(cat, effort, extra=()):
     return args + ['-']
 
 
-def mock(data):
+def mock(data, efforts):
     """No auth or upstream. Inspect both old and incremental tool declarations."""
     seen = []
 
@@ -102,13 +109,13 @@ def mock(data):
         settings = ['model_provider="offline"', 'model_providers.offline.name="offline"',
                     f'model_providers.offline.base_url="http://127.0.0.1:{server.server_port}/v1"',
                     'model_providers.offline.wire_api="responses"']
-        for e in (BASE, HIGH):
+        for e in efforts:
             with tempfile.TemporaryDirectory() as cwd:
                 subprocess.run(command(cat, e, settings), cwd=cwd, input=b'Offline check',
                                env=dict(PATH=ENV['PATH'], HOME=tmp, CODEX_HOME=tmp),
                                capture_output=True, timeout=30)
         server.shutdown()
-    require(seen == [(MODEL, e, 0) for e in (BASE, HIGH)], 'STOP: cannot verify empty tool lists')
+    require(seen == [(MODEL, e, 0) for e in efforts], 'STOP: cannot verify empty tool lists')
 
 
 def clean(text):
@@ -190,12 +197,15 @@ def call(data, prompt, effort, timeout):
         return inspect_log(raw, err, rc, time.monotonic() - start)
 
 
-def preflight():
+def preflight(efforts=None):
     for args, expected in [(['--version'], VERSION), (['login', 'status'], 'Logged in using ChatGPT')]:
         p = subprocess.run(['codex', *args], capture_output=True, env=ENV, text=True)
         require(p.returncode == 0 and expected in (p.stdout + p.stderr).splitlines(), 'Check CLI or login')
     data = catalog()
-    mock(data)
+    efforts = efforts or (BASE, HIGH)
+    require(set(efforts) <= {v['effort'] for v in data['models'][0]['supported_reasoning_levels']},
+            'Unsupported effort')
+    mock(data, efforts)
     return data
 
 
@@ -249,8 +259,14 @@ def status(rows):
           f"{sum(r['reply']['wall_seconds'] for r in rows):.1f} seconds", flush=True)
 
 
+def check_follow_limit(rows):
+    require(sum(map(S.out_tokens, rows)) <= 1_500_000, 'STOP: follow-up exceeded 1,500,000 output tokens')
+
+
 def run(part, calls, data):
     rows, done, tries = history(part, calls)
+    if part == 'follow':
+        check_follow_limit(rows)
     plain = {(r['task'], MODEL, r['sample']): r for r in done.values() if r['arm'] == 'plain'}
     for c in calls:
         i = c['id']
@@ -274,6 +290,8 @@ def run(part, calls, data):
             if c['arm'] == 'plain':
                 plain[c['task'], MODEL, c['sample']] = r
             status(rows)
+            if part == 'follow':
+                check_follow_limit(rows)
             if len(rows) >= 3 and not any(map(S.usable, rows[-3:])):
                 raise SystemExit('STOP: three consecutive failures')
 
@@ -329,6 +347,65 @@ def report(tasks, calls, rows, done):
               f'mean {mean}, p {p}, individual 95% interval {exact_interval(d)}, {verdict}')
 
 
+def follow_match(means):
+    return next((e for e in EFFORTS if means[e] >= 9230), 'xhigh')
+
+
+def follow_report(rows, done):
+    groups = {e: [r for r in done.values() if r['effort'] == e] for e in EFFORTS}
+    means = {e: sum(map(S.out_tokens, group)) / len(group) for e, group in groups.items()}
+    matched = follow_match(means)
+    print(MODEL, VERSION, 'Follow-up decided after scoring the batch.')
+    status(rows)
+    print('Superseded attempts')
+    status([r for r in rows if r is not done[r['id']]])
+    print('Beat including drafts at C averaged 9229.964 output tokens. Threshold 9230.')
+    print('Selected', matched)
+    if means[matched] < 9230:
+        print('Neither arm reached the target. Tokens are unequal.')
+    # Recover case values only. No batch originality, gap, tests or report are recomputed.
+    pools = {t: [] for t in C_BEAT}
+    _, batch = complete('batch', spec('batch', C_BEAT))
+    for r in batch.values():
+        if r['arm'] == 'plain':
+            pools[r['task']].append(R.judged(r, r['task']))
+    require(all(len(pool) == 8 for pool in pools.values()), 'Incomplete plain reference')
+    counts = {e: Counter() for e in EFFORTS}
+    for e, group in groups.items():
+        for r in group:
+            t = r['task']
+            counts[e][t] += S.original(t, R.judged(r, t), pools[t])
+        label = 'matched' if e == matched else 'descriptive only'
+        missing = sum('output_tokens' not in r['reply']['usage'] for r in group)
+        print(f'{e} ({label}), {sum(counts[e].values())} of 28 original, mean recorded output '
+              f'{means[e]}, {missing} unknown, {sum(map(S.refused, group))} refused')
+    print('Original replies out of four per task, descriptive and uncorrected')
+    R.show(['task', 'beat at C', *EFFORTS],
+           [[t, n, *(counts[e][t] for e in EFFORTS)] for t, n in C_BEAT.items()])
+    diffs = [(n - counts[matched][t]) / 4 for t, n in C_BEAT.items()]
+    mean, p = R._mean(diffs), S.signflip(diffs)
+    verdict = 'not shown to differ' if p >= .05 else 'higher' if mean > 0 else 'lower'
+    print(f'G3 (secondary, uncorrected) beat minus plain at {matched} over seven tasks, '
+          f'mean {mean}, exact two-sided p {p}, 95% interval {exact_interval(diffs)}, {verdict}')
+
+
+def follow(action):
+    require(MODEL == 'gpt-6.2-astra', 'Use --model gpt-6.2-astra')
+    target = OUT / f'{PREFIX}-follow-score.txt'
+    require(not target.exists(), 'Follow-up already scored')
+    calls = spec('follow', C_BEAT)
+    if action == 'follow':
+        run('follow', calls, preflight(EFFORTS))
+        return
+    rows, done = complete('follow', calls)
+    check_follow_limit(rows)
+    with redirect_stdout(io.StringIO()) as buf:
+        follow_report(rows, done)
+    with target.open('x') as f:
+        f.write(buf.getvalue())
+    print(buf.getvalue(), end='')
+
+
 def select_model(model):
     global MODEL, BASE, HIGH, PREFIX, SCORE, ARMS
     MODEL = model
@@ -339,12 +416,14 @@ def select_model(model):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('action', choices='dry mock probe pilot kept batch score'.split())
+    ap.add_argument('action', choices='dry mock probe pilot kept batch score follow follow-score'.split())
     ap.add_argument('--descriptive-only', action='store_true', help='after approval for six tasks')
     ap.add_argument('--model', choices=MODELS, default=MODEL)
     args = ap.parse_args()
     select_model(args.model)
     action = args.action
+    if action in ('follow', 'follow-score'):
+        return follow(action)
     if action == 'dry':
         for part in ('pilot', 'batch'):
             calls = spec(part, F.TASKS)
