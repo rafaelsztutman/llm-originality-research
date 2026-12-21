@@ -96,3 +96,28 @@ and no study outcome was known. Two changes apply before the first pilot call.
    prompt to be recorded. Also check individual prompt lines to cover all drafts
    beyond the last three claims. On a difference, stop before writing the record
    and report the call ID without exposing any reply text.
+
+## 21 December 2026 — second pilot, before any call on the next model
+
+At checkpoint B only the first pilot's plain-reply scores were known. No mechanism
+had been run on any OpenAI model. The reason for this change, as reported at the
+decision, was that plain replies on `gpt-6.3-astra` reached the best known value on
+9 of 12 tasks, leaving too little room for improvement. Only three tasks passed.
+No batch runs on that model. Leave its pilot untouched and do not rescore it.
+
+Use `gpt-6.2-astra`, the next visible entry by catalogue priority after
+`gpt-6.3-astra`. This uses catalogue order as the tier indicator. Its default
+effort is `low` and the next level is `medium`. Set both explicitly in their
+respective arms. The runner's plain_high label denotes the raised arm, now medium.
+
+The user approved this second pilot. Repeat the offline checks at both efforts
+and a clean throwaway call before collecting 36 fresh plain replies at low effort,
+three for every task. Use the same runner with `--model gpt-6.2-astra` and write
+only to `results/gpt-6.2-astra-pilot.jsonl` for this pilot. All isolation, event,
+privacy, claim preservation, failure and timing rules stand. Apply the same keep
+rule and 50,000 output token limit to this model alone after all slots finish.
+
+Stop at B2 in every case. Below six tasks, no batch. With six, ask whether to run
+a descriptive batch only, without confirming tests. With seven or more, report
+kept tasks and the batch estimate and await approval. The estimate, arms, counts,
+scoring and planned tests remain unchanged apart from the effort levels above.

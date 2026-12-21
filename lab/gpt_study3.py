@@ -23,9 +23,11 @@ import study3report as R
 from study3extra import kind
 from study3follow import exact_interval
 
+MODELS = {'gpt-6.3-astra': ('medium', 'high', 'gpt'),
+          'gpt-6.2-astra': ('low', 'medium', 'gpt-6.2-astra')}
 MODEL = 'gpt-6.3-astra'
 VERSION = 'codex-cli 0.171.0-alpha.13.2'
-BASE, HIGH = 'medium', 'high'
+BASE, HIGH, PREFIX = MODELS[MODEL]
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'results'
 SCORE = OUT / 'gpt-score.txt'
@@ -44,16 +46,20 @@ def require(ok, why):
 
 def spec(part, tasks):
     arms = ARMS if part == 'batch' else {'plain': (3, BASE)}
-    return [dict(id=f'gpt-{part}-{t}-{a}-{i}', part=part, task=t, model=MODEL,
+    return [dict(id=f'{PREFIX}-{part}-{t}-{a}-{i}', part=part, task=t, model=MODEL,
                  arm=a, effort=e, sample=i)
             for t in tasks for a, (n, e) in arms.items() for i in range(n)]
 
 
 def catalog():
     models = json.loads((HOME / 'models_cache.json').read_text())['models']
-    m = min((m for m in models if m['visibility'] == 'list'), key=lambda m: m['priority'])
+    visible = sorted((m for m in models if m['visibility'] == 'list'), key=lambda m: m['priority'])
+    rank = list(MODELS).index(MODEL)
+    require([m['slug'] for m in visible[:rank + 1]] == list(MODELS)[:rank + 1], 'Catalogue changed')
+    m = visible[rank]
+    levels = [x['effort'] for x in m['supported_reasoning_levels']]
     require(m['slug'] == MODEL and m['default_reasoning_level'] == BASE and
-            HIGH in {x['effort'] for x in m['supported_reasoning_levels']}, 'Catalogue changed')
+            BASE in levels and levels[levels.index(BASE) + 1:][:1] == [HIGH], 'Catalogue changed')
     m.update(multi_agent_version=None, shell_type='disabled', apply_patch_tool_type=None,
              experimental_supported_tools=[], node_repl_disabled=True, tool_mode='direct',
              supports_search_tool=False)
@@ -194,7 +200,7 @@ def preflight():
 
 
 def path(part):
-    return OUT / f'gpt-{part}.jsonl'
+    return OUT / f'{PREFIX}-{part}.jsonl'
 
 
 def history(part, calls):
@@ -304,27 +310,37 @@ def report(tasks, calls, rows, done):
     print('* Recorded tokens only. Means with unknown usage are lower bounds.')
     high = sum(figures[t]['plain_high']['tokens_d'] for t in tasks)
     if high:
-        print('Beat / high recorded output ratio', sum(figures[t]['beat']['tokens_d'] for t in tasks) / high)
+        print('Beat / raised recorded output ratio', sum(figures[t]['beat']['tokens_d'] for t in tasks) / high)
     ds = [[figures[t]['beat']['original'] - figures[t][a]['original'] for t in tasks]
           for a in ('plain', 'plain_high')]
     if len(tasks) == 6:
         print('Six tasks, descriptive only. No confirming tests.')
-        print('Beat minus plain and beat minus high means', *map(R._mean, ds))
+        print('Beat minus plain and beat minus raised means', *map(R._mean, ds))
         return
     ps = list(map(S.signflip, ds))
     for j, (d, p, adj) in enumerate(zip(ds, ps, S.holm(ps)), 1):
         mean = R._mean(d)
         verdict = ('confirmed' if adj < .05 and mean > 0 else 'not shown to improve') if j == 1 else (
             'not shown to differ' if adj >= .05 else 'higher' if mean > 0 else 'lower')
-        print(f'G{j} beat minus {"plain" if j == 1 else "high"} over {len(tasks)} tasks, '
+        print(f'G{j} beat minus {"plain" if j == 1 else HIGH} over {len(tasks)} tasks, '
               f'mean {mean}, p {p}, Holm {adj}, individual 95% interval {exact_interval(d)}, {verdict}')
+
+
+def select_model(model):
+    global MODEL, BASE, HIGH, PREFIX, SCORE, ARMS
+    MODEL = model
+    BASE, HIGH, PREFIX = MODELS[model]
+    SCORE = OUT / f'{PREFIX}-score.txt'
+    ARMS = {'plain': (8, BASE), 'plain_high': (4, HIGH), 'beat': (4, BASE)}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('action', choices='dry mock probe pilot kept batch score'.split())
     ap.add_argument('--descriptive-only', action='store_true', help='after approval for six tasks')
+    ap.add_argument('--model', choices=MODELS, default=MODEL)
     args = ap.parse_args()
+    select_model(args.model)
     action = args.action
     if action == 'dry':
         for part in ('pilot', 'batch'):
