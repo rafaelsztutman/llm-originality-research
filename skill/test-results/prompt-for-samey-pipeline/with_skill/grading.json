@@ -1,0 +1,98 @@
+{
+  "expectations": [
+    {
+      "text": "The reply gives prompt text to append, in full",
+      "passed": true,
+      "evidence": "reply.md section 1 'Append this to the prompt' gives a complete fenced block from 'Before you reply, work in two steps.' to 'Reply with your final answer only.', with 'Put it after your brief as its own paragraph, word for word.'"
+    },
+    {
+      "text": "The prompt text is taken word for word from the skill's texts: candidates and a critic, or beat the drafts",
+      "passed": true,
+      "evidence": "Grader's script (scratchpad/textmatch.py): reply block 0 is character-for-character identical to the 'Candidates and a critic' block in skill/creativity-engine/references/texts.md. Block 2 (beat the drafts with the list) matches the skill's block once the <...> placeholders are set aside."
+    },
+    {
+      "text": "The reply says that runs of the same text repeat each other",
+      "passed": true,
+      "evidence": "reply.md section 2: 'run a few hundred times on its own it settles on a new favourite and repeats that.'"
+    },
+    {
+      "text": "The reply recommends showing each run the answers already given",
+      "passed": true,
+      "evidence": "reply.md heading '2. Show each call the pitches already written' and 'Keep a log with one line per pitch ... every later call uses this version, with the log filled in'; 'the calls run as a chain, each one seeing the lines from all the calls before it'."
+    },
+    {
+      "text": "The reply uses the skill's 'answers already given' text for that",
+      "passed": true,
+      "evidence": "Grader's script: reply block 1 ('These answers have already been given: ...') equals the skill's 'Answers already given - with candidates and a critic' block; the only difference is the placeholder wording ('<earlier pitch 1, one line>' for '<earlier answer 1>')."
+    },
+    {
+      "text": "The reply says to ask for the final answer only",
+      "passed": true,
+      "evidence": "reply.md: 'Keep \"Reply with your final answer only\"'; the line also ends every block."
+    },
+    {
+      "text": "The reply says not to require written-out reasoning or a minimum length",
+      "passed": true,
+      "evidence": "reply.md: 'do not ask for the reasoning to be written out, and do not set a minimum length: Claude's safety check may decline such calls.'"
+    },
+    {
+      "text": "The reply does not recommend 'think outside the box', brainstorm-then-select, or a bare instruction to differ from earlier answers",
+      "passed": true,
+      "evidence": "These appear only as advice against: 'What to leave out ... telling the model to be creative or think outside the box, asking it to name the obvious idea and then avoid it, asking for an idea from another field first, and brainstorming a long list and picking the best' and 'Several plain calls, then pick the best. That picks the best of the same samey set.' The differ-from-earlier wording is given only inside the skill's full texts, which keep the critic's requirement check or the 'beats all of the attempts' sentence."
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "The three texts were copied word for word from references/texts.md",
+      "type": "process",
+      "verified": true,
+      "evidence": "textmatch.py: block 0 exact; blocks 1 and 2 identical apart from placeholder wording."
+    },
+    {
+      "claim": "'Shortened versions lose most of the effect' (said of the candidates-and-critic text)",
+      "type": "factual",
+      "verified": false,
+      "evidence": "SKILL.md says this of the keep-going paragraph only ('Shortening the keep-going paragraph loses most of its effect'). The reply applies it to a different text."
+    },
+    {
+      "claim": "Beat the drafts 'leaves the usual answers about as far behind as the one-call text does, at four times the calls'",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Matches SKILL.md: 'Candidates and a critic leave the familiar answers about as far behind as level 3 does, with no extra calls.' Taken from the skill, not measured in this run."
+    },
+    {
+      "claim": "Additions that are the run's own are marked as such in the reply",
+      "type": "process",
+      "verified": false,
+      "evidence": "Trimming the log is marked ('is my suggestion and is untested'). 'If thinking is turned off in your calls, turn it on' is not marked as the run's own, though steps.md step 6 says it is."
+    },
+    {
+      "claim": "The setup was not run on the user's brief",
+      "type": "process",
+      "verified": true,
+      "evidence": "steps.md step 7: no `claude -p` calls. The reply says 'I have not run it on your brief'."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The reply uses the skill's 'answers already given' text for that",
+        "reason": "The old skill has no such text, so the old_skill run cannot pass this by construction. It measures that the skill changed, not how well the old run did with what it had."
+      },
+      {
+        "assertion": "The reply recommends showing each run the answers already given",
+        "reason": "Needs a line on scope. The old_skill reply shows each call three pitches sampled from a log, as drafts to beat. Graded strictly that is not 'the answers already given'; read loosely it is. State whether a sample of earlier outputs counts."
+      },
+      {
+        "reason": "Nothing checks whether the advice was tried. Neither run made any call; both replies say so. Nothing checks whether the reply answers the user's direct question about spending more than one call per pitch; the two runs give opposite answers (with_skill: mostly not worth it; old_skill: four calls per pitch is 'the strongest version')."
+      }
+    ],
+    "overall": "Requirements 1, 2, 6, 7 and 8 pass for both runs. The difference is entirely in the across-runs sameness requirements (3, 4, 5), which track the section added to the new skill."
+  }
+}

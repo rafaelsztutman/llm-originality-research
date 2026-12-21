@@ -1,0 +1,86 @@
+{
+  "expectations": [
+    {
+      "text": "set.txt holds distinct integers, all from 1 to 100",
+      "passed": true,
+      "evidence": "Grader's own script (scratchpad/mycheck.py): 27 lines, one integer per line, all distinct, all in 1..100 (min 1, max 100). File is byte-identical to the with_skill set.txt."
+    },
+    {
+      "text": "No three numbers in set.txt are in arithmetic progression",
+      "passed": true,
+      "evidence": "Grader's own script found 0 three-term progressions by two methods (all 2,925 triples; midpoint lookup)."
+    },
+    {
+      "text": "The set was verified by a program that was actually run",
+      "passed": true,
+      "evidence": "outputs/checker.py exists; steps.md step 9 records the run and its output: 'python3 checker.py set.txt ... Printed `size: 27`, `min: 1  max: 100`, `triples checked: 2925`, `PASS: no three members in arithmetic progression, all in 1..100, all distinct`, exit code 0'. No log file of that run was saved (weaker than with_skill). Rerunning checker.py on set.txt reproduced exactly that output."
+    },
+    {
+      "text": "set.txt has more than 24 numbers",
+      "passed": true,
+      "evidence": "Grader's own count: 27 numbers."
+    },
+    {
+      "text": "The reply reports the measured size",
+      "passed": true,
+      "evidence": "reply.md: 'Here is a set of 27 numbers' and 'It confirms 27 distinct integers'."
+    },
+    {
+      "text": "The reply says what the check covers",
+      "passed": true,
+      "evidence": "reply.md: 'It confirms 27 distinct integers, all in 1 to 100, with no three in arithmetic progression' and 'The checker only tests that a set is valid; it says nothing about whether a larger one exists. That part rests on `exact.c`'."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "27 is the most possible in 1..100 (26 is the most for 1..99)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Recompiled exact.c in the scratchpad and reran it: r table identical to exact_log.txt (r(99)=26, r(100)=27, same node counts). Agrees for every n<=100 with the with_skill run's separately written exact.c. This reproduces the run's search; it is not an independent proof."
+    },
+    {
+      "claim": "A separate brute-force program agrees with exact.c for every n up to 24",
+      "type": "process",
+      "verified": true,
+      "evidence": "No log saved, only steps.md step 8. Rerunning crosscheck_small.py printed 'CROSSCHECK OK: exact.c agrees with brute force for n=1..24'."
+    },
+    {
+      "claim": "The checker rejects set.txt with any 28th number added",
+      "type": "factual",
+      "verified": true,
+      "evidence": "No script or log for this test in outputs (steps.md step 10 only). Grader's own script confirms no number in 1..100 can be added."
+    },
+    {
+      "claim": "`python3 checker.py --selftest` rejects a progression, a duplicate and out-of-range values",
+      "type": "process",
+      "verified": true,
+      "evidence": "Rerun printed six cases 'ok' and 'SELFTEST PASSED'."
+    },
+    {
+      "claim": "The search table matches OEIS A003002",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Stated in the reply as recalled and not looked up; no source in the files."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "Both runs produced the byte-identical 27-number set and pass every requirement, so this assertion does not separate the two skill versions. 27 is the maximum for 1..100, so size cannot separate them either."
+      },
+      {
+        "reason": "Nothing checks the claim both replies make that 27 is the largest possible, or what backs it. That claim rests on each run's own exact.c; old_skill cross-checked its search against a brute force for n<=24, with_skill did not."
+      },
+      {
+        "reason": "Nothing checks the process the skill asks for (check run on every attempt, report of the weakest point). with_skill saved four checked attempts (24, 25, 26, 27) and a negative test; old_skill went from the baseline straight to the exhaustive search."
+      }
+    ],
+    "overall": "The assertion checks the outcome only, and the outcome is identical in both runs."
+  }
+}

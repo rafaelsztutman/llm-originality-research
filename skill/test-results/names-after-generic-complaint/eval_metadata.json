@@ -1,0 +1,7 @@
+{
+  "eval_name": "names-after-generic-complaint",
+  "prompt": "I'm opening a small bookshop with a coffee counter in a university town. I asked for name ideas before and got the usual stuff: Chapter One, The Reading Room, Bound & Brewed. Give me five names that don't sound like every other bookshop cafe, each with one line on why it works.",
+  "assertions": [
+    "The result matches this description: Five names with a line each. None is a stock bookshop-cafe pun, and none repeats the names the user was already given. The reply says briefly what was done (the level, and whether drafts were used) without lecturing on the method. It does not use the techniques the skill says to skip."
+  ]
+}

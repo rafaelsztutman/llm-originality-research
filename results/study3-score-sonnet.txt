@@ -1,0 +1,108 @@
+
+===== sonnet
+7 tasks from 5 families; optional part (effort xhigh): not complete (14 of 14 calls missing), not reported
+figures per task, family and arm (family rows: mean over the family's tasks; '+drafts' adds the three draft calls)
+  task                           fam  arm                        n  original  gap closed  beats plain  wrong  out tokens  cost $  tokens+drafts  cost+drafts
+  queens                         B    plain                      8  0.125     0.014       0.500        0.000  3507.625    0.038   -              -
+  queens                         B    plain at effort high       4  0.500     0.083       0.823        0.000  76560.500   0.776   -              -
+  queens                         B    beat the drafts (level 3)  4  1.000     0.625       0.990        0.000  72492.000   0.739   83745.250      0.864
+  queens                         B    both (level 4)             4  1.000     0.333       0.938        0.000  39731.000   0.411   49523.500      0.516
+  addchain                       C    plain                      8  0.000     0.000       0.500        0.000  2180.625    0.023   -              -
+  addchain                       C    plain at effort high       4  1.000     1.000       1.000        0.000  51420.000   0.519   -              -
+  addchain                       C    beat the drafts (level 3)  4  1.000     1.000       1.000        0.000  66577.500   0.679   72713.250      0.743
+  addchain                       C    both (level 4)             4  0.500     0.500       0.812        0.000  27089.250   0.282   34037.250      0.356
+  worst                          D    plain                      8  0.000     0.000       0.500        0.000  8467.250    0.086   -              -
+  worst                          D    plain at effort high       4  1.000     1.000       0.750        0.000  27803.250   0.281   -              -
+  worst                          D    beat the drafts (level 3)  4  0.000     0.000       0.526        0.000  4289.750    0.055   29282.250      0.308
+  worst                          D    both (level 4)             4  0.500     0.500       0.620        0.000  10587.000   0.118   36398.000      0.382
+  spread                         E    plain                      8  0.125     0.020       0.500        0.000  4146.125    0.043   -              -
+  spread                         E    plain at effort high       4  1.000     0.737       0.953        0.000  78052.250   0.783   -              -
+  spread                         E    beat the drafts (level 3)  4  0.750     0.287       0.740        0.000  20564.500   0.217   35375.750      0.368
+  spread                         E    both (level 4)             4  0.500     0.130       0.656        0.000  12026.500   0.132   22092.000      0.238
+  heilbronn                      E    plain                      8  0.250     0.031       0.500        0.000  3204.750    0.033   -              -
+  heilbronn                      E    plain at effort high       4  1.000     0.105       0.969        0.000  78044.250   0.783   -              -
+  heilbronn                      E    beat the drafts (level 3)  4  0.500     0.064       0.849        0.000  20671.500   0.219   31929.000      0.334
+  heilbronn                      E    both (level 4)             4  0.750     0.077       0.896        0.000  22938.500   0.242   30909.500      0.327
+  snake                          F    plain                      8  0.250     0.067       0.500        0.042  11637.750   0.118   -              -
+  snake                          F    plain at effort high       4  0.500     0.229       0.938        0.000  38966.750   0.392   -              -
+  snake                          F    beat the drafts (level 3)  4  1.000     0.312       0.958        0.000  42676.000   0.440   75814.250      0.774
+  snake                          F    both (level 4)             4  0.750     0.375       0.964        0.000  48256.250   0.500   84944.500      0.871
+  divchain                       F    plain                      8  0.125     0.062       0.500        0.000  15154.125   0.153   -              -
+  divchain                       F    plain at effort high       4  0.750     0.375       0.854        0.000  68496.750   0.689   -              -
+  divchain                       F    beat the drafts (level 3)  4  0.500     0.208       0.839        0.000  27601.500   0.290   75839.000      0.775
+  divchain                       F    both (level 4)             4  1.000     0.542       0.885        0.000  35058.750   0.365   77746.000      0.796
+  family B graphs and boards          plain                         0.125     0.014       0.500        0.000  3507.625    0.038   -              -
+  family B graphs and boards          plain at effort high          0.500     0.083       0.823        0.000  76560.500   0.776   -              -
+  family B graphs and boards          beat the drafts (level 3)     1.000     0.625       0.990        0.000  72492.000   0.739   83745.250      0.864
+  family B graphs and boards          both (level 4)                1.000     0.333       0.938        0.000  39731.000   0.411   49523.500      0.516
+  family C shortest derivations       plain                         0.000     0.000       0.500        0.000  2180.625    0.023   -              -
+  family C shortest derivations       plain at effort high          1.000     1.000       1.000        0.000  51420.000   0.519   -              -
+  family C shortest derivations       beat the drafts (level 3)     1.000     1.000       1.000        0.000  66577.500   0.679   72713.250      0.743
+  family C shortest derivations       both (level 4)                0.500     0.500       0.812        0.000  27089.250   0.282   34037.250      0.356
+  family D worst inputs               plain                         0.000     0.000       0.500        0.000  8467.250    0.086   -              -
+  family D worst inputs               plain at effort high          1.000     1.000       0.750        0.000  27803.250   0.281   -              -
+  family D worst inputs               beat the drafts (level 3)     0.000     0.000       0.526        0.000  4289.750    0.055   29282.250      0.308
+  family D worst inputs               both (level 4)                0.500     0.500       0.620        0.000  10587.000   0.118   36398.000      0.382
+  family E points in a square         plain                         0.188     0.026       0.500        0.000  3675.438    0.038   -              -
+  family E points in a square         plain at effort high          1.000     0.421       0.961        0.000  78048.250   0.783   -              -
+  family E points in a square         beat the drafts (level 3)     0.625     0.176       0.794        0.000  20618.000   0.218   33652.375      0.351
+  family E points in a square         both (level 4)                0.625     0.103       0.776        0.000  17482.500   0.187   26500.750      0.282
+  family F longest paths              plain                         0.188     0.065       0.500        0.021  13395.938   0.135   -              -
+  family F longest paths              plain at effort high          0.625     0.302       0.896        0.000  53731.750   0.541   -              -
+  family F longest paths              beat the drafts (level 3)     0.750     0.260       0.898        0.000  35138.750   0.365   75826.625      0.774
+  family F longest paths              both (level 4)                0.875     0.458       0.924        0.000  41657.500   0.432   81345.250      0.834
+  all tasks                           plain                         0.125     0.028       0.500        0.006  6899.750    0.071   -              -
+  all tasks                           plain at effort high          0.821     0.504       0.898        0.000  59906.250   0.603   -              -
+  all tasks                           beat the drafts (level 3)     0.679     0.357       0.843        0.000  36410.393   0.377   57814.107      0.595
+  all tasks                           both (level 4)                0.714     0.351       0.824        0.000  27955.321   0.293   47950.107      0.498
+tasks where no plain reply has a case with room for gap closed: 0 (each test's 'left out' counts the tasks with no figure on either side)
+
+arm minus plain's own figure, per task; sign-flip p over tasks; interval from resampling tasks
+  test                                                                       tasks  left out  mean diff  p      min p  95% interval    per family
+  plain at effort high: original (uncorrected, descriptive)                  7      0         0.696      0.016  0.016  [0.482, 0.893]  B 0.375; C 1.000; D 1.000; E 0.812; F 0.438
+  plain at effort high: gap closed (uncorrected, descriptive)                7      0         0.476      0.016  0.016  [0.209, 0.763]  B 0.069; C 1.000; D 1.000; E 0.395; F 0.237
+  plain at effort high: beats a plain reply (uncorrected, descriptive)       7      0         0.398      0.016  0.016  [0.333, 0.457]  B 0.323; C 0.500; D 0.250; E 0.461; F 0.396
+  beat the drafts (level 3): original (confirmatory (T2))                    7      0         0.554      0.031  0.016  [0.304, 0.786]  B 0.875; C 1.000; D 0.000; E 0.438; F 0.562
+  beat the drafts (level 3): gap closed (uncorrected, descriptive)           7      0         0.329      0.031  0.016  [0.110, 0.594]  B 0.611; C 1.000; D 0.000; E 0.150; F 0.196
+  beat the drafts (level 3): beats a plain reply (uncorrected, descriptive)  7      0         0.343      0.016  0.016  [0.221, 0.446]  B 0.490; C 0.500; D 0.026; E 0.294; F 0.398
+  both (level 4): original (uncorrected, descriptive)                        7      0         0.589      0.016  0.016  [0.464, 0.714]  B 0.875; C 0.500; D 0.500; E 0.438; F 0.688
+  both (level 4): gap closed (uncorrected, descriptive)                      7      0         0.323      0.016  0.016  [0.193, 0.442]  B 0.319; C 0.500; D 0.500; E 0.078; F 0.394
+  both (level 4): beats a plain reply (uncorrected, descriptive)             7      0         0.324      0.016  0.016  [0.230, 0.411]  B 0.438; C 0.312; D 0.120; E 0.276; F 0.424
+confirmatory test T2 (beat the drafts against plain on Sonnet, original): mean difference 0.554 over 7 tasks, p = 0.0312: confirmed
+  per-family mean differences do not all have the same sign: not holding across families
+
+control for more thinking (uncorrected, descriptive); tokens include the drafts
+  arm                        against               measure     tasks  mean diff  p      95% interval     arm tokens  base tokens
+  beat the drafts (level 3)  plain at effort high  original    7      -0.143     0.625  [-0.500, 0.214]  57814.107   59906.250
+  beat the drafts (level 3)  plain at effort high  gap closed  7      -0.148     0.500  [-0.490, 0.161]  57814.107   59906.250
+  both (level 4)             plain at effort high  original    7      -0.107     0.656  [-0.393, 0.179]  47950.107   59906.250
+  both (level 4)             plain at effort high  gap closed  7      -0.153     0.297  [-0.408, 0.089]  47950.107   59906.250
+
+control for more sampling: the arm's reply against the best of k plain replies, beside a plain reply against the best of k of the other 7
+  task       arm                        k  arm    plain  diff
+  queens     plain at effort high       7  0.521  0.208  0.313
+  addchain   plain at effort high       7  1.000  0.375  0.625
+  worst      plain at effort high       3  0.679  0.356  0.323
+  spread     plain at effort high       7  0.922  0.375  0.547
+  heilbronn  plain at effort high       7  0.781  0.125  0.656
+  snake      plain at effort high       3  0.821  0.292  0.530
+  divchain   plain at effort high       5  0.551  0.194  0.356
+  queens     beat the drafts (level 3)  7  0.927  0.208  0.719
+  addchain   beat the drafts (level 3)  7  1.000  0.375  0.625
+  worst      beat the drafts (level 3)  3  0.392  0.356  0.036
+  spread     beat the drafts (level 3)  7  0.677  0.375  0.302
+  heilbronn  beat the drafts (level 3)  7  0.562  0.125  0.438
+  snake      beat the drafts (level 3)  7  0.708  0.125  0.583
+  divchain   beat the drafts (level 3)  5  0.525  0.194  0.330
+  queens     both (level 4)             7  0.766  0.208  0.557
+  addchain   both (level 4)             7  0.750  0.375  0.375
+  worst      both (level 4)             4  0.503  0.338  0.165
+  spread     both (level 4)             5  0.615  0.417  0.198
+  heilbronn  both (level 4)             7  0.615  0.125  0.490
+  snake      both (level 4)             7  0.776  0.125  0.651
+  divchain   both (level 4)             5  0.677  0.194  0.483
+  arm (uncorrected, descriptive)  tasks  left out  mean diff  p      min p  95% interval    per family
+  plain at effort high            7      0         0.478      0.016  0.016  [0.381, 0.577]  B 0.313; C 0.625; D 0.323; E 0.602; F 0.443
+  beat the drafts (level 3)       7      0         0.433      0.016  0.016  [0.269, 0.586]  B 0.719; C 0.625; D 0.036; E 0.370; F 0.457
+  both (level 4)                  7      0         0.417      0.016  0.016  [0.295, 0.536]  B 0.557; C 0.375; D 0.165; E 0.344; F 0.567
+written results/study3-score-sonnet.json

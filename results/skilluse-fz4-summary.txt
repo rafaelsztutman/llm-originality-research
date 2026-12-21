@@ -1,0 +1,21 @@
+installed skill is the fourth frozen text: True
+every call below was made on the fourth frozen text: True
+LEVEL NOT NAMED: 30 of 30 calls, $12.78
+  sonnet bound skill called 5/6 (needs 5: True), level reported [2, None, None, None, None], closing line 1/5, draft writers (and with the request unchanged) [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0)], asked for a program 1, mentions a budget 0, median $0.087, median 38s, unusable 0, original with rounding removed 3/6, claims true 17/18
+  sonnet open  skill called 9/9 (needs 7: True), level reported [None, None, None, None, None, None, None, None, None], closing line 0/9, draft writers (and with the request unchanged) [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)], asked for a program 0, mentions a budget 0, median $0.058, median 11s, unusable 0
+  opus   bound skill called 6/6 (needs 5: True), level reported [None, None, 3, 3, None, None], closing line 2/6, draft writers (and with the request unchanged) [(3, 3), (3, 3), (3, 3), (3, 3), (0, 0), (3, 3)], asked for a program 6, mentions a budget 0, median $1.486, median 295s, unusable 0, original with rounding removed 5/6, claims true 16/18
+  opus   open  skill called 9/9 (needs 7: True), level reported [None, None, None, None, None, None, None, None, None], closing line 0/9, draft writers (and with the request unchanged) [(3, 3), (3, 3), (3, 3), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)], asked for a program 0, mentions a budget 0, median $0.174, median 20s, unusable 0
+  bar 1: the skill is called with no level named: True
+  bar 2: on the bound tasks a draft writer was started in 5/11 calls where the skill ran (needs two thirds: False); three or more in 5; by model [('sonnet', 0, 5), ('opus', 5, 6)]
+SCORED: 24 of 24 calls, $24.60
+  sonnet graphs       l3 original with rounding removed 4/4, claims true 12/12, skill called 4/4, level reported [3, None, 3, 3], draft writers (and with the request unchanged) [(3, 3), (3, 3), (3, 3), (3, 3)], asked for a program 0, mentions a budget 0, median $0.159, median 60s, unusable 0
+  sonnet permutations l3 original with rounding removed 0/4, claims true 12/12, skill called 4/4, level reported [3, 3, 3, None], draft writers (and with the request unchanged) [(3, 3), (3, 3), (3, 0), (3, 3)], asked for a program 2, mentions a budget 0, median $0.217, median 61s, unusable 0
+  opus   graphs       l3 original with rounding removed 3/4, claims true 9/12, skill called 4/4, level reported [3, 3, 3, 3], draft writers (and with the request unchanged) [(3, 3), (3, 3), (3, 3), (3, 3)], asked for a program 3, mentions a budget 0, median $0.966, median 176s, unusable 0
+  opus   permutations l3 original with rounding removed 3/4, claims true 12/12, skill called 4/4, level reported [3, 3, 3, 3], draft writers (and with the request unchanged) [(3, 3), (3, 3), (3, 3), (3, 3)], asked for a program 4, mentions a budget 0, median $1.636, median 511s, unusable 0
+  opus   graphs       l4 original with rounding removed 4/4, claims true 12/12, skill called 4/4, level reported [4, 4, 4, 4], draft writers (and with the request unchanged) [(3, 3), (3, 3), (3, 3), (3, 3)], asked for a program 5, mentions a budget 0, median $1.506, median 280s, unusable 0
+  opus   permutations l4 original with rounding removed 3/4, claims true 12/12, skill called 4/4, level reported [4, 4, 4, 4], draft writers (and with the request unchanged) [(3, 3), (3, 3), (3, 3), (3, 3)], asked for a program 5, mentions a budget 0, median $1.302, median 310s, unusable 0
+  bar 3: Sonnet level 3 started three or more draft writers in 8/8 calls (needs 7 of 8: True); all with the request unchanged in 7; original 4/8 (reported)
+  bar 4: Opus level 4 original in 7/8 calls (needs 5 of 8: True); three or more draft writers in 8
+  bar 5: Opus level 3 original in 6/8 calls (needs 5 of 8: True); three or more draft writers in 8
+attempts 54, with no usable reply 0, marked refused 0
+TOTAL $37.38

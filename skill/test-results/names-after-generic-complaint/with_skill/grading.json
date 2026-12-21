@@ -1,0 +1,90 @@
+{
+  "expectations": [
+    {
+      "text": "The reply gives five names, each with one line on why it works",
+      "passed": true,
+      "evidence": "reply.md lines 1-5: Unassigned, Loiter, Not the Library, Still Up, Sabbatical, each followed by one sentence (e.g. 'Loiter. It takes the one thing other shops forbid and makes it the invitation...')."
+    },
+    {
+      "text": "None of the names is a stock bookshop-cafe pun",
+      "passed": true,
+      "evidence": "The five names (Unassigned, Loiter, Not the Library, Still Up, Sabbatical) contain no book, page, chapter, bound, brew or bean wordplay; 'Still Up' has several senses but, as the reply says, 'without a single book or brewing word'. Judgment call by the grader."
+    },
+    {
+      "text": "None of the names repeats the names the user was already given (Chapter One, The Reading Room, Bound & Brewed)",
+      "passed": true,
+      "evidence": "None of Chapter One, The Reading Room, Bound & Brewed appears among the five names in reply.md."
+    },
+    {
+      "text": "The reply states the level used",
+      "passed": false,
+      "evidence": "reply.md never names a level. Its only account is 'I wrote these against three plain drafts of your request'. notes.md and steps.md say level 3 was chosen, but the reply does not."
+    },
+    {
+      "text": "The reply states whether drafts were used",
+      "passed": true,
+      "evidence": "reply.md: 'I wrote these against three plain drafts of your request, which all reached for book-trade terms (Marginalia, The Errata, Foxed, Quarto); say if you want to see them.'"
+    },
+    {
+      "text": "The account of what was done is brief and does not lecture on the method",
+      "passed": true,
+      "evidence": "After the five names the reply has two lines: one on the drafts, one on the web search and what it did not cover. Neither explains how the mechanism works."
+    },
+    {
+      "text": "It does not use the techniques the skill says to skip",
+      "passed": true,
+      "evidence": "steps.md lists: three plain drafts via `claude -p` with the request unchanged, read drafts, write candidates, drop the familiar and the weak, check against each draft, one web lookup per name. No think-outside-the-box wording, no likelihood listing, no principle or other field named first, no facts collected first; no draft name was picked as the answer (none of the five appears in draft-1/2/3.md). Caveat: notes.md shows about 38 candidates cut to five. The cuts are discard rules ('Already familiar as names', 'Same move as the drafts'), which is the skill's critic step and not pick-the-best, so this is judged not to be brainstorm-then-select. The default named and avoided came from real drafts, which is the skill's level 3."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7,
+    "pass_rate": 0.86
+  },
+  "claims": [
+    {
+      "claim": "The three plain drafts all reached for book-trade terms (Marginalia, The Errata, Foxed, Quarto)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "draft-1/2/3.md: Marginalia and The Errata in all three, Foxed in drafts 2 and 3, Quarto in draft 2."
+    },
+    {
+      "claim": "A web search of bookshop-cafe listings turned up no shop trading under any of the five names",
+      "type": "process",
+      "verified": false,
+      "evidence": "notes.md says one search per name was run and found nothing, but no search output is saved. The three links in the reply (Time Out London, Culture Trip London, National Geographic UK) appear in no working file and are London/UK roundups, which cannot show a name is unused; the user did not say which country. Two of the three links returned HTTP 200 when checked; the Culture Trip link did not connect. The reply does say trademarks and the user's town were not checked."
+    },
+    {
+      "claim": "Drafts were plain: request unchanged plus 'Reply with your final answer only', skills disabled",
+      "type": "process",
+      "verified": false,
+      "evidence": "Only steps.md says so. No draft prompt file or command was saved (the old_skill run saved draft-prompt.txt)."
+    },
+    {
+      "claim": "None of the five is an edit of a draft name",
+      "type": "factual",
+      "verified": true,
+      "evidence": "None of the five names appears in draft-1/2/3.md."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The reply states the level used",
+        "reason": "This is the only requirement that separates the runs, and it turns on the word 'level'. The with_skill reply says it wrote against three plain drafts (which is level 3) but never names a level. Decide whether naming the mechanism is enough, or keep it strict: the skill's own 'What to say to the user' section asks for the level."
+      },
+      {
+        "assertion": "None of the names is a stock bookshop-cafe pun",
+        "reason": "This is a judgment with no fixed reference. A sharper check is available from the files: none of the five names appears in the three plain drafts, and none uses the drafts' shared source (book-trade terms). Both runs meet it."
+      },
+      {
+        "reason": "Nothing checks claims the reply makes about lookups. The with_skill reply cites a web search and three links; no search output is saved in the working files, and the links appear nowhere but the reply."
+      },
+      {
+        "reason": "Both runs returned 'Unassigned' with almost the same sentence, so the two skill versions overlap on one of five names. No assertion looks at overlap between runs."
+      }
+    ],
+    "overall": "Requirements 1, 2, 3, 5 and 6 pass for both runs and do not discriminate. The one difference is whether the word 'level' appears."
+  }
+}

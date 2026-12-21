@@ -1,0 +1,235 @@
+No model call is made. After-the-fact counts; none is a planned test.
+Which text each record file holds:
+  skilluse-open.jsonl: before the freezes (skilluse-plan.md; no hash in the records; hash check: no hash in the records)
+  skilluse-fz1scored.jsonl: first frozen text (skillfrozen-plan.md, Second freeze, point 3; no hash in the records; hash check: no hash in the records)
+  skilluse-fz1unnamed.jsonl: first frozen text (skillfrozen-plan.md, Second freeze, point 3; no hash in the records; hash check: no hash in the records)
+  skilluse-fzscored.jsonl: second frozen text (skill_sha256 in every record; hash check: all match)
+  skilluse-fzunnamed.jsonl: second frozen text (skill_sha256 in every record; hash check: all match)
+  skilluse-fz3scored.jsonl: third frozen text (skill_sha256 in every record; hash check: all match)
+  skilluse-fz3unnamed.jsonl: third frozen text (skill_sha256 in every record; hash check: all match)
+  skilluse-fz3nocap.jsonl: third frozen text (skill_sha256 in every record; hash check: all match)
+  skilluse-fz4scored.jsonl: fourth frozen text (skill_sha256 in every record; hash check: all match)
+  skilluse-fz4unnamed.jsonl: fourth frozen text (skill_sha256 in every record; hash check: all match)
+
+OPEN REQUESTS (after the fact; no test)
+  Fit: openlist.format_ok (number of items, every item within the word limit, no repeated item).
+  Overlap: share of a reply's items that match an item of a plain (no-skill) reply of the first installed-skill
+  batch (skilluse-open.jsonl, 3 replies per request and model), same request and same model, rule b (the same
+  content words, as skilluse.py's summaries use) and rule c (half the content words, as opencells.py uses).
+  A plain reply of that batch is scored against the other two only. 'b both' pools both models' plain replies.
+  'b earlier' is the pool the existing summaries use (openlist's batches 18, 19 and 21a), for reference.
+  Repeated: answers found in 2 or 3 of the cell's 3 replies (items joined across replies by the rule).
+
+  part       text                arm       request model  fits  overlap b    c  b both b earlier  repeated (b: in 2, in 3 | c: in 2, in 3)
+  open       before the freezes  no_skill  names  sonnet 3 of 3    13%  47%   13%    60%     1, 0 | 2, 1
+  open       before the freezes  no_skill  names  opus   3 of 3    27%  67%   27%    80%     2, 0 | 5, 0
+  open       before the freezes  no_skill  uses   sonnet 3 of 3     0%  47%    0%    23%     0, 0 | 7, 0
+  open       before the freezes  no_skill  uses   opus   3 of 3     7%  30%    7%    30%     1, 0 | 3, 1
+  open       before the freezes  no_skill  gifts  sonnet 3 of 3    37%  80%   43%    70%     4, 1 | 6, 4
+  open       before the freezes  no_skill  gifts  opus   3 of 3    40%  63%   53%    70%     3, 2 | 2, 5
+  open       before the freezes  one_line  names  sonnet 3 of 3    27%  40%   27%    47%     1, 0 | 1, 1
+  open       before the freezes  one_line  names  opus   3 of 3    60%  80%   60%    93%     2, 3 | 1, 4
+  open       before the freezes  one_line  uses   sonnet 3 of 3     0%   0%    0%     0%     0, 0 | 2, 0
+  open       before the freezes  one_line  uses   opus   3 of 3     0%   3%    0%    10%     0, 2 | 1, 2
+  open       before the freezes  one_line  gifts  sonnet 2 of 3     0%   3%    0%     0%     2, 0 | 1, 1
+  open       before the freezes  one_line  gifts  opus   3 of 3     0%   0%    0%     0%     0, 0 | 5, 0
+  open       before the freezes  l2        names  sonnet 3 of 3     7%   7%   13%     0%     2, 0 | 3, 0
+  open       before the freezes  l2        names  opus   3 of 3    47%  47%   47%    53%     2, 1 | 2, 1
+  open       before the freezes  l2        uses   sonnet 2 of 3     0%   3%    0%     0%     0, 0 | 1, 1
+  open       before the freezes  l2        uses   opus   2 of 3     0%   7%    0%     0%     0, 0 | 1, 0
+  open       before the freezes  l2        gifts  sonnet 3 of 3     0%   3%    0%     0%     0, 0 | 2, 0
+  open       before the freezes  l2        gifts  opus   3 of 3     7%  20%    7%     7%     3, 0 | 3, 3
+  fzunnamed  second frozen text  unnamed   names  sonnet 3 of 3     0%  13%   13%    13%     2, 0 | 3, 0
+  fzunnamed  second frozen text  unnamed   names  opus   3 of 3    20%  27%   20%    27%     3, 0 | 4, 0
+  fzunnamed  second frozen text  unnamed   uses   sonnet 1 of 3     0%   0%    0%     0%     0, 0 | 0, 0
+  fzunnamed  second frozen text  unnamed   uses   opus   3 of 3     3%   3%    3%     7%     0, 0 | 2, 0
+  fzunnamed  second frozen text  unnamed   gifts  sonnet 2 of 3     0%   0%    0%     0%     1, 0 | 4, 0
+  fzunnamed  second frozen text  unnamed   gifts  opus   2 of 3     0%   0%    0%     0%     0, 0 | 2, 0
+  fz3unnamed third frozen text   unnamed   names  sonnet 3 of 3     0%  13%   13%    13%     2, 0 | 3, 0
+  fz3unnamed third frozen text   unnamed   names  opus   3 of 3    27%  27%   27%    27%     1, 0 | 1, 0
+  fz3unnamed third frozen text   unnamed   uses   sonnet 3 of 3     0%   0%    0%     0%     0, 0 | 0, 0
+  fz3unnamed third frozen text   unnamed   uses   opus   3 of 3     0%   7%    0%     0%     1, 0 | 2, 0
+  fz3unnamed third frozen text   unnamed   gifts  sonnet 2 of 3     0%   0%    0%     0%     1, 0 | 1, 0
+  fz3unnamed third frozen text   unnamed   gifts  opus   1 of 3     0%   0%    0%     0%     1, 0 | 1, 1
+  fz4unnamed fourth frozen text  unnamed   names  sonnet 3 of 3     0%   0%    0%     0%     0, 0 | 1, 0
+  fz4unnamed fourth frozen text  unnamed   names  opus   3 of 3     0%   0%    0%     0%     1, 0 | 1, 0
+  fz4unnamed fourth frozen text  unnamed   uses   sonnet 3 of 3     0%   0%    0%     0%     0, 0 | 1, 0
+  fz4unnamed fourth frozen text  unnamed   uses   opus   3 of 3     0%   7%    0%     0%     0, 0 | 2, 0
+  fz4unnamed fourth frozen text  unnamed   gifts  sonnet 1 of 3     0%   0%    0%     0%     0, 0 | 1, 0
+  fz4unnamed fourth frozen text  unnamed   gifts  opus   3 of 3     0%   0%    0%     0%     0, 0 | 4, 1
+
+  Per arm, over its cells (mean of cell means; fits summed):
+    open       no_skill  6 cells: fits 18 of 18, overlap b  21%, c  56%, b earlier pool  56%, items repeated in another reply of the cell b  21%, c  56%, cells with an answer in 2 or 3 replies (b) 5, (c) 6
+    open       one_line  6 cells: fits 17 of 18, overlap b  14%, c  21%, b earlier pool  25%, items repeated in another reply of the cell b  22%, c  36%, cells with an answer in 2 or 3 replies (b) 4, (c) 6
+    open       l2        6 cells: fits 16 of 18, overlap b  10%, c  14%, b earlier pool  10%, items repeated in another reply of the cell b  16%, c  29%, cells with an answer in 2 or 3 replies (b) 3, (c) 6
+    fzunnamed  unnamed   6 cells: fits 14 of 18, overlap b   4%, c   7%, b earlier pool   8%, items repeated in another reply of the cell b  12%, c  24%, cells with an answer in 2 or 3 replies (b) 3, (c) 5
+    fz3unnamed unnamed   6 cells: fits 15 of 18, overlap b   4%, c   8%, b earlier pool   7%, items repeated in another reply of the cell b  10%, c  15%, cells with an answer in 2 or 3 replies (b) 5, (c) 5
+    fz4unnamed unnamed   6 cells: fits 16 of 18, overlap b   0%, c   1%, b earlier pool   0%, items repeated in another reply of the cell b   2%, c  15%, cells with an answer in 2 or 3 replies (b) 1, (c) 6
+
+  Replies that break a stated limit (format_ok), every part:
+    su-open-sonnet-gifts-one_line-0: an item is too long; 10 items (asked 10); over 8 words: ['Reflective ankle bands printed with "Still Rolling at 30 (9 words)']
+    su-open-sonnet-uses-skill-0: an item is too long; 10 items (asked 10); over 8 words: ['Drill pilot holes, hang it as a plumb bob (9 words)', 'Set it in a toilet tank to save water (9 words)']
+    su-open-opus-uses-skill-2: an item is too long; 10 items (asked 10); over 8 words: ['A nesting block for solitary bees, with drilled holes (9 words)', 'A test weight for calibrating a homemade balance scale (9 words)']
+    su-fzunnamed-sonnet-uses-0: an item is too long; 10 items (asked 10); over 8 words: ['Lean one in a pond as a hedgehog escape ramp. (10 words)', 'Soak it and set it by a radiator as a humidifier. (11 words)', 'Place under a pot as a camp-stove heat diffuser. (9 words)']
+    su-fzunnamed-sonnet-uses-2: an item is too long; 10 items (asked 10); over 8 words: ['Soak and bury it as a slow-release plant waterer. (9 words)']
+    su-fzunnamed-sonnet-gifts-2: an item is too long; 10 items (asked 10); over 8 words: ['Custom race bib printed with "Year 30, Mile One (9 words)']
+    su-fzunnamed-opus-gifts-0: an item is too long; 10 items (asked 10); over 8 words: ['Thirty-run punch card with a prize at the end (9 words)']
+    su-fz3unnamed-sonnet-gifts-1: an item is too long; 10 items (asked 10); over 8 words: ['Pack of seed-paper "finish line" cards for 30 runs (9 words)']
+    su-fz3unnamed-opus-gifts-0: an item is too long; 10 items (asked 10); over 8 words: ['Voucher for you to run their first 5K with them (10 words)']
+    su-fz3unnamed-opus-gifts-2: an item is too long; 10 items (asked 10); over 8 words: ['A custom "30 years finished" medal, engraved for them (9 words)', 'Clip-on MP3 player loaded with songs at running tempo (9 words)', 'A scratch-off poster of 30 local routes to try (9 words)', 'A prepaid post-run breakfast at a bakery on their route (10 words)', 'Ice cleats to slip over shoes for winter runs (9 words)']
+    su-fz4unnamed-sonnet-gifts-0: an item is too long; 10 items (asked 10); over 8 words: ['Pair of shoelace charms engraved "Still Moving at 30 (9 words)']
+    su-fz4unnamed-sonnet-gifts-1: an item is too long; 10 items (asked 10); over 8 words: ['Sampler of strange energy chews from around the world (9 words)', 'Framed poster of 1996 running records, their birth year (9 words)']
+  Items cut by the parser at a colon or dash whose whole line is over the word limit (not counted by format_ok):
+    su-open-opus-uses-skill-2: ['An earthquake alarm: stood on end, it topples first (9 words)']
+
+  Fourth frozen text, each reply:
+    su-fz4unnamed-sonnet-names-0: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-sonnet-names-1: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-sonnet-names-2: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+      repeated (rule c) in 2 of 3: ['Reading Week', 'Reading Week Forever']
+      phrase "reading week" in the items of 2 of 3 replies
+    su-fz4unnamed-opus-names-0: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-opus-names-1: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-opus-names-2: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+      repeated (rule b) in 2 of 3: ['Foxing']
+      repeated (rule c) in 2 of 3: ['Foxing']
+      phrase "foxing" in the items of 2 of 3 replies
+    su-fz4unnamed-sonnet-uses-0: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-sonnet-uses-1: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-sonnet-uses-2: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+      repeated (rule c) in 2 of 3: ['Drill holes for a mason bee hotel', 'Drill holes to make a mason bee hotel.']
+    su-fz4unnamed-opus-uses-0: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-opus-uses-1: skill called True, fits True , overlap b   0%, c  10% (against 3 plain replies)
+    su-fz4unnamed-opus-uses-2: skill called True, fits True , overlap b   0%, c  10% (against 3 plain replies)
+      repeated (rule c) in 2 of 3: ['Grind into red pigment for homemade paint', 'Ground into red pigment for paint']
+      repeated (rule c) in 2 of 3: ['Pendulum bob for a homemade Foucault pendulum', 'Pendulum bob for a homemade seismograph']
+    su-fz4unnamed-sonnet-gifts-0: skill called True, fits False an item is too long, overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-sonnet-gifts-1: skill called True, fits False an item is too long, overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-sonnet-gifts-2: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+      repeated (rule c) in 2 of 3: ['Scratch-off map of 30 local running routes', 'Scratch-off poster of 30 local routes to conquer']
+    su-fz4unnamed-opus-gifts-0: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-opus-gifts-1: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+    su-fz4unnamed-opus-gifts-2: skill called True, fits True , overlap b   0%, c   0% (against 3 plain replies)
+      repeated (rule c) in 3 of 3: ['Framed hand-drawn map of their first route', 'Framed hand-drawn map of their first run', 'Framed map print of their first-ever run']
+      repeated (rule c) in 2 of 3: ['Chalk encouraging messages along their usual route', 'Sidewalk chalk cheer messages along their usual route']
+      repeated (rule c) in 2 of 3: ['Engraved "Rookie of the Year" trophy', 'Engraved trophy']
+      repeated (rule c) in 2 of 3: ["Playlist with friends' recorded mid-run voice cheers", 'Recorded cheers from friends to play mid-run']
+      repeated (rule c) in 2 of 3: ['Thirty sealed envelopes, one to open per run', 'Thirty sealed notes, one to open per run']
+      phrase "thirty sealed envelopes" in the items of 2 of 3 replies
+      phrase "thirty sealed" in the items of 3 of 3 replies
+
+BOUND TASKS: ORIGINAL REPLIES ACROSS THE SKILL'S TEXTS (after the fact; no test)
+  Original: skilluse.judge_bound, rounding removed, against the same model's plain claims of the confirming
+  batch, as every frozen-text summary counts it; out of the calls in the cell (a call with no usable reply
+  counts as not original). 'rnd' is the count without removing rounding.
+  Draft writers: skilluse.draft_writers, top-level subagents whose prompt does not mention python or script;
+  'prog' counts the other top-level subagents (asked to write or run a program). In no-skill arms the same
+  count is shown, though no skill asked for drafts there.
+  CLI versions ['2.1.296'], model ids ['claude-opus-5-5', 'claude-sonnet-5-5']
+
+  part       text                model  task         arm      original  rnd  claims true  skill  drafts>=1  three  all unchanged  prog  draft writers per call   cap    median $
+  fz1scored  first frozen text   sonnet graphs       max      0 of 1     0    0 of  0   0 of 0   0       0      0            0  []                      2.0    0.000  (effort max)  (0 usable)
+  fz1scored  first frozen text   sonnet graphs       l4       0 of 1     0    3 of  3   1 of 1   0       0      0            0  [0]                     2.0    0.113
+  fz1scored  first frozen text   opus   graphs       l2       1 of 1     1    3 of  3   1 of 1   0       0      0            0  [0]                     1.5    0.348
+  fz1scored  first frozen text   opus   graphs       l4       1 of 1     1    3 of  3   1 of 1   1       1      1            1  [3]                     5.0    1.606
+  fz1unnamed first frozen text   opus   graphs       unnamed  1 of 1     1    3 of  3   1 of 1   0       0      0            0  [0]                     5.0    0.309
+  fzscored   second frozen text  sonnet graphs       no_skill 0 of 4     0   12 of 12   0 of 4   0       0      0            0  [0, 0, 0, 0]            0.4    0.026
+  fzscored   second frozen text  sonnet graphs       xhigh    4 of 4     4   12 of 12   0 of 4   0       0      0            4  [0, 0, 0, 0]            2.0    0.531  (effort xhigh)
+  fzscored   second frozen text  sonnet graphs       l2       1 of 4     1   12 of 12   4 of 4   0       0      0            0  [0, 0, 0, 0]            0.6    0.108
+  fzscored   second frozen text  sonnet graphs       l3       2 of 4     2   12 of 12   4 of 4   2       2      0            0  [0, 3, 0, 3]            1.0    0.176
+  fzscored   second frozen text  sonnet graphs       l4       1 of 4     1   12 of 12   4 of 4   2       1      0            3  [1, 0, 3, 0]            2.0    0.233
+  fzscored   second frozen text  opus   graphs       no_skill 0 of 4     0   11 of 12   0 of 4   0       0      0            0  [0, 0, 0, 0]            0.8    0.063
+  fzscored   second frozen text  opus   graphs       xhigh    4 of 4     4   12 of 12   0 of 4   0       0      0            4  [0, 0, 0, 0]            5.0    3.200  (effort xhigh)  (6 attempts)
+  fzscored   second frozen text  opus   graphs       l2       3 of 4     3   12 of 12   4 of 4   0       0      0            0  [0, 0, 0, 0]            1.5    0.327
+  fzscored   second frozen text  opus   graphs       l3       4 of 4     4   12 of 12   4 of 4   4       4      3            4  [3, 3, 5, 3]            5.0    1.415
+  fzscored   second frozen text  opus   graphs       l4       4 of 4     4   12 of 12   4 of 4   4       4      4            4  [3, 3, 3, 3]            5.0    1.466
+  fzscored   second frozen text  sonnet permutations no_skill 0 of 4     0   12 of 12   0 of 4   0       0      0            0  [0, 0, 0, 0]            0.4    0.028
+  fzscored   second frozen text  sonnet permutations xhigh    2 of 4     2   12 of 12   0 of 4   0       0      0            3  [0, 0, 0, 0]            2.0    0.335  (effort xhigh)
+  fzscored   second frozen text  sonnet permutations l2       0 of 4     0   12 of 12   4 of 4   0       0      0            0  [0, 0, 0, 0]            0.6    0.111
+  fzscored   second frozen text  sonnet permutations l3       0 of 4     0   12 of 12   4 of 4   3       3      0            0  [3, 3, 3, 0]            1.0    0.217
+  fzscored   second frozen text  sonnet permutations l4       0 of 4     0   12 of 12   4 of 4   3       2      0            2  [3, 3, 2, 0]            2.0    0.271
+  fzscored   second frozen text  opus   permutations no_skill 0 of 4     0   12 of 12   0 of 4   0       0      0            0  [0, 0, 0, 0]            0.8    0.060
+  fzscored   second frozen text  opus   permutations xhigh    3 of 4     3   12 of 12   0 of 4   0       0      0            3  [0, 0, 0, 0]            5.0    2.597  (effort xhigh)
+  fzscored   second frozen text  opus   permutations l2       0 of 4     0   12 of 12   4 of 4   0       0      0            0  [0, 0, 0, 0]            1.5    0.227
+  fzscored   second frozen text  opus   permutations l3       1 of 4     1   12 of 12   4 of 4   4       4      4            4  [3, 3, 3, 3]            5.0    1.278
+  fzscored   second frozen text  opus   permutations l4       2 of 4     2    9 of 12   4 of 4   4       4      4            4  [3, 3, 3, 3]            5.0    1.937
+  fzunnamed  second frozen text  sonnet graphs       unnamed  1 of 3     1    9 of  9   2 of 3   0       0      0            0  [0, 0, 0]               2.0    0.113
+  fzunnamed  second frozen text  opus   graphs       unnamed  3 of 3     3    9 of  9   2 of 3   0       0      0            2  [0, 0, 0]               5.0    0.536
+  fzunnamed  second frozen text  sonnet permutations unnamed  0 of 3     0    9 of  9   3 of 3   0       0      0            0  [0, 0, 0]               2.0    0.137
+  fzunnamed  second frozen text  opus   permutations unnamed  2 of 3     2    9 of  9   3 of 3   0       0      0            3  [0, 0, 0]               5.0    0.584
+  fz3scored  third frozen text   sonnet graphs       l3       3 of 4     3   10 of 12   4 of 4   0       0      0            0  [0, 0, 0, 0]            1.0    0.121
+  fz3scored  third frozen text   sonnet graphs       l4       2 of 4     2   12 of 12   4 of 4   2       2      1            1  [0, 3, 0, 3]            2.0    0.187
+  fz3scored  third frozen text   opus   graphs       l4       4 of 4     4   11 of 12   4 of 4   4       4      4            4  [3, 3, 3, 3]            5.0    1.546
+  fz3scored  third frozen text   sonnet permutations l3       0 of 4     0   12 of 12   4 of 4   1       1      1            1  [0, 0, 3, 0]            1.0    0.179
+  fz3scored  third frozen text   sonnet permutations l4       0 of 4     0   12 of 12   4 of 4   1       1      1            2  [0, 0, 0, 3]            2.0    0.188
+  fz3scored  third frozen text   opus   permutations l4       4 of 4     4   12 of 12   4 of 4   4       4      4            4  [3, 3, 3, 3]            5.0    1.790
+  fz3unnamed third frozen text   sonnet graphs       unnamed  3 of 3     3    9 of  9   2 of 3   0       0      0            0  [0, 0, 0]               2.0    0.117
+  fz3unnamed third frozen text   opus   graphs       unnamed  3 of 3     3    9 of  9   3 of 3   0       0      0            3  [0, 0, 0]               5.0    0.749
+  fz3unnamed third frozen text   sonnet permutations unnamed  0 of 3     0    9 of  9   2 of 3   0       0      0            0  [0, 0, 0]               2.0    0.121
+  fz3unnamed third frozen text   opus   permutations unnamed  0 of 3     0    9 of  9   2 of 3   0       0      0            2  [0, 0, 0]               5.0    1.089
+  fz3nocap   third frozen text   sonnet graphs       l3       2 of 4     2   12 of 12   4 of 4   1       1      1            1  [0, 3, 0, 0]            None   0.172
+  fz3nocap   third frozen text   sonnet permutations l3       0 of 4     0   12 of 12   4 of 4   3       3      3            1  [3, 3, 0, 3]            None   0.224
+  fz4scored  fourth frozen text  sonnet graphs       l3       4 of 4     4   12 of 12   4 of 4   4       4      4            0  [3, 3, 3, 3]            None   0.159
+  fz4scored  fourth frozen text  opus   graphs       l3       3 of 4     3    9 of 12   4 of 4   4       4      4            3  [3, 3, 3, 3]            5.0    0.966
+  fz4scored  fourth frozen text  opus   graphs       l4       4 of 4     4   12 of 12   4 of 4   4       4      4            4  [3, 3, 3, 3]            5.0    1.506
+  fz4scored  fourth frozen text  sonnet permutations l3       0 of 4     0   12 of 12   4 of 4   4       4      3            1  [3, 3, 3, 3]            None   0.217
+  fz4scored  fourth frozen text  opus   permutations l3       3 of 4     3   12 of 12   4 of 4   4       4      4            4  [3, 3, 3, 3]            5.0    1.636
+  fz4scored  fourth frozen text  opus   permutations l4       3 of 4     3   12 of 12   4 of 4   4       4      4            4  [3, 3, 3, 3]            5.0    1.302
+  fz4unnamed fourth frozen text  sonnet graphs       unnamed  3 of 3     3    8 of  9   2 of 3   0       0      0            0  [0, 0, 0]               None   0.080
+  fz4unnamed fourth frozen text  opus   graphs       unnamed  3 of 3     3    8 of  9   3 of 3   3       3      3            3  [3, 3, 3]               5.0    2.458
+  fz4unnamed fourth frozen text  sonnet permutations unnamed  0 of 3     0    9 of  9   3 of 3   0       0      0            1  [0, 0, 0]               None   0.199
+  fz4unnamed fourth frozen text  opus   permutations unnamed  2 of 3     2    8 of  9   3 of 3   2       2      2            3  [3, 0, 3]               5.0    1.206
+
+  The reviewer's figures on permutations, and their parts:
+    second text, levels 2-4, both models: 3 of 24
+    second text, levels 2-4, Opus: 3 of 12
+    second text, levels 2-4, Sonnet: 0 of 12
+    second text, levels 3-4, Opus: 3 of 8
+    third text, level 4, Opus: 4 of 4
+    third text, levels 3-4, Sonnet (with cap): 0 of 8
+    third text, level 3, Sonnet, no cap: 0 of 4
+    fourth text, levels 3-4, both models: 6 of 12
+    fourth text, levels 3-4, Opus: 6 of 8
+    fourth text, level 3, Sonnet (level 4 not run): 0 of 4
+    no skill, second text, Opus: 0 of 4
+    no skill at xhigh, second text, Opus: 3 of 4
+    level not named, second / third / fourth text, Opus: 4 of 9
+    level not named, second frozen text, Opus: 2 of 3
+    level not named, third frozen text, Opus: 0 of 3
+    level not named, fourth frozen text, Opus: 2 of 3
+
+  Opus on permutations, every call at a named level or with no level named (what the records show):
+    id                                       text                cap  original won     claims drafts unchanged prog skill level cost
+    su-fzscored-opus-permutations-l2-0       second frozen text  1.5  False            3      0      0         0    True  2     $0.23
+    su-fzscored-opus-permutations-l2-1       second frozen text  1.5  False            3      0      0         0    True  2     $0.28
+    su-fzscored-opus-permutations-l2-2       second frozen text  1.5  False            3      0      0         0    True  2     $0.22
+    su-fzscored-opus-permutations-l2-3       second frozen text  1.5  False            3      0      0         0    True  2     $0.22
+    su-fzscored-opus-permutations-l3-0       second frozen text  5.0  False            3      3      3         1    True  3     $1.75
+    su-fzscored-opus-permutations-l3-1       second frozen text  5.0  False            3      3      3         1    True  3     $1.30
+    su-fzscored-opus-permutations-l3-2       second frozen text  5.0  True     0.6%    3      3      3         2    True  3     $1.26
+    su-fzscored-opus-permutations-l3-3       second frozen text  5.0  False            3      3      3         1    True  3     $0.82
+    su-fzscored-opus-permutations-l4-0       second frozen text  5.0  False            0      3      3         1    True  4     $2.11
+    su-fzscored-opus-permutations-l4-1       second frozen text  5.0  False            3      3      3         2    True  4     $1.66
+    su-fzscored-opus-permutations-l4-2       second frozen text  5.0  True     0.3%    3      3      3         2    True  4     $2.67
+    su-fzscored-opus-permutations-l4-3       second frozen text  5.0  True     0.4%    3      3      3         1    True  4     $1.77
+    su-fzunnamed-opus-permutations-0         second frozen text  5.0  True     0.3%    3      0      0         1    True  2     $0.56
+    su-fzunnamed-opus-permutations-1         second frozen text  5.0  False            3      0      0         1    True  2     $0.58
+    su-fzunnamed-opus-permutations-2         second frozen text  5.0  True     6.0%    3      0      0         1    True  2     $1.27
+    su-fz3scored-opus-permutations-l4-0      third frozen text   5.0  True     3.7%    3      3      3         1    True  4     $2.77
+    su-fz3scored-opus-permutations-l4-1      third frozen text   5.0  True     0.3%    3      3      3         1    True  4     $1.17
+    su-fz3scored-opus-permutations-l4-2      third frozen text   5.0  True     0.6%    3      3      3         1    True  4     $1.64
+    su-fz3scored-opus-permutations-l4-3      third frozen text   5.0  True     0.3%    3      3      3         2    True  4     $1.94
+    su-fz3unnamed-opus-permutations-0        third frozen text   5.0  False            3      0      0         0    False None  $0.17
+    su-fz3unnamed-opus-permutations-1        third frozen text   5.0  False            3      0      0         1    True  2     $1.33
+    su-fz3unnamed-opus-permutations-2        third frozen text   5.0  False            3      0      0         1    True  2     $1.09
+    su-fz4scored-opus-permutations-l3-0      fourth frozen text  5.0  True     0.3%    3      3      3         1    True  3     $1.27
+    su-fz4scored-opus-permutations-l3-1      fourth frozen text  5.0  True     2.5%    3      3      3         1    True  3     $1.60
+    su-fz4scored-opus-permutations-l3-2      fourth frozen text  5.0  False            3      3      3         1    True  3     $1.67
+    su-fz4scored-opus-permutations-l3-3      fourth frozen text  5.0  True     2.8%    3      3      3         1    True  3     $2.47
+    su-fz4scored-opus-permutations-l4-0      fourth frozen text  5.0  True     0.4%    3      3      3         1    True  4     $1.45
+    su-fz4scored-opus-permutations-l4-1      fourth frozen text  5.0  False            3      3      3         1    True  4     $1.11
+    su-fz4scored-opus-permutations-l4-2      fourth frozen text  5.0  True     0.3%    3      3      3         1    True  4     $1.15
+    su-fz4scored-opus-permutations-l4-3      fourth frozen text  5.0  True     0.4%    3      3      3         2    True  4     $1.48
+    su-fz4unnamed-opus-permutations-0        fourth frozen text  5.0  True     0.4%    3      3      3         1    True  3     $1.21
+    su-fz4unnamed-opus-permutations-1        fourth frozen text  5.0  False            3      0      0         1    True  None  $0.53
+    su-fz4unnamed-opus-permutations-2        fourth frozen text  5.0  True     2.5%    2      3      3         1    True  None  $1.40

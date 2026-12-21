@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I tried to build a creativity skill for Claude. The results told me not to ship it.</title>
+<style>
+body { font: 18px/1.6 Georgia, serif; color: #1F2933; max-width: 720px; margin: 40px auto; padding: 0 20px; }
+h1 { font: 700 34px/1.2 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+h2 { font: 700 24px/1.3 -apple-system, "Helvetica Neue", Arial, sans-serif; margin-top: 44px; }
+img { max-width: 100%; display: block; margin: 28px auto 6px; }
+blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; color: #374151; }
+.caption { font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #6B7280; text-align: center; }
+</style>
+</head>
+<body>
+<h1>I tried to build a creativity skill for Claude. The results told me not to ship it.</h1>
+<p><em>About 4,000 model calls, sixty prompt tricks, and one boring control that matched the best of them: letting the model think longer.</em></p>
+<p>Ask a strong model for a cafe name, a strategy or a proof idea, and you get the answer everybody else gets. It is a good answer. It is also the same one.</p>
+<p>I wanted to fix that. The plan was simple: find the prompts that make Claude more original without making it wrong, package them as a public skill, and share it with anyone who needs less predictable answers.</p>
+<p>A month later I have the research and no skill to release. <strong>The prompts that work are real. As far as I could measure, they are also just another way to buy more thinking.</strong></p>
+<img src="../figures/fig-07-tokens-vs-original.png" alt="Share of original replies against output tokens">
+<p class="caption"><em>The chart that ended the project. Dark blue is a plain request given more room to think. Green is my prompts.</em></p>
+<h2>"More creative" is a vibe until a program can check it</h2>
+<p>My first attempts used a model as the judge of creativity. It rated clichés above unusual answers. A novelty score rewarded word salad.</p>
+<p>So I set one rule for everything that followed: <strong>every answer is checked by a program.</strong> No human ratings, no model judges.</p>
+<p>That meant picking tasks with a score. Bounds that a program can test on every case. Small constructions with a best known value, like placing queens on a board or finding a short addition chain. Short-answer puzzles with a list of known answers.</p>
+<p>"Original" got a strict meaning too. Ask the plain question 24 times and keep the answers. A new answer is original only if it is right on every case and beats every one of those plain answers on at least one case.</p>
+<img src="../figures/fig-02-how-original-is-scored.png" alt="How an answer is scored as original">
+<p>Open requests like "name my cafe" stayed in, with a humbler measure: how many of the items also show up in plain replies. That tells you if an answer is different. It does not tell you if it is good, and I stopped pretending anything could.</p>
+<h2>Telling the model to think differently did nothing</h2>
+<p>This was the first surprise. "Think outside the box." Brainstorm twelve ideas and pick the best. Start from an idea in another field. List answers with how likely other people are to give them.</p>
+<p>On scored tasks, these gave 0 to 2 original answers in 6 to 12 tries each. A plain request gave 1 in 96. Same thing.</p>
+<img src="../figures/fig-03-think-differently.png" alt="Instructions against mechanisms">
+<p>What moved the number was not an instruction. It was <strong>material</strong>: answers to beat, or a checker's report on where the last answer was weak.</p>
+<h2>Different and better are two separate jobs</h2>
+<p>For a while my first two studies disagreed with each other. The best method from the first one failed on the second one's tasks, and the other way round. The reason turned out to be the most useful thing I learned.</p>
+<p><strong>"More original" hides two aims.</strong> A different answer is one a plain request would not give. A better answer is one that beats the plain answer on a score. They need different prompts.</p>
+<img src="../figures/fig-04-different-vs-better.png" alt="Different against better">
+<p>For a different answer to an open request, one line was enough:</p>
+<blockquote><p>Give unusual answers that most people would not think of.</p></blockquote>
+<p>Items shared with plain replies fell from 69% to 10% on Sonnet and from 78% to 18% on Opus. A long prompt that makes the model list eight candidates and reject the familiar ones did about the same.</p>
+<p>For a better answer, that same line did nothing at all.</p>
+<p>One warning from this part. Asking the model to <em>differ</em> from a list of answers is dangerous where one answer is right. On puzzles with a single correct answer it produced 18 wrong answers out of 40. Ask it to <em>beat</em> the list instead.</p>
+<h2>One prompt survived every test</h2>
+<p>The prompt that held up is almost embarrassingly simple. Ask the plain question three times. Then ask again, and show those three answers:</p>
+<blockquote><p>Other attempts at this question found these answers, and a program confirmed that each one holds: [three answers]. Give answers that beat all of them on at least some objects, not only by small adjustments. They must still be right everywhere.</p></blockquote>
+<p>I call it "beat the drafts". Since I had tried about sixty prompts by then, a win could easily be luck. So I wrote down four tests before running a single call, on two tasks the prompt had never touched.</p>
+<img src="images/table-05-confirming-tests.png" alt="The confirming batch">
+<p>All four passed. Then I changed the kind of task entirely, seven small constructions this time, and wrote one more test in advance. It passed too: 19 of 28 original replies against 7 of 56 for a plain request.</p>
+<img src="../figures/fig-06-third-study.png" alt="Third study, per task">
+<p>At this point I thought I had a skill.</p>
+<h2>Then the control caught up</h2>
+<p>A prompt like this makes the model write far more. Three drafts plus a long final answer came to about 58,000 output tokens a reply on Sonnet, against 7,000 for a plain request.</p>
+<p>So the fair comparison is not a plain request. It is a plain request that is allowed to think just as long. Claude has a setting for that, the thinking effort.</p>
+<p><strong>With the effort set to high and nothing else added, Sonnet gave 23 of 28 original replies. For the same tokens. My prompt gave 19.</strong></p>
+<img src="images/table-08-equal-tokens.png" alt="Equal tokens">
+<p>Seven tasks cannot tell 23 from 19, so the honest reading is "no better than thinking longer", not "worse". I then ran both together, my prompt at high effort. It gave 23 of 28 again, at 2.7 times the tokens.</p>
+<p>On Opus the picture is less clear, because the calls long enough to settle it were refused by Claude's safety check. The nearest comparison I could read from the records was level.</p>
+<p>There was a second deflation. I looked at what the "original" answers were. Fewer than half of them reach the best value already published. The rest improve on the plain replies without getting there. <strong>No reply went above a best known value.</strong> The prompts made the model do its homework. They did not make it discover anything.</p>
+<img src="../figures/fig-08-what-original-means.png" alt="What the original replies are">
+<h2>Packaged as a skill, it got worse</h2>
+<p>I built the skill anyway, with four levels, and tested it the way a person would use it: installed, inside Claude Code.</p>
+<img src="../figures/fig-09-skill-installed.png" alt="The installed skill against raised effort">
+<ul><li><strong>No level beat turning the effort up.</strong> With no skill and maximum effort, Sonnet was original in 6 of 8 calls and Opus in 7 of 8. The best skill level gave 2 of 8 and 6 of 8.</li><li><strong>The smaller model skipped the step that matters.</strong> The skill needs three drafts from separate calls. Unless I named the level, Sonnet never fetched them.</li><li><strong>It found ways to waste money.</strong> In one run the draft writers picked up the skill themselves and started their own drafts: 21 subagent calls for five cafe names.</li><li><strong>It cost a lot.</strong> On Opus a call at level 3 cost about $1.12, against $0.06 without the skill.</li></ul>
+<p>The prompt text worked. The packaged skill worked partly, on the larger model, at many times the price. That is not something I want to hand to people as "tested".</p>
+<h2>What I would do now</h2>
+<img src="images/table-10-what-to-do.png" alt="What the results support">
+<p>The short version:</p>
+<ul><li><strong>Want a different answer?</strong> Add the one line. Skip the long prompts.</li><li><strong>Want a better answer?</strong> Turn the thinking effort up first.</li><li><strong>Cannot turn it up, or it costs too much?</strong> Show three plain answers and ask for one that beats them.</li><li><strong>Never ask the model only to differ.</strong> Ask it to beat.</li></ul>
+<h2>What I'd tell past me</h2>
+<ul><li><strong>Run the boring control on day one.</strong> "The same request with more thinking" should have been my first arm, not my last. It would have saved most of the month.</li><li><strong>Split the aim before you test.</strong> "More creative" was two questions, and every result made sense only after I separated them.</li><li><strong>Write the test down before the call.</strong> With sixty prompts tried, something will always look good. The results I trust are the ones I committed to in advance.</li><li><strong>Test the thing you ship, not the text inside it.</strong> The skill behaved differently from the prompt it wrapped, and the smaller model behaved differently from the larger one.</li><li><strong>Publish the result you did not want.</strong> I set out to release a tool. What I have is a clear answer about when prompts help, and it is more useful than a skill that works on some days.</li></ul>
+<p>The limits are real. Two models from one family, in one month. Small samples. Only tasks a program can score, so nothing here speaks to essays, designs or code. And "original" always means beating the model's own plain answers, not being new to the world.</p>
+<p>Everything is public: every prompt, every plan, one record per model call, the scoring code and the full write-up.</p>
+<p><strong>Repository:</strong> <a href="https://github.com/rafaelsztutman/llm-originality-research">https://github.com/rafaelsztutman/llm-originality-research</a></p>
+<p><strong>What is the prompt trick you trust most, and have you tested it against just letting the model think longer?</strong></p>
+</body>
+</html>

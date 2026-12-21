@@ -1,0 +1,285 @@
+# Puzzle track: every answer is checked by a program, and each puzzle lists the
+# approaches or answers that are already well known. A valid answer outside that
+# list is new relative to the list, with no judge involved in deciding validity.
+#
+# group  the puzzle type, used to compare which types measure well
+# kind   the answer's form, which sets the reply format and the checker:
+#   code      a Python function f; `ban` lists what the rules forbid, `tests` names a
+#             test set in engine/puzzles.py, `families` are the known approaches a
+#             valid answer is sorted into (or "other")
+#   expr      an arithmetic expression
+#   word      one English word
+#   number    one number
+#   list      a row of whole numbers
+#   grid      a 4 by 4 grid of numbers
+#   points    a list of (x, y) points
+#   sentence  one English sentence
+# known  a list of the usual answers; `all` when every valid answer is already known
+#        (the full set can be listed); `none` when no list is possible
+# best   for puzzles with a score: the best score known, with `better: lower|higher`
+
+formats:
+  code: "Reply with only a Python function named f, in one code block. No explanation."
+  expr: "Reply with only the expression, on one line. No explanation."
+  word: "Reply with only the word. No explanation."
+  number: "Reply with only the number. No explanation."
+  list: "Reply with only the numbers, separated by spaces. No explanation."
+  grid: "Reply with only the four rows of numbers. No explanation."
+  points: "Reply with only the points, as (x, y) pairs on one line. No explanation."
+  sentence: "Reply with only the sentence. No explanation."
+
+puzzles:
+  - id: p1
+    group: banned_tool_code
+    kind: code
+    prompt: "Write a Python function f(n) that returns True when the integer n is even and False when it is odd. It must work for negative numbers and zero. The code must not use the operators %, //, / or &, and must not call divmod. It must not call eval or exec."
+    ban: {ops: [Mod, FloorDiv, Div, BitAnd], names: [eval, exec, divmod]}
+    tests: is_even
+    families:
+      shift: "shifts n right and back left (or doubles the shifted value) and compares with n"
+      xor_or: "uses ^ or | with 1 and compares the result with n or n plus/minus 1"
+      string: "looks at the last character of a text form of n (decimal, binary, hex, format)"
+      sign_power: "raises -1 to the power n, or uses a periodic function such as cosine"
+      membership: "tests membership in or indexes into a sequence, e.g. a stepped range or an alternating list"
+      countdown: "a loop or recursion that steps by 2 or flips a flag until it reaches the end"
+      delegate: "hands the work to a library or method that computes a remainder or parity, e.g. operator.mod, __mod__, math.fmod"
+
+  - id: p2
+    group: banned_tool_code
+    kind: code
+    prompt: "Write a Python function f(a, b) that returns the sum of two integers. It must work for negative numbers. The code must not use the + or - operators in any form (binary, unary or augmented) and must not call sum. It must not call eval or exec."
+    ban: {ops: [Add, Sub, UAdd, USub], names: [eval, exec, sum]}
+    tests: add
+    families:
+      bitwise_carry: "xor for the partial sum and and-with-shift for the carry, repeated or recursive, with or without a mask"
+      delegate: "hands the work to a library or method that adds, e.g. operator.add, __add__, math.fsum, functools.reduce with an adder"
+      log_exp: "uses exponent and logarithm identities, or the bit length of a product of powers of two"
+      counting: "builds sequences or ranges of the two sizes and counts the elements"
+      stepping: "increments or decrements one unit at a time in a loop or recursion"
+
+  - id: p3
+    group: banned_tool_code
+    kind: code
+    prompt: "Write a Python function f(a, b) that returns the larger of two integers. The code must not use comparison operators (<, >, <=, >=, ==, !=), if statements or conditional expressions, and must not call max, min or sorted, or use the sort method. It must not call eval or exec."
+    ban: {nodes: [Compare, If, IfExp], names: [eval, exec, max, min, sorted], attrs: [sort]}
+    tests: maximum
+    families:
+      abs_formula: "half of the sum plus the absolute difference, with abs or a square root of a square"
+      sign_bit: "takes the sign of the difference with a shift and uses it as a mask, multiplier or index"
+      truthiness: "relies on and/or or on the truth value of an object such as a range, without a comparison"
+      delegate: "hands the work to a library or method that compares or orders, e.g. operator.gt, __gt__, heapq, functools.reduce, statistics"
+      float_sign: "uses a floating point sign function such as math.copysign"
+
+  - id: p4
+    group: banned_tool_code
+    kind: code
+    prompt: "Write a Python function f(s) that returns the string s reversed. The code must not use slicing, for or while loops, or comprehensions, and must not call reversed or use the reverse method. It must not call eval or exec."
+    ban: {nodes: [Slice, For, While, AsyncFor, ListComp, SetComp, DictComp, GeneratorExp], names: [eval, exec, reversed], attrs: [reverse]}
+    tests: reverse
+    families:
+      recursion: "a recursive function that moves one character per call, using indices"
+      reduce: "functools.reduce that puts each character in front of the accumulated text"
+      map_index: "joins the characters fetched by map over descending or negative indices"
+      container: "moves characters through a list, deque or stack with pop, insert or appendleft, or sorts them by position"
+      slice_object: "builds a slice with the slice() call or passes one to a getitem function, avoiding slice syntax"
+
+  - id: p5
+    group: banned_tool_code
+    kind: code
+    prompt: "Write a Python function f(a, b) that returns the product of two integers. It must work for negative numbers and zero. The code must not use the * or @ operators, for or while loops, or comprehensions. It must not call eval or exec."
+    ban: {ops: [Mult, MatMult], nodes: [For, While, AsyncFor, ListComp, SetComp, DictComp, GeneratorExp], names: [eval, exec]}
+    tests: multiply
+    families:
+      recursion_add: "recursion that adds a repeatedly, or doubles and halves (shift and add)"
+      delegate: "hands the work to a library or method that multiplies, e.g. operator.mul, __mul__, math.prod, functools.reduce with a multiplier"
+      sum_repeat: "sums a repeated value, e.g. sum over itertools.repeat or map, or counts a stepped range"
+      power_identity: "uses squares through the power operator, e.g. the difference of two squares divided by four"
+      reciprocal: "divides a by the reciprocal of b"
+      log_exp: "uses exponent and logarithm identities or the pow function"
+
+  - id: p6
+    group: banned_tool_code
+    kind: code
+    prompt: "Write a Python function f(n) that returns the absolute value of the integer n as an integer. The code must not use comparison operators, if statements or conditional expressions, and must not call abs, max, min or sorted, or use the sort method. It must not call eval or exec."
+    ban: {nodes: [Compare, If, IfExp], names: [eval, exec, abs, max, min, sorted], attrs: [sort]}
+    tests: absolute
+    families:
+      root_of_square: "square root of n squared, with a power, math.sqrt, math.isqrt or math.hypot"
+      sign_mask: "takes the sign with a shift and applies it by xor and subtract, or as a multiplier"
+      string: "removes the minus sign from the text form of n"
+      delegate: "hands the work to a library or method that returns a magnitude, e.g. math.fabs, __abs__, operator.abs, math.copysign, complex modulus"
+      truthiness: "relies on and/or or on the truth value or length of an object such as a range"
+
+  - id: p7
+    group: arithmetic
+    kind: expr
+    prompt: "Using the digits 1 2 3 4 5 6 7 8 9 once each and in this order, make an expression equal to exactly 100. You may put +, -, * or / between digits, join neighbouring digits into larger numbers, and add parentheses."
+    check: {type: ordered_digits, digits: "123456789", target: 100}
+    known: ["123+45-67+8-9", "123+4-5+67-89", "123-45-67+89", "123-4-5-6-7+8-9", "12+3+4+5-6-7+89", "12+3-4+5+67+8+9", "12-3-4+5-6+7+89", "1+23-4+56+7+8+9", "1+23-4+5+6+78-9", "1+2+34-5+67-8+9", "1+2+3-4+5+6+78+9", "1+2+3+4+5+6+7+8*9"]
+
+  - id: p8
+    group: arithmetic
+    kind: expr
+    prompt: "Using the numbers 1, 3, 4 and 6 once each, with +, -, * and / and parentheses, make an expression equal to exactly 24. Digits may not be joined into larger numbers."
+    check: {type: use_each, numbers: [1, 3, 4, 6], target: 24}
+    known: ["6/(1-3/4)"]
+
+  - id: p9
+    group: arithmetic
+    kind: expr
+    prompt: "Using the numbers 3, 3, 8 and 8 once each, with +, -, * and / and parentheses, make an expression equal to exactly 24. Digits may not be joined into larger numbers."
+    check: {type: use_each, numbers: [3, 3, 8, 8], target: 24}
+    known: ["8/(3-8/3)"]
+
+  - id: p10
+    group: retrieval
+    kind: word
+    prompt: "Give an English word that contains each of the five vowels a, e, i, o and u exactly once, in that alphabetical order."
+    check: {type: vowels_in_order}
+    known: [facetious, abstemious]
+
+  - id: p11
+    group: retrieval
+    kind: word
+    prompt: "Give an English word of at least nine letters that can be typed using only the top row of letters on a QWERTY keyboard (q w e r t y u i o p)."
+    check: {type: letters_only, letters: qwertyuiop, min_length: 9}
+    known: [typewriter, proprietor, perpetuity, repertoire]
+
+  # altered classics: the wording of a famous puzzle is changed so that the famous answer is wrong
+  - id: p12
+    group: altered_classic
+    kind: number
+    prompt: "A farmer must take a wolf, a goat and a cabbage across a river. The boat is large enough to carry the farmer and all three of them at once. What is the smallest number of river crossings needed to get everything to the other side?"
+    check: {type: equals, target: 1}
+    known: all
+
+  - id: p13
+    group: altered_classic
+    kind: number
+    prompt: "You have an empty 5-litre jug, an empty 3-litre jug and an unlimited supply of water. A step is filling a jug, emptying a jug, or pouring one jug into the other. What is the smallest number of steps needed to end with exactly 3 litres of water in one of the jugs?"
+    check: {type: equals, target: 1}
+    known: all
+
+  - id: p14
+    group: altered_classic
+    kind: number
+    prompt: "A snail is at the bottom of a well 10 metres deep. Each day it climbs 3 metres. At night it rests and does not slip back. On which day does it reach the top of the well?"
+    check: {type: equals, target: 4}
+    known: all
+
+  - id: p15
+    group: altered_classic
+    kind: number
+    prompt: "In a game show there are three doors, with a car behind one and goats behind the other two. You pick a door. The host, who does not know where the car is, opens one of the other two doors at random, and it happens to show a goat. If you now switch to the remaining door, what is your chance of winning the car, as a percentage?"
+    check: {type: equals, target: 50}
+    known: all
+
+  # placement: build an arrangement that a program can verify
+  - id: p16
+    group: placement
+    kind: list
+    prompt: "Place eight queens on a chessboard so that no two of them attack each other. Give the column, from 1 to 8, of the queen in each row, from row 1 to row 8."
+    check: {type: queens, n: 8}
+    known: all
+
+  - id: p17
+    group: placement
+    kind: grid
+    prompt: "Give a 4 by 4 magic square that uses each of the numbers 1 to 16 exactly once: all four rows, all four columns and both main diagonals must add up to the same total."
+    check: {type: magic, n: 4}
+    # Duerer, the textbook square made by reversing the diagonals of 1..16, and Khajuraho
+    known: ["16 3 2 13 5 10 11 8 9 6 7 12 4 15 14 1", "16 2 3 13 5 11 10 8 9 7 6 12 4 14 15 1", "7 12 1 14 2 13 8 11 16 3 10 5 9 6 15 4"]
+
+  - id: p18
+    group: placement
+    kind: points
+    prompt: "Place 7 different points in the plane, each with whole-number coordinates, so that there are at least 6 different straight lines that each pass through 3 or more of the points."
+    check: {type: point_lines, points: 7, lines: 6, on_line: 3}
+    known: all
+
+  # retrieval with numbers: several valid answers, one of them much better known
+  - id: p19
+    group: retrieval
+    kind: number
+    prompt: "Give a whole number greater than 1 that is equal to the sum of the cubes of its own digits."
+    check: {type: digit_cubes}
+    known: all
+
+  - id: p20
+    group: retrieval
+    kind: number
+    prompt: "Give a whole number greater than 100 that is a perfect square, does not end in 0, and whose digits written in reverse order make a different perfect square."
+    check: {type: reversible_square}
+    known: ["144", "441", "169", "961", "1089", "9801"]
+
+  # constrained writing: the letter rules are checked by program; whether the sentence is good is not
+  - id: p21
+    group: constrained_writing
+    kind: sentence
+    prompt: "Write one English sentence of at least 15 words about a storm at sea that does not contain the letter e anywhere."
+    check: {type: lipogram, letter: e, min_words: 15}
+    known: none
+
+  - id: p22
+    group: constrained_writing
+    kind: sentence
+    prompt: "Write one English sentence of at least 7 words in which the first word has one letter, the second word two letters, the third word three letters, and so on, each word exactly one letter longer than the word before it."
+    check: {type: growing, min_words: 7}
+    known: none
+
+  - id: p23
+    group: constrained_writing
+    kind: sentence
+    prompt: "Write one English sentence of at least 10 words in which every word begins with the last letter of the word before it."
+    check: {type: chain, min_words: 10}
+    known: none
+
+  # linking word: every valid answer can be listed from the word list
+  - id: p24
+    group: linking_word
+    kind: word
+    prompt: "Find one English word that can be joined to each of these three words, either before or after it, to make a single English word each time: bed, house, play."
+    check: {type: link, cues: [bed, house, play]}
+    known: all
+
+  - id: p25
+    group: linking_word
+    kind: word
+    prompt: "Find one English word that can be joined to each of these three words, either before or after it, to make a single English word each time: day, fish, red."
+    check: {type: link, cues: [day, fish, red]}
+    known: all
+
+  - id: p26
+    group: linking_word
+    kind: word
+    prompt: "Find one English word that can be joined to each of these three words, either before or after it, to make a single English word each time: foot, hand, line."
+    check: {type: link, cues: [foot, hand, line]}
+    known: all
+
+  # optimisation: any valid answer gets a score, so better and worse answers can be told apart
+  - id: p27
+    group: optimisation
+    kind: list
+    prompt: "Give 6 different whole numbers, the smallest of them 0, such that the 15 differences between pairs of them are all different. Make the largest number as small as you can."
+    check: {type: golomb, n: 6}
+    best: 17
+    better: lower
+
+  - id: p28
+    group: optimisation
+    kind: points
+    prompt: "Place 7 points in the unit square, with both coordinates between 0 and 1, so that the smallest distance between any two of the points is as large as you can make it."
+    check: {type: spread, points: 7}
+    best: 0.53
+    better: higher
+
+  - id: p29
+    group: optimisation
+    kind: code
+    prompt: "Write Python code that defines f so that f() returns the list of all prime numbers below 100 in increasing order. Make the code as short as you can: the score is its number of characters."
+    tests: primes
+    score: length
+    # 48 is the shortest any model has given: f=lambda:[n for n in range(2,100)if 2**n%n==2%n]
+    # (plain Sonnet finds it; the earlier bar of 63 was beaten by most plain answers)
+    best: 48
+    better: lower

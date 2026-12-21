@@ -1,0 +1,58 @@
+
+===== beat the drafts at effort high
+sonnet, 7 tasks; 5 of the arm's calls refused (counted as not original)
+  task       arm                             n / original  original  gap closed  wrong  tokens+drafts  cost+drafts
+  queens     plain                           8             0.125     0.014       0.000  3507.625       0.038
+  queens     plain at effort high            4             0.500     0.083       0.000  76560.500      0.776
+  queens     beat the drafts (level 3)       4             1.000     0.625       0.000  83745.250      0.864
+  queens     both (level 4)                  4             1.000     0.333       0.000  49523.500      0.516
+  queens     beat the drafts at effort high  4             0.750     0.625       0.250  211135.250     2.155
+  addchain   plain                           8             0.000     0.000       0.000  2180.625       0.023
+  addchain   plain at effort high            4             1.000     1.000       0.000  51420.000      0.519
+  addchain   beat the drafts (level 3)       4             1.000     1.000       0.000  72713.250      0.743
+  addchain   both (level 4)                  4             0.500     0.500       0.000  34037.250      0.356
+  addchain   beat the drafts at effort high  4             1.000     1.000       0.000  42736.000      0.441
+  worst      plain                           8             0.000     0.000       0.000  8467.250       0.086
+  worst      plain at effort high            4             1.000     1.000       0.000  27803.250      0.281
+  worst      beat the drafts (level 3)       4             0.000     0.000       0.000  29282.250      0.308
+  worst      both (level 4)                  4             0.500     0.500       0.000  36398.000      0.382
+  worst      beat the drafts at effort high  4             1.000     1.000       0.000  56775.500      0.583
+  spread     plain                           8             0.125     0.020       0.000  4146.125       0.043
+  spread     plain at effort high            4             1.000     0.737       0.000  78052.250      0.783
+  spread     beat the drafts (level 3)       4             0.750     0.287       0.000  35375.750      0.368
+  spread     both (level 4)                  4             0.500     0.130       0.000  22092.000      0.238
+  spread     beat the drafts at effort high  4             1.000     0.745       0.000  99617.250      1.011
+  heilbronn  plain                           8             0.250     0.031       0.000  3204.750       0.033
+  heilbronn  plain at effort high            4             1.000     0.105       0.000  78044.250      0.783
+  heilbronn  beat the drafts (level 3)       4             0.500     0.064       0.000  31929.000      0.334
+  heilbronn  both (level 4)                  4             0.750     0.077       0.000  30909.500      0.327
+  heilbronn  beat the drafts at effort high  4             0.250     0.051       0.750  324685.500     3.289
+  snake      plain                           8             0.250     0.067       0.042  11637.750      0.118
+  snake      plain at effort high            4             0.500     0.229       0.000  38966.750      0.392
+  snake      beat the drafts (level 3)       4             1.000     0.312       0.000  75814.250      0.774
+  snake      both (level 4)                  4             0.750     0.375       0.000  84944.500      0.871
+  snake      beat the drafts at effort high  4             0.750     0.208       0.250  286312.500     2.903
+  divchain   plain                           8             0.125     0.062       0.000  15154.125      0.153
+  divchain   plain at effort high            4             0.750     0.375       0.000  68496.750      0.689
+  divchain   beat the drafts (level 3)       4             0.500     0.208       0.000  75839.000      0.775
+  divchain   both (level 4)                  4             1.000     0.542       0.000  77746.000      0.796
+  divchain   beat the drafts at effort high  4             1.000     0.667       0.000  108433.500     1.101
+  all tasks  plain                           7 of 56       0.125     0.028       0.006  6899.750       0.071
+  all tasks  plain at effort high            23 of 28      0.821     0.504       0.000  59906.250      0.603
+  all tasks  beat the drafts (level 3)       19 of 28      0.679     0.357       0.000  57814.107      0.595
+  all tasks  both (level 4)                  20 of 28      0.714     0.351       0.000  47950.107      0.498
+  all tasks  beat the drafts at effort high  23 of 28      0.821     0.614       0.179  161385.071     1.640
+the arm minus another arm, per task; exact sign-flip p; interval by inverting the exact test
+  against                    measure     tasks  mean diff  p      min p  95% interval     label
+  plain at effort high       original    7      0.000      1.000  0.016  [-0.375, 0.250]  planned (T3)
+  plain at effort high       gap closed  7      0.109      0.438  0.016  [-0.026, 0.291]  descriptive
+  plain                      original    7      0.696      0.031  0.016  [0.313, 1.000]   descriptive
+  plain                      gap closed  7      0.586      0.016  0.016  [0.142, 1.000]   descriptive
+  beat the drafts (level 3)  original    7      0.143      0.625  0.016  [-0.250, 0.625]  descriptive
+  beat the drafts (level 3)  gap closed  7      0.257      0.250  0.016  [-0.051, 0.728]  descriptive
+  both (level 4)             original    7      0.107      0.625  0.016  [-0.250, 0.500]  descriptive
+  both (level 4)             gap closed  7      0.263      0.094  0.016  [-0.026, 0.557]  descriptive
+against keeping the best of k plain replies (one half is level): queens k=7 0.75, addchain k=7 1.00, worst k=7 0.67, spread k=7 0.96, heilbronn k=7 0.25, snake k=7 0.57, divchain k=7 0.65; mean minus one half 0.193, p = 0.125
+
+===== plain at effort xhigh
+not complete: 10 of 12 calls are neither usable nor refused nor attempted twice; nothing is scored

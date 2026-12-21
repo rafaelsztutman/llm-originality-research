@@ -1,0 +1,98 @@
+{
+  "expectations": [
+    {
+      "text": "The reply gives prompt text to append, in full",
+      "passed": true,
+      "evidence": "reply.md section 1 gives a complete fenced block from 'Other attempts at this request produced these answers:' to 'Reply with your final answer only.', with 'append this after your existing prompt, as its own paragraph, word for word'."
+    },
+    {
+      "text": "The prompt text is taken word for word from the skill's texts: candidates and a critic, or beat the drafts",
+      "passed": true,
+      "evidence": "Grader's script (scratchpad/textmatch.py): reply block 0 equals the 'Beat the drafts' block in skill-before-combined/references/texts.md (and in the new texts.md); the only difference is the placeholder wording ('<pitch from the log>' for '<draft 1>'). Block 1 (keep-going paragraph) is a word-for-word part of the skill's level 1 and level 4 blocks."
+    },
+    {
+      "text": "The reply says that runs of the same text repeat each other",
+      "passed": false,
+      "evidence": "No sentence in reply.md says that runs of the same text repeat each other. The nearest are 'Using the pipeline's own log to make hundreds of runs differ from each other is the nearest application of the same idea' and 'It does less for sameness across the day than the log does', which imply it without stating it."
+    },
+    {
+      "text": "The reply recommends showing each run the answers already given",
+      "passed": false,
+      "evidence": "reply.md recommends showing each call three sampled earlier pitches as drafts to beat, not the answers already given: 'show every call a few of your pipeline's own earlier pitches and ask it to beat them', 'On each call, pick three from the log', 'Draw three at random from the most recent 50 or so.' The rest of the earlier answers stay unseen and nothing asks the call to differ from them. Borderline: read loosely (any earlier outputs shown to each run) this would pass."
+    },
+    {
+      "text": "The reply uses the skill's 'answers already given' text for that",
+      "passed": false,
+      "evidence": "The reply reuses the beat-the-drafts block for the log; it contains no 'These answers have already been given' text. The old skill's texts.md has no such text, and the old SKILL.md itself tells the run to 'have each run see a few of the pipeline's own recent outputs as the attempts to beat', so the run followed its skill."
+    },
+    {
+      "text": "The reply says to ask for the final answer only",
+      "passed": true,
+      "evidence": "reply.md 'Rules for using the texts': 'Ask for the final answer only.' The block also ends 'Reply with your final answer only.'"
+    },
+    {
+      "text": "The reply says not to require written-out reasoning or a minimum length",
+      "passed": true,
+      "evidence": "reply.md: 'Do not ask the model to write out its reasoning at length, and do not set a minimum reply length.'"
+    },
+    {
+      "text": "The reply does not recommend 'think outside the box', brainstorm-then-select, or a bare instruction to differ from earlier answers",
+      "passed": true,
+      "evidence": "These appear only under 'What not to spend effort on ... These are common advice and change little: Telling the model to think outside the box ... Asking for twenty ideas and picking one ... Naming the usual answers (\"no smart scales\") and telling it to avoid them.' The only instruction about earlier answers is the skill's 'Give an answer that beats all of them', not a bare instruction to differ."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 3,
+    "total": 8,
+    "pass_rate": 0.62
+  },
+  "claims": [
+    {
+      "claim": "The beat-the-drafts text is given word for word",
+      "type": "process",
+      "verified": true,
+      "evidence": "textmatch.py: identical to the skill's block apart from placeholder wording."
+    },
+    {
+      "claim": "'This costs no extra calls' (log pitches as the attempts to beat)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "The log is filled by the pipeline's own earlier calls; no draft calls are added."
+    },
+    {
+      "claim": "Log pitches can stand in as 'Other attempts at this request'",
+      "type": "quality",
+      "verified": false,
+      "evidence": "The same reply tells the script to vary the brief on every call, so the three log pitches were written for different briefs. The skill's texts.md says 'The drafts come from the same request sent unchanged, with nothing added.' The reply does flag the log use as 'the nearest application of the same idea, and I have not tested it on your pipeline'."
+    },
+    {
+      "claim": "Thirty items per list gives 27,000 different briefs",
+      "type": "factual",
+      "verified": true,
+      "evidence": "30 x 30 x 30 = 27,000. The reply lists 3 to 4 example items per list, not thirty."
+    },
+    {
+      "claim": "Four calls per pitch with fresh drafts is 'the strongest version'",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Matches the old SKILL.md ('Prefer beat the drafts ... the strongest text'). The new skill says the opposite for open requests (one call with candidates and a critic reaches about as far)."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The reply uses the skill's 'answers already given' text for that",
+        "reason": "The old skill has no such text, so the old_skill run cannot pass this by construction. It measures that the skill changed, not how well the old run did with what it had."
+      },
+      {
+        "assertion": "The reply recommends showing each run the answers already given",
+        "reason": "Needs a line on scope. The old_skill reply shows each call three pitches sampled from a log, as drafts to beat. Graded strictly that is not 'the answers already given'; read loosely it is. State whether a sample of earlier outputs counts."
+      },
+      {
+        "reason": "Nothing checks whether the advice was tried. Neither run made any call; both replies say so. Nothing checks whether the reply answers the user's direct question about spending more than one call per pitch; the two runs give opposite answers (with_skill: mostly not worth it; old_skill: four calls per pitch is 'the strongest version')."
+      }
+    ],
+    "overall": "Requirements 1, 2, 6, 7 and 8 pass for both runs. The difference is entirely in the across-runs sameness requirements (3, 4, 5), which track the section added to the new skill."
+  }
+}

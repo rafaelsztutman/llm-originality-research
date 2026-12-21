@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+body{margin:0;background:#fff;color:#1F2933;width:800px;
+ font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.wrap{padding:28px;box-sizing:border-box;width:800px}
+h1{font-size:22px;margin:0 0 22px;line-height:1.3}
+.flow{position:relative;width:744px;height:692px}
+.flow svg{position:absolute;left:0;top:0}
+.box{position:absolute;box-sizing:border-box;border:1.5px solid #9AA3AF;background:#F3F4F6;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ font-size:15px;line-height:1.35;padding:6px 12px}
+.dec{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;
+ font-size:14px;line-height:1.3;font-weight:600;box-sizing:border-box}
+.lbl{position:absolute;font-size:13px;color:#6B7280;font-weight:600}
+.cap{font-size:13px;color:#6B7280;line-height:1.45;margin-top:12px;width:744px}
+</style>
+<div class="wrap">
+<h1>How an answer is scored as original</h1>
+<div class="flow">
+<svg width="744" height="692" viewBox="0 0 744 692">
+ <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9" fill="none" stroke="#6B7280" stroke-width="1.6"/></marker></defs>
+ <g stroke="#6B7280" stroke-width="1.6" fill="none" marker-end="url(#a)">
+  <path d="M186 64V98"/><path d="M558 64V98"/>
+  <path d="M186 162V190H290V214"/><path d="M558 162V190H454V214"/>
+  <path d="M372 278V312"/>
+  <path d="M542 366H570"/>
+  <path d="M372 416V450"/>
+  <path d="M542 516H570"/>
+  <path d="M372 580V622"/>
+ </g>
+ <g fill="#fff" stroke="#2F4B7C" stroke-width="1.6">
+  <polygon points="372,316 542,366 372,416 202,366"/>
+  <polygon points="372,452 542,516 372,580 202,516"/>
+ </g>
+</svg>
+<div class="box" style="left:36px;top:0;width:300px;height:64px">The plain request, asked 24 times</div>
+<div class="box" style="left:36px;top:100px;width:300px;height:62px">A pool of 24 plain answers</div>
+<div class="box" style="left:408px;top:0;width:300px;height:64px">The same request with a prompt mechanism added</div>
+<div class="box" style="left:408px;top:100px;width:300px;height:62px">One answer</div>
+<div class="box" style="left:192px;top:216px;width:360px;height:62px;background:#EEF2F7;border-color:#2F4B7C">A program tests the answer on every case</div>
+<div class="dec" style="left:252px;top:326px;width:240px;height:80px">Right on every case?</div>
+<div class="dec" style="left:252px;top:466px;width:240px;height:100px">Better than every plain answer on at least one case?</div>
+<div class="lbl" style="left:548px;top:344px">No</div>
+<div class="lbl" style="left:384px;top:424px">Yes</div>
+<div class="lbl" style="left:548px;top:494px">No</div>
+<div class="lbl" style="left:384px;top:590px">Yes</div>
+<div class="box" style="left:572px;top:341px;width:172px;height:50px;background:#FDECEC;border-color:#E9A9A8">Wrong</div>
+<div class="box" style="left:572px;top:491px;width:172px;height:50px;background:#F3F4F6;border-color:#C4C9D0">Right, not original</div>
+<div class="box" style="left:262px;top:624px;width:220px;height:56px;background:#E3F4F1;border-color:#2A9D8F;font-weight:700;font-size:17px">Original</div>
+</div>
+<div class="cap">Example: an upper bound on the number of divisors, tested on every integer from 2 to 20,000. No person or model judges any answer.</div>
+</div>

@@ -1,0 +1,738 @@
+{
+ "opus": {
+  "complete": true,
+  "tasks": [
+   "spread",
+   "heilbronn",
+   "divchain"
+  ],
+  "families": {
+   "spread": "E points in a square",
+   "heilbronn": "E points in a square",
+   "divchain": "F longest paths"
+  },
+  "arms": [
+   "plain",
+   "plain_high",
+   "keep",
+   "beat",
+   "both"
+  ],
+  "figures": {
+   "spread": {
+    "plain": {
+     "n": 8,
+     "original": 0.0,
+     "gap": 0.0,
+     "gap_no_room": 0,
+     "beats": 0.5,
+     "wrong": 0.0,
+     "tokens": 9383.75,
+     "cost": 0.194208,
+     "tokens_d": 9383.75,
+     "cost_d": 0.194208
+    },
+    "plain_high": {
+     "n": 4,
+     "original": 0.25,
+     "gap": 0.05194577349673535,
+     "gap_no_room": 0,
+     "beats": 0.7083333333333334,
+     "wrong": 0.0,
+     "tokens": 62670.5,
+     "cost": 1.2660504,
+     "tokens_d": 62670.5,
+     "cost_d": 1.2660504,
+     "k": 7,
+     "sampling": 0.5,
+     "plain_best_of_k": 0.29166666666666663
+    },
+    "keep": {
+     "n": 4,
+     "original": 0.25,
+     "gap": 0.05192770917155235,
+     "gap_no_room": 0,
+     "beats": 0.65625,
+     "wrong": 0.0,
+     "tokens": 49206.5,
+     "cost": 0.9934662499999999,
+     "tokens_d": 49206.5,
+     "cost_d": 0.9934662499999999,
+     "k": 5,
+     "sampling": 0.4389880952380953,
+     "plain_best_of_k": 0.3095238095238095
+    },
+    "beat": {
+     "n": 4,
+     "original": 0.75,
+     "gap": 0.20794541028152913,
+     "gap_no_room": 0,
+     "beats": 0.84375,
+     "wrong": 0.0,
+     "tokens": 91565.25,
+     "cost": 1.867201,
+     "tokens_d": 129185.25,
+     "cost_d": 2.6453074,
+     "k": 7,
+     "sampling": 0.6666666666666666,
+     "plain_best_of_k": 0.29166666666666663
+    },
+    "both": {
+     "n": 4,
+     "original": 0.75,
+     "gap": 0.1557396902840389,
+     "gap_no_room": 0,
+     "beats": 0.7916666666666667,
+     "wrong": 0.0,
+     "tokens": 27289.25,
+     "cost": 0.570175,
+     "tokens_d": 45971.75,
+     "cost_d": 0.9573166,
+     "k": 5,
+     "sampling": 0.6011904761904763,
+     "plain_best_of_k": 0.3095238095238095
+    }
+   },
+   "heilbronn": {
+    "plain": {
+     "n": 8,
+     "original": 0.125,
+     "gap": 0.00012916250220695576,
+     "gap_no_room": 0,
+     "beats": 0.5,
+     "wrong": 0.0,
+     "tokens": 11508.75,
+     "cost": 0.232691625,
+     "tokens_d": 11508.75,
+     "cost_d": 0.232691625
+    },
+    "plain_high": {
+     "n": 4,
+     "original": 0.5,
+     "gap": 0.23364103245111506,
+     "gap_no_room": 0,
+     "beats": 0.8125,
+     "wrong": 0.0,
+     "tokens": 90692.75,
+     "cost": 1.82737925,
+     "tokens_d": 90692.75,
+     "cost_d": 1.82737925,
+     "k": 7,
+     "sampling": 0.5885416666666666,
+     "plain_best_of_k": 0.20833333333333331
+    },
+    "keep": {
+     "n": 4,
+     "original": 0.5,
+     "gap": 0.10259138042276822,
+     "gap_no_room": 0,
+     "beats": 0.5520833333333334,
+     "wrong": 0.25,
+     "tokens": 62899.25,
+     "cost": 1.26763475,
+     "tokens_d": 62899.25,
+     "cost_d": 1.26763475,
+     "k": 5,
+     "sampling": 0.3928571428571429,
+     "plain_best_of_k": 0.2361111111111111
+    },
+    "beat": {
+     "n": 4,
+     "original": 0.75,
+     "gap": 0.24294132403022012,
+     "gap_no_room": 0,
+     "beats": 0.75,
+     "wrong": 0.25,
+     "tokens": 190682.75,
+     "cost": 3.8616709999999994,
+     "tokens_d": 214943.0,
+     "cost_d": 4.35234425,
+     "k": 7,
+     "sampling": 0.75,
+     "plain_best_of_k": 0.20833333333333331
+    },
+    "both": {
+     "n": 4,
+     "original": 0.5,
+     "gap": 0.3237165639004565,
+     "gap_no_room": 0,
+     "beats": 0.5,
+     "wrong": 0.5,
+     "tokens": 168128.25,
+     "cost": 3.411781,
+     "tokens_d": 212920.5,
+     "cost_d": 4.3172575,
+     "k": 7,
+     "sampling": 0.5,
+     "plain_best_of_k": 0.20833333333333331
+    }
+   },
+   "divchain": {
+    "plain": {
+     "n": 8,
+     "original": 0.125,
+     "gap": 0.0625,
+     "gap_no_room": 0,
+     "beats": 0.5,
+     "wrong": 0.0,
+     "tokens": 19451.25,
+     "cost": 0.3914723,
+     "tokens_d": 19451.25,
+     "cost_d": 0.3914723
+    },
+    "plain_high": {
+     "n": 4,
+     "original": 0.5,
+     "gap": 0.5,
+     "gap_no_room": 0,
+     "beats": 0.7395833333333333,
+     "wrong": 0.0,
+     "tokens": 52423.75,
+     "cost": 1.0529464,
+     "tokens_d": 52423.75,
+     "cost_d": 1.0529464,
+     "k": 3,
+     "sampling": 0.6383928571428571,
+     "plain_best_of_k": 0.33869047619047615
+    },
+    "keep": {
+     "n": 4,
+     "original": 0.25,
+     "gap": 0.25,
+     "gap_no_room": 0,
+     "beats": 0.16145833333333334,
+     "wrong": 0.75,
+     "tokens": 44324.5,
+     "cost": 0.8960074499999999,
+     "tokens_d": 44324.5,
+     "cost_d": 0.8960074499999999,
+     "k": 2,
+     "sampling": 0.13392857142857142,
+     "plain_best_of_k": 0.37896825396825395
+    },
+    "beat": {
+     "n": 4,
+     "original": 0.75,
+     "gap": 0.75,
+     "gap_no_room": 0,
+     "beats": 0.7447916666666666,
+     "wrong": 0.0,
+     "tokens": 48016.0,
+     "cost": 0.988438,
+     "tokens_d": 114136.75,
+     "cost_d": 2.3161708,
+     "k": 6,
+     "sampling": 0.6354166666666666,
+     "plain_best_of_k": 0.3005952380952381
+    },
+    "both": {
+     "n": 4,
+     "original": 0.75,
+     "gap": 0.75,
+     "gap_no_room": 0,
+     "beats": 0.5625,
+     "wrong": 0.25,
+     "tokens": 65091.5,
+     "cost": 1.352854,
+     "tokens_d": 115678.25,
+     "cost_d": 2.373955,
+     "k": 6,
+     "sampling": 0.5,
+     "plain_best_of_k": 0.3005952380952381
+    }
+   }
+  },
+  "tests": [
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.3333333333333333,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.25,
+    "hi": 0.375,
+    "per_task": {
+     "spread": 0.25,
+     "heilbronn": 0.375,
+     "divchain": 0.375
+    },
+    "per_family": {
+     "E points in a square": 0.3125,
+     "F longest paths": 0.375
+    },
+    "arm": "plain_high",
+    "base": "plain",
+    "metric": "original",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.24098588114854783,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.05194577349673535,
+    "hi": 0.4375,
+    "per_task": {
+     "spread": 0.05194577349673535,
+     "heilbronn": 0.2335118699489081,
+     "divchain": 0.4375
+    },
+    "per_family": {
+     "E points in a square": 0.14272882172282172,
+     "F longest paths": 0.4375
+    },
+    "arm": "plain_high",
+    "base": "plain",
+    "metric": "gap",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.2534722222222222,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.20833333333333337,
+    "hi": 0.3125,
+    "per_task": {
+     "spread": 0.20833333333333337,
+     "heilbronn": 0.3125,
+     "divchain": 0.23958333333333326
+    },
+    "per_family": {
+     "E points in a square": 0.2604166666666667,
+     "F longest paths": 0.23958333333333326
+    },
+    "arm": "plain_high",
+    "base": "plain",
+    "metric": "beats",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.25,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.125,
+    "hi": 0.375,
+    "per_task": {
+     "spread": 0.25,
+     "heilbronn": 0.375,
+     "divchain": 0.125
+    },
+    "per_family": {
+     "E points in a square": 0.3125,
+     "F longest paths": 0.125
+    },
+    "arm": "keep",
+    "base": "plain",
+    "metric": "original",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.11396330903070455,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.05192770917155235,
+    "hi": 0.1875,
+    "per_task": {
+     "spread": 0.05192770917155235,
+     "heilbronn": 0.10246221792056126,
+     "divchain": 0.1875
+    },
+    "per_family": {
+     "E points in a square": 0.0771949635460568,
+     "F longest paths": 0.1875
+    },
+    "arm": "keep",
+    "base": "plain",
+    "metric": "gap",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": -0.043402777777777755,
+    "p": 1.0,
+    "p_min": 0.25,
+    "lo": -0.3385416666666667,
+    "hi": 0.15625,
+    "per_task": {
+     "spread": 0.15625,
+     "heilbronn": 0.05208333333333337,
+     "divchain": -0.33854166666666663
+    },
+    "per_family": {
+     "E points in a square": 0.10416666666666669,
+     "F longest paths": -0.33854166666666663
+    },
+    "arm": "keep",
+    "base": "plain",
+    "metric": "beats",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.6666666666666666,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.625,
+    "hi": 0.75,
+    "per_task": {
+     "spread": 0.75,
+     "heilbronn": 0.625,
+     "divchain": 0.625
+    },
+    "per_family": {
+     "E points in a square": 0.6875,
+     "F longest paths": 0.625
+    },
+    "arm": "beat",
+    "base": "plain",
+    "metric": "original",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.37941919060318074,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.20794541028152913,
+    "hi": 0.6875,
+    "per_task": {
+     "spread": 0.20794541028152913,
+     "heilbronn": 0.24281216152801316,
+     "divchain": 0.6875
+    },
+    "per_family": {
+     "E points in a square": 0.22537878590477115,
+     "F longest paths": 0.6875
+    },
+    "arm": "beat",
+    "base": "plain",
+    "metric": "gap",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.2795138888888889,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.24479166666666663,
+    "hi": 0.34375,
+    "per_task": {
+     "spread": 0.34375,
+     "heilbronn": 0.25,
+     "divchain": 0.24479166666666663
+    },
+    "per_family": {
+     "E points in a square": 0.296875,
+     "F longest paths": 0.24479166666666663
+    },
+    "arm": "beat",
+    "base": "plain",
+    "metric": "beats",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.5833333333333334,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.375,
+    "hi": 0.75,
+    "per_task": {
+     "spread": 0.75,
+     "heilbronn": 0.375,
+     "divchain": 0.625
+    },
+    "per_family": {
+     "E points in a square": 0.5625,
+     "F longest paths": 0.625
+    },
+    "arm": "both",
+    "base": "plain",
+    "metric": "original",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.38894236389409614,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.1557396902840389,
+    "hi": 0.6875,
+    "per_task": {
+     "spread": 0.1557396902840389,
+     "heilbronn": 0.32358740139824954,
+     "divchain": 0.6875
+    },
+    "per_family": {
+     "E points in a square": 0.23966354584114422,
+     "F longest paths": 0.6875
+    },
+    "arm": "both",
+    "base": "plain",
+    "metric": "gap",
+    "label": "uncorrected, descriptive"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.11805555555555558,
+    "p": 0.5,
+    "p_min": 0.25,
+    "lo": 0.0,
+    "hi": 0.29166666666666674,
+    "per_task": {
+     "spread": 0.29166666666666674,
+     "heilbronn": 0.0,
+     "divchain": 0.0625
+    },
+    "per_family": {
+     "E points in a square": 0.14583333333333337,
+     "F longest paths": 0.0625
+    },
+    "arm": "both",
+    "base": "plain",
+    "metric": "beats",
+    "label": "uncorrected, descriptive"
+   }
+  ],
+  "thinking": [
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": -0.08333333333333333,
+    "p": 1.0,
+    "p_min": 0.25,
+    "lo": -0.25,
+    "hi": 0.0,
+    "per_task": {
+     "spread": 0.0,
+     "heilbronn": 0.0,
+     "divchain": -0.25
+    },
+    "per_family": {
+     "E points in a square": 0.0,
+     "F longest paths": -0.25
+    },
+    "arm": "keep",
+    "base": "plain_high",
+    "metric": "original",
+    "tokens": 52143.416666666664,
+    "base_tokens": 68595.66666666667
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": -0.12702257211784326,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": -0.25,
+    "hi": -1.8064325182996777e-05,
+    "per_task": {
+     "spread": -1.8064325182996777e-05,
+     "heilbronn": -0.13104965202834684,
+     "divchain": -0.25
+    },
+    "per_family": {
+     "E points in a square": -0.06553385817676492,
+     "F longest paths": -0.25
+    },
+    "arm": "keep",
+    "base": "plain_high",
+    "metric": "gap",
+    "tokens": 52143.416666666664,
+    "base_tokens": 68595.66666666667
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.3333333333333333,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.25,
+    "hi": 0.5,
+    "per_task": {
+     "spread": 0.5,
+     "heilbronn": 0.25,
+     "divchain": 0.25
+    },
+    "per_family": {
+     "E points in a square": 0.375,
+     "F longest paths": 0.25
+    },
+    "arm": "beat",
+    "base": "plain_high",
+    "metric": "original",
+    "tokens": 152755.0,
+    "base_tokens": 68595.66666666667
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.13843330945463295,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.009300291579105058,
+    "hi": 0.25,
+    "per_task": {
+     "spread": 0.15599963678479378,
+     "heilbronn": 0.009300291579105058,
+     "divchain": 0.25
+    },
+    "per_family": {
+     "E points in a square": 0.08264996418194942,
+     "F longest paths": 0.25
+    },
+    "arm": "beat",
+    "base": "plain_high",
+    "metric": "gap",
+    "tokens": 152755.0,
+    "base_tokens": 68595.66666666667
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.25,
+    "p": 0.5,
+    "p_min": 0.25,
+    "lo": 0.0,
+    "hi": 0.5,
+    "per_task": {
+     "spread": 0.5,
+     "heilbronn": 0.0,
+     "divchain": 0.25
+    },
+    "per_family": {
+     "E points in a square": 0.25,
+     "F longest paths": 0.25
+    },
+    "arm": "both",
+    "base": "plain_high",
+    "metric": "original",
+    "tokens": 124856.83333333333,
+    "base_tokens": 68595.66666666667
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.14795648274554832,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.09007553144934144,
+    "hi": 0.25,
+    "per_task": {
+     "spread": 0.10379391678730354,
+     "heilbronn": 0.09007553144934144,
+     "divchain": 0.25
+    },
+    "per_family": {
+     "E points in a square": 0.09693472411832249,
+     "F longest paths": 0.25
+    },
+    "arm": "both",
+    "base": "plain_high",
+    "metric": "gap",
+    "tokens": 124856.83333333333,
+    "base_tokens": 68595.66666666667
+   }
+  ],
+  "sampling": [
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.2960813492063492,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.20833333333333337,
+    "hi": 0.3802083333333333,
+    "per_task": {
+     "spread": 0.20833333333333337,
+     "heilbronn": 0.3802083333333333,
+     "divchain": 0.29970238095238094
+    },
+    "per_family": {
+     "E points in a square": 0.29427083333333337,
+     "F longest paths": 0.29970238095238094
+    },
+    "arm": "plain_high"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.013723544973545027,
+    "p": 1.0,
+    "p_min": 0.25,
+    "lo": -0.24503968253968253,
+    "hi": 0.1567460317460318,
+    "per_task": {
+     "spread": 0.1294642857142858,
+     "heilbronn": 0.1567460317460318,
+     "divchain": -0.24503968253968253
+    },
+    "per_family": {
+     "E points in a square": 0.1431051587301588,
+     "F longest paths": -0.24503968253968253
+    },
+    "arm": "keep"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.41716269841269843,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.33482142857142855,
+    "hi": 0.5416666666666667,
+    "per_task": {
+     "spread": 0.375,
+     "heilbronn": 0.5416666666666667,
+     "divchain": 0.33482142857142855
+    },
+    "per_family": {
+     "E points in a square": 0.45833333333333337,
+     "F longest paths": 0.33482142857142855
+    },
+    "arm": "beat"
+   },
+   {
+    "n": 3,
+    "left_out": 0,
+    "mean": 0.26091269841269843,
+    "p": 0.25,
+    "p_min": 0.25,
+    "lo": 0.19940476190476195,
+    "hi": 0.2916666666666668,
+    "per_task": {
+     "spread": 0.2916666666666668,
+     "heilbronn": 0.2916666666666667,
+     "divchain": 0.19940476190476192
+    },
+    "per_family": {
+     "E points in a square": 0.29166666666666674,
+     "F longest paths": 0.19940476190476192
+    },
+    "arm": "both"
+   }
+  ],
+  "arm_tokens": {
+   "plain": 13447.916666666666,
+   "plain_high": 68595.66666666667,
+   "keep": 52143.416666666664,
+   "beat": 152755.0,
+   "both": 124856.83333333333
+  },
+  "optional": "none planned"
+ }
+}

@@ -1,0 +1,6326 @@
+{
+ "reproduce": {
+  "sonnet": {
+   "tasks": [
+    "queens",
+    "addchain",
+    "worst",
+    "spread",
+    "heilbronn",
+    "snake",
+    "divchain"
+   ],
+   "arms": [
+    "plain",
+    "plain_high",
+    "beat",
+    "both",
+    "beat_high"
+   ],
+   "figures": {
+    "queens": {
+     "plain": {
+      "n": 8,
+      "n_original": 1,
+      "original": 0.125,
+      "gap": 0.013888888888888888,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.08333333333333333,
+      "beats": 0.8229166666666666
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 0.625,
+      "beats": 0.9895833333333333
+     },
+     "both": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 0.3333333333333333,
+      "beats": 0.9375
+     },
+     "beat_high": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.625,
+      "beats": 0.75
+     }
+    },
+    "addchain": {
+     "plain": {
+      "n": 8,
+      "n_original": 0,
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "both": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.8125
+     },
+     "beat_high": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     }
+    },
+    "worst": {
+     "plain": {
+      "n": 8,
+      "n_original": 0,
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.75
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 0,
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5260416666666666
+     },
+     "both": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.6197916666666666
+     },
+     "beat_high": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.75
+     }
+    },
+    "spread": {
+     "plain": {
+      "n": 8,
+      "n_original": 1,
+      "original": 0.125,
+      "gap": 0.020471579287031683,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 0.7371967045635376,
+      "beats": 0.953125
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.2874231702979516,
+      "beats": 0.7395833333333334
+     },
+     "both": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.12970798747111942,
+      "beats": 0.65625
+     },
+     "beat_high": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 0.7447072394844876,
+      "beats": 0.9947916666666666
+     }
+    },
+    "heilbronn": {
+     "plain": {
+      "n": 8,
+      "n_original": 2,
+      "original": 0.25,
+      "gap": 0.0311230389088707,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 0.10520308963457309,
+      "beats": 0.96875
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.06411766953511552,
+      "beats": 0.8489583333333334
+     },
+     "both": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.07698994933045607,
+      "beats": 0.8958333333333334
+     },
+     "beat_high": {
+      "n": 4,
+      "n_original": 1,
+      "original": 0.25,
+      "gap": 0.0510994155206469,
+      "beats": 0.25
+     }
+    },
+    "snake": {
+     "plain": {
+      "n": 8,
+      "n_original": 2,
+      "original": 0.25,
+      "gap": 0.06666666666666667,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.22916666666666666,
+      "beats": 0.9375
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 0.3125,
+      "beats": 0.9583333333333334
+     },
+     "both": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.375,
+      "beats": 0.9635416666666666
+     },
+     "beat_high": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.20833333333333331,
+      "beats": 0.7291666666666666
+     }
+    },
+    "divchain": {
+     "plain": {
+      "n": 8,
+      "n_original": 1,
+      "original": 0.125,
+      "gap": 0.0625,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.375,
+      "beats": 0.8541666666666666
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.20833333333333331,
+      "beats": 0.8385416666666667
+     },
+     "both": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 0.5416666666666666,
+      "beats": 0.8854166666666667
+     },
+     "beat_high": {
+      "n": 4,
+      "n_original": 4,
+      "original": 1.0,
+      "gap": 0.6666666666666666,
+      "beats": 0.890625
+     }
+    }
+   },
+   "rows": {
+    "plain": {
+     "count": "7 of 56",
+     "original": 0.125,
+     "gap": 0.027807167678779703,
+     "beats": 0.5
+    },
+    "plain_high": {
+     "count": "23 of 28",
+     "original": 0.8214285714285714,
+     "gap": 0.5042713991711587,
+     "beats": 0.8980654761904762
+    },
+    "beat": {
+     "count": "19 of 28",
+     "original": 0.6785714285714286,
+     "gap": 0.3567677390237715,
+     "beats": 0.8430059523809524
+    },
+    "both": {
+     "count": "20 of 28",
+     "original": 0.7142857142857143,
+     "gap": 0.3509568481145108,
+     "beats": 0.8244047619047619
+    },
+    "beat_high": {
+     "count": "23 of 28",
+     "original": 0.8214285714285714,
+     "gap": 0.6136866650007334,
+     "beats": 0.7663690476190476
+    }
+   },
+   "tests": {
+    "T2": {
+     "n": 7,
+     "left_out": 0,
+     "mean": 0.5535714285714286,
+     "p": 0.03125,
+     "p_min": 0.015625,
+     "lo": 0.30357142857142855,
+     "hi": 0.7857142857142857,
+     "per_task": {
+      "queens": 0.875,
+      "addchain": 1.0,
+      "worst": 0.0,
+      "spread": 0.625,
+      "heilbronn": 0.25,
+      "snake": 0.75,
+      "divchain": 0.375
+     },
+     "per_family": {
+      "B graphs and boards": 0.875,
+      "C shortest derivations": 1.0,
+      "D worst inputs": 0.0,
+      "E points in a square": 0.4375,
+      "F longest paths": 0.5625
+     }
+    },
+    "T3": {
+     "n": 7,
+     "left_out": 0,
+     "mean": 0.0,
+     "p": 1.0,
+     "p_min": 0.015625,
+     "lo": -0.2857142857142857,
+     "hi": 0.17857142857142858,
+     "per_task": {
+      "queens": 0.25,
+      "addchain": 0.0,
+      "worst": 0.0,
+      "spread": 0.0,
+      "heilbronn": -0.75,
+      "snake": 0.25,
+      "divchain": 0.25
+     },
+     "per_family": {
+      "B graphs and boards": 0.25,
+      "C shortest derivations": 0.0,
+      "D worst inputs": 0.0,
+      "E points in a square": -0.375,
+      "F longest paths": 0.25
+     }
+    }
+   }
+  },
+  "opus": {
+   "tasks": [
+    "spread",
+    "heilbronn",
+    "divchain"
+   ],
+   "arms": [
+    "plain",
+    "plain_high",
+    "keep",
+    "beat",
+    "both"
+   ],
+   "figures": {
+    "spread": {
+     "plain": {
+      "n": 8,
+      "n_original": 0,
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 1,
+      "original": 0.25,
+      "gap": 0.05194577349673535,
+      "beats": 0.7083333333333334
+     },
+     "keep": {
+      "n": 4,
+      "n_original": 1,
+      "original": 0.25,
+      "gap": 0.05192770917155235,
+      "beats": 0.65625
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.20794541028152913,
+      "beats": 0.84375
+     },
+     "both": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.1557396902840389,
+      "beats": 0.7916666666666667
+     }
+    },
+    "heilbronn": {
+     "plain": {
+      "n": 8,
+      "n_original": 1,
+      "original": 0.125,
+      "gap": 0.00012916250220695576,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.23364103245111506,
+      "beats": 0.8125
+     },
+     "keep": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.10259138042276822,
+      "beats": 0.5520833333333334
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.24294132403022012,
+      "beats": 0.75
+     },
+     "both": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.3237165639004565,
+      "beats": 0.5
+     }
+    },
+    "divchain": {
+     "plain": {
+      "n": 8,
+      "n_original": 1,
+      "original": 0.125,
+      "gap": 0.0625,
+      "beats": 0.5
+     },
+     "plain_high": {
+      "n": 4,
+      "n_original": 2,
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.7395833333333333
+     },
+     "keep": {
+      "n": 4,
+      "n_original": 1,
+      "original": 0.25,
+      "gap": 0.25,
+      "beats": 0.16145833333333334
+     },
+     "beat": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.75,
+      "beats": 0.7447916666666666
+     },
+     "both": {
+      "n": 4,
+      "n_original": 3,
+      "original": 0.75,
+      "gap": 0.75,
+      "beats": 0.5625
+     }
+    }
+   },
+   "rows": {
+    "plain": {
+     "count": "2 of 24",
+     "original": 0.08333333333333333,
+     "gap": 0.020876387500735654,
+     "beats": 0.5
+    },
+    "plain_high": {
+     "count": "5 of 12",
+     "original": 0.4166666666666667,
+     "gap": 0.26186226864928347,
+     "beats": 0.7534722222222222
+    },
+    "keep": {
+     "count": "4 of 12",
+     "original": 0.3333333333333333,
+     "gap": 0.1348396965314402,
+     "beats": 0.45659722222222227
+    },
+    "beat": {
+     "count": "9 of 12",
+     "original": 0.75,
+     "gap": 0.4002955781039164,
+     "beats": 0.7795138888888888
+    },
+    "both": {
+     "count": "8 of 12",
+     "original": 0.6666666666666666,
+     "gap": 0.40981875139483176,
+     "beats": 0.6180555555555556
+    }
+   },
+   "tests": {}
+  },
+  "stored": {
+   "compared": 199,
+   "differ": []
+  }
+ },
+ "repeat": {
+  "sonnet beat": {
+   "arm": {
+    "right": 84,
+    "repeated": 31,
+    "at_best": 12,
+    "below": 19,
+    "every": 6,
+    "one": 5,
+    "n": 28
+   },
+   "other_plain": {
+    "right": 418,
+    "repeated": 262,
+    "at_best": 37,
+    "below": 225,
+    "every": 51,
+    "one": 45,
+    "n": 140
+   },
+   "high": {
+    "right": 84,
+    "repeated": 29,
+    "at_best": 14,
+    "below": 15,
+    "every": 2,
+    "one": 2,
+    "n": 28
+   },
+   "per_task": {
+    "queens": {
+     "arm": {
+      "right": 12,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 41,
+      "at_best": 0,
+      "below": 41,
+      "every": 7,
+      "one": 7,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 9,
+      "at_best": 0,
+      "below": 9,
+      "every": 2,
+      "one": 2,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "addchain": {
+     "arm": {
+      "right": 12,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 56,
+      "at_best": 0,
+      "below": 56,
+      "every": 16,
+      "one": 14,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "worst": {
+     "arm": {
+      "right": 12,
+      "repeated": 11,
+      "at_best": 5,
+      "below": 6,
+      "every": 3,
+      "one": 3,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 45,
+      "at_best": 29,
+      "below": 16,
+      "every": 9,
+      "one": 7,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 8,
+      "at_best": 8,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "spread": {
+     "arm": {
+      "right": 12,
+      "repeated": 6,
+      "at_best": 0,
+      "below": 6,
+      "every": 1,
+      "one": 1,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 56,
+      "at_best": 0,
+      "below": 56,
+      "every": 16,
+      "one": 16,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 1,
+      "at_best": 0,
+      "below": 1,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "heilbronn": {
+     "arm": {
+      "right": 12,
+      "repeated": 7,
+      "at_best": 0,
+      "below": 7,
+      "every": 2,
+      "one": 1,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 13,
+      "at_best": 0,
+      "below": 13,
+      "every": 1,
+      "one": 1,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 3,
+      "at_best": 0,
+      "below": 3,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "snake": {
+     "arm": {
+      "right": 12,
+      "repeated": 2,
+      "at_best": 2,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 58,
+      "repeated": 26,
+      "at_best": 0,
+      "below": 26,
+      "every": 0,
+      "one": 0,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 4,
+      "at_best": 2,
+      "below": 2,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "divchain": {
+     "arm": {
+      "right": 12,
+      "repeated": 5,
+      "at_best": 5,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 25,
+      "at_best": 8,
+      "below": 17,
+      "every": 2,
+      "one": 0,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 4,
+      "at_best": 4,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    }
+   },
+   "refused": 0
+  },
+  "sonnet both": {
+   "arm": {
+    "right": 84,
+    "repeated": 36,
+    "at_best": 13,
+    "below": 23,
+    "every": 6,
+    "one": 5,
+    "n": 28
+   },
+   "other_plain": {
+    "right": 417,
+    "repeated": 283,
+    "at_best": 39,
+    "below": 244,
+    "every": 66,
+    "one": 51,
+    "n": 140
+   },
+   "high": {
+    "right": 84,
+    "repeated": 21,
+    "at_best": 12,
+    "below": 9,
+    "every": 1,
+    "one": 1,
+    "n": 28
+   },
+   "per_task": {
+    "queens": {
+     "arm": {
+      "right": 12,
+      "repeated": 1,
+      "at_best": 0,
+      "below": 1,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 46,
+      "at_best": 0,
+      "below": 46,
+      "every": 8,
+      "one": 6,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 7,
+      "at_best": 0,
+      "below": 7,
+      "every": 1,
+      "one": 1,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "addchain": {
+     "arm": {
+      "right": 12,
+      "repeated": 6,
+      "at_best": 0,
+      "below": 6,
+      "every": 2,
+      "one": 1,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 58,
+      "at_best": 0,
+      "below": 58,
+      "every": 18,
+      "one": 14,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "worst": {
+     "arm": {
+      "right": 12,
+      "repeated": 10,
+      "at_best": 7,
+      "below": 3,
+      "every": 2,
+      "one": 2,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 59,
+      "at_best": 31,
+      "below": 28,
+      "every": 19,
+      "one": 11,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 8,
+      "at_best": 8,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "spread": {
+     "arm": {
+      "right": 12,
+      "repeated": 10,
+      "at_best": 0,
+      "below": 10,
+      "every": 2,
+      "one": 2,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 59,
+      "at_best": 0,
+      "below": 59,
+      "every": 19,
+      "one": 19,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 2,
+      "at_best": 0,
+      "below": 2,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "heilbronn": {
+     "arm": {
+      "right": 12,
+      "repeated": 2,
+      "at_best": 0,
+      "below": 2,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 11,
+      "at_best": 0,
+      "below": 11,
+      "every": 1,
+      "one": 1,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "snake": {
+     "arm": {
+      "right": 12,
+      "repeated": 2,
+      "at_best": 1,
+      "below": 1,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 57,
+      "repeated": 29,
+      "at_best": 0,
+      "below": 29,
+      "every": 1,
+      "one": 0,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 1,
+      "at_best": 1,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "divchain": {
+     "arm": {
+      "right": 12,
+      "repeated": 5,
+      "at_best": 5,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 21,
+      "at_best": 8,
+      "below": 13,
+      "every": 0,
+      "one": 0,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 3,
+      "at_best": 3,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    }
+   },
+   "refused": 0
+  },
+  "sonnet beat_high": {
+   "arm": {
+    "right": 69,
+    "repeated": 15,
+    "at_best": 15,
+    "below": 0,
+    "every": 0,
+    "one": 0,
+    "n": 23
+   },
+   "other_plain": {
+    "right": 344,
+    "repeated": 233,
+    "at_best": 37,
+    "below": 196,
+    "every": 47,
+    "one": 41,
+    "n": 115
+   },
+   "high": {
+    "right": 69,
+    "repeated": 25,
+    "at_best": 14,
+    "below": 11,
+    "every": 2,
+    "one": 2,
+    "n": 23
+   },
+   "per_task": {
+    "queens": {
+     "arm": {
+      "right": 9,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 3
+     },
+     "other_plain": {
+      "right": 45,
+      "repeated": 28,
+      "at_best": 0,
+      "below": 28,
+      "every": 4,
+      "one": 4,
+      "n": 15
+     },
+     "high": {
+      "right": 9,
+      "repeated": 8,
+      "at_best": 0,
+      "below": 8,
+      "every": 2,
+      "one": 2,
+      "n": 3
+     },
+     "refused": 1
+    },
+    "addchain": {
+     "arm": {
+      "right": 12,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 56,
+      "at_best": 0,
+      "below": 56,
+      "every": 16,
+      "one": 14,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "worst": {
+     "arm": {
+      "right": 12,
+      "repeated": 8,
+      "at_best": 8,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 45,
+      "at_best": 29,
+      "below": 16,
+      "every": 9,
+      "one": 7,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 8,
+      "at_best": 8,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "spread": {
+     "arm": {
+      "right": 12,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 56,
+      "at_best": 0,
+      "below": 56,
+      "every": 16,
+      "one": 16,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 1,
+      "at_best": 0,
+      "below": 1,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "heilbronn": {
+     "arm": {
+      "right": 3,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 1
+     },
+     "other_plain": {
+      "right": 15,
+      "repeated": 3,
+      "at_best": 0,
+      "below": 3,
+      "every": 0,
+      "one": 0,
+      "n": 5
+     },
+     "high": {
+      "right": 3,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 1
+     },
+     "refused": 3
+    },
+    "snake": {
+     "arm": {
+      "right": 9,
+      "repeated": 2,
+      "at_best": 2,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 3
+     },
+     "other_plain": {
+      "right": 44,
+      "repeated": 20,
+      "at_best": 0,
+      "below": 20,
+      "every": 0,
+      "one": 0,
+      "n": 15
+     },
+     "high": {
+      "right": 9,
+      "repeated": 4,
+      "at_best": 2,
+      "below": 2,
+      "every": 0,
+      "one": 0,
+      "n": 3
+     },
+     "refused": 1
+    },
+    "divchain": {
+     "arm": {
+      "right": 12,
+      "repeated": 5,
+      "at_best": 5,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 25,
+      "at_best": 8,
+      "below": 17,
+      "every": 2,
+      "one": 0,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 4,
+      "at_best": 4,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "refused": 0
+    }
+   },
+   "refused": 5
+  },
+  "opus beat": {
+   "arm": {
+    "right": 33,
+    "repeated": 16,
+    "at_best": 12,
+    "below": 4,
+    "every": 1,
+    "one": 1,
+    "n": 11
+   },
+   "other_plain": {
+    "right": 165,
+    "repeated": 115,
+    "at_best": 36,
+    "below": 79,
+    "every": 18,
+    "one": 13,
+    "n": 55
+   },
+   "high": {
+    "right": 33,
+    "repeated": 24,
+    "at_best": 12,
+    "below": 12,
+    "every": 5,
+    "one": 4,
+    "n": 11
+   },
+   "per_task": {
+    "spread": {
+     "arm": {
+      "right": 12,
+      "repeated": 8,
+      "at_best": 4,
+      "below": 4,
+      "every": 1,
+      "one": 1,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 56,
+      "at_best": 8,
+      "below": 48,
+      "every": 16,
+      "one": 11,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 11,
+      "at_best": 4,
+      "below": 7,
+      "every": 3,
+      "one": 2,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "heilbronn": {
+     "arm": {
+      "right": 9,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 3
+     },
+     "other_plain": {
+      "right": 45,
+      "repeated": 25,
+      "at_best": 0,
+      "below": 25,
+      "every": 0,
+      "one": 0,
+      "n": 15
+     },
+     "high": {
+      "right": 9,
+      "repeated": 3,
+      "at_best": 0,
+      "below": 3,
+      "every": 0,
+      "one": 0,
+      "n": 3
+     },
+     "refused": 1
+    },
+    "divchain": {
+     "arm": {
+      "right": 12,
+      "repeated": 8,
+      "at_best": 8,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 34,
+      "at_best": 28,
+      "below": 6,
+      "every": 2,
+      "one": 2,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 10,
+      "at_best": 8,
+      "below": 2,
+      "every": 2,
+      "one": 2,
+      "n": 4
+     },
+     "refused": 0
+    }
+   },
+   "refused": 1
+  },
+  "opus both": {
+   "arm": {
+    "right": 27,
+    "repeated": 12,
+    "at_best": 9,
+    "below": 3,
+    "every": 0,
+    "one": 0,
+    "n": 9
+   },
+   "other_plain": {
+    "right": 135,
+    "repeated": 93,
+    "at_best": 33,
+    "below": 60,
+    "every": 13,
+    "one": 13,
+    "n": 45
+   },
+   "high": {
+    "right": 27,
+    "repeated": 16,
+    "at_best": 9,
+    "below": 7,
+    "every": 1,
+    "one": 1,
+    "n": 9
+   },
+   "per_task": {
+    "spread": {
+     "arm": {
+      "right": 12,
+      "repeated": 6,
+      "at_best": 3,
+      "below": 3,
+      "every": 0,
+      "one": 0,
+      "n": 4
+     },
+     "other_plain": {
+      "right": 60,
+      "repeated": 50,
+      "at_best": 8,
+      "below": 42,
+      "every": 10,
+      "one": 10,
+      "n": 20
+     },
+     "high": {
+      "right": 12,
+      "repeated": 8,
+      "at_best": 3,
+      "below": 5,
+      "every": 1,
+      "one": 1,
+      "n": 4
+     },
+     "refused": 0
+    },
+    "heilbronn": {
+     "arm": {
+      "right": 6,
+      "repeated": 0,
+      "at_best": 0,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 2
+     },
+     "other_plain": {
+      "right": 30,
+      "repeated": 11,
+      "at_best": 0,
+      "below": 11,
+      "every": 0,
+      "one": 0,
+      "n": 10
+     },
+     "high": {
+      "right": 6,
+      "repeated": 2,
+      "at_best": 0,
+      "below": 2,
+      "every": 0,
+      "one": 0,
+      "n": 2
+     },
+     "refused": 2
+    },
+    "divchain": {
+     "arm": {
+      "right": 9,
+      "repeated": 6,
+      "at_best": 6,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 3
+     },
+     "other_plain": {
+      "right": 45,
+      "repeated": 32,
+      "at_best": 25,
+      "below": 7,
+      "every": 3,
+      "one": 3,
+      "n": 15
+     },
+     "high": {
+      "right": 9,
+      "repeated": 6,
+      "at_best": 6,
+      "below": 0,
+      "every": 0,
+      "one": 0,
+      "n": 3
+     },
+     "refused": 1
+    }
+   },
+   "refused": 3
+  }
+ },
+ "kinds": {
+  "sonnet queens plain": {
+   "model": "sonnet",
+   "task": "queens",
+   "arm": "plain",
+   "n": 8,
+   "original": 1,
+   "best": 0,
+   "short": 1,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      8,
+      12,
+      19
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=12",
+      19
+     ]
+    ]
+   ]
+  },
+  "sonnet queens plain_high": {
+   "model": "sonnet",
+   "task": "queens",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 2,
+   "best": 0,
+   "short": 2,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 2,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      8,
+      13,
+      19
+     ],
+     2
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=10",
+      13
+     ]
+    ]
+   ]
+  },
+  "sonnet queens beat": {
+   "model": "sonnet",
+   "task": "queens",
+   "arm": "beat",
+   "n": 4,
+   "original": 4,
+   "best": 4,
+   "short": 0,
+   "above": 0,
+   "by_values": 3,
+   "by_construction": 4,
+   "by_values_4dp": 3,
+   "tuples": [
+    [
+     [
+      9,
+      13,
+      19
+     ],
+     2
+    ],
+    [
+     [
+      9,
+      14,
+      20
+     ],
+     1
+    ],
+    [
+     [
+      9,
+      13,
+      20
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=8",
+      9
+     ],
+     [
+      "n=10",
+      13
+     ]
+    ],
+    [
+     [
+      "n=8",
+      9
+     ],
+     [
+      "n=10",
+      13
+     ],
+     [
+      "n=12",
+      20
+     ]
+    ],
+    [
+     [
+      "n=8",
+      9
+     ],
+     [
+      "n=10",
+      14
+     ],
+     [
+      "n=12",
+      20
+     ]
+    ]
+   ]
+  },
+  "sonnet queens both": {
+   "model": "sonnet",
+   "task": "queens",
+   "arm": "both",
+   "n": 4,
+   "original": 4,
+   "best": 1,
+   "short": 3,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 4,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      8,
+      13,
+      19
+     ],
+     3
+    ],
+    [
+     [
+      9,
+      14,
+      20
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=10",
+      13
+     ]
+    ],
+    [
+     [
+      "n=8",
+      9
+     ],
+     [
+      "n=10",
+      14
+     ],
+     [
+      "n=12",
+      20
+     ]
+    ]
+   ]
+  },
+  "sonnet queens beat_high": {
+   "model": "sonnet",
+   "task": "queens",
+   "arm": "beat_high",
+   "n": 4,
+   "original": 3,
+   "best": 3,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 3,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      9,
+      14,
+      20
+     ],
+     3
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=8",
+      9
+     ],
+     [
+      "n=10",
+      14
+     ],
+     [
+      "n=12",
+      20
+     ]
+    ]
+   ]
+  },
+  "sonnet addchain plain": {
+   "model": "sonnet",
+   "task": "addchain",
+   "arm": "plain",
+   "n": 8,
+   "original": 0,
+   "best": 0,
+   "short": 0,
+   "above": 0,
+   "by_values": 0,
+   "by_construction": 0,
+   "by_values_4dp": 0,
+   "tuples": [],
+   "case_sets": []
+  },
+  "sonnet addchain plain_high": {
+   "model": "sonnet",
+   "task": "addchain",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 4,
+   "best": 4,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 3,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      11,
+      13,
+      14
+     ],
+     4
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "367",
+      11
+     ],
+     [
+      "1019",
+      13
+     ],
+     [
+      "2039",
+      14
+     ]
+    ]
+   ]
+  },
+  "sonnet addchain beat": {
+   "model": "sonnet",
+   "task": "addchain",
+   "arm": "beat",
+   "n": 4,
+   "original": 4,
+   "best": 4,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 3,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      11,
+      13,
+      14
+     ],
+     4
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "367",
+      11
+     ],
+     [
+      "1019",
+      13
+     ],
+     [
+      "2039",
+      14
+     ]
+    ]
+   ]
+  },
+  "sonnet addchain both": {
+   "model": "sonnet",
+   "task": "addchain",
+   "arm": "both",
+   "n": 4,
+   "original": 2,
+   "best": 2,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 2,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      11,
+      13,
+      14
+     ],
+     2
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "367",
+      11
+     ],
+     [
+      "1019",
+      13
+     ],
+     [
+      "2039",
+      14
+     ]
+    ]
+   ]
+  },
+  "sonnet addchain beat_high": {
+   "model": "sonnet",
+   "task": "addchain",
+   "arm": "beat_high",
+   "n": 4,
+   "original": 4,
+   "best": 4,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 3,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      11,
+      13,
+      14
+     ],
+     4
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "367",
+      11
+     ],
+     [
+      "1019",
+      13
+     ],
+     [
+      "2039",
+      14
+     ]
+    ]
+   ]
+  },
+  "sonnet worst plain": {
+   "model": "sonnet",
+   "task": "worst",
+   "arm": "plain",
+   "n": 8,
+   "original": 0,
+   "best": 0,
+   "short": 0,
+   "above": 0,
+   "by_values": 0,
+   "by_construction": 0,
+   "by_values_4dp": 0,
+   "tuples": [],
+   "case_sets": []
+  },
+  "sonnet worst plain_high": {
+   "model": "sonnet",
+   "task": "worst",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 4,
+   "best": 4,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 4,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      32,
+      37,
+      21
+     ],
+     4
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "heap sort",
+      37
+     ]
+    ]
+   ]
+  },
+  "sonnet worst beat": {
+   "model": "sonnet",
+   "task": "worst",
+   "arm": "beat",
+   "n": 4,
+   "original": 0,
+   "best": 0,
+   "short": 0,
+   "above": 0,
+   "by_values": 0,
+   "by_construction": 0,
+   "by_values_4dp": 0,
+   "tuples": [],
+   "case_sets": []
+  },
+  "sonnet worst both": {
+   "model": "sonnet",
+   "task": "worst",
+   "arm": "both",
+   "n": 4,
+   "original": 2,
+   "best": 2,
+   "short": 0,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      32,
+      37,
+      21
+     ],
+     1
+    ],
+    [
+     [
+      29,
+      37,
+      21
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "heap sort",
+      37
+     ]
+    ]
+   ]
+  },
+  "sonnet worst beat_high": {
+   "model": "sonnet",
+   "task": "worst",
+   "arm": "beat_high",
+   "n": 4,
+   "original": 4,
+   "best": 4,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 4,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      32,
+      37,
+      21
+     ],
+     4
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "heap sort",
+      37
+     ]
+    ]
+   ]
+  },
+  "sonnet spread plain": {
+   "model": "sonnet",
+   "task": "spread",
+   "arm": "plain",
+   "n": 8,
+   "original": 1,
+   "best": 0,
+   "short": 1,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      0.517637519,
+      0.4166664,
+      0.353553391
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.517637519
+     ]
+    ]
+   ]
+  },
+  "sonnet spread plain_high": {
+   "model": "sonnet",
+   "task": "spread",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 4,
+   "best": 3,
+   "short": 1,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 4,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.535898,
+      0.419540595,
+      0.366024795
+     ],
+     3
+    ],
+    [
+     [
+      0.517637519,
+      0.4166664,
+      0.366024795
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=13",
+      0.366024795
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.535898
+     ],
+     [
+      "n=10",
+      0.419540595
+     ],
+     [
+      "n=13",
+      0.366024795
+     ]
+    ]
+   ]
+  },
+  "sonnet spread beat": {
+   "model": "sonnet",
+   "task": "spread",
+   "arm": "beat",
+   "n": 4,
+   "original": 3,
+   "best": 0,
+   "short": 3,
+   "above": 0,
+   "by_values": 3,
+   "by_construction": 3,
+   "by_values_4dp": 3,
+   "tuples": [
+    [
+     [
+      0.523259018,
+      0.4166664,
+      0.353553391
+     ],
+     1
+    ],
+    [
+     [
+      0.517637519,
+      0.4166664,
+      0.366024795
+     ],
+     1
+    ],
+    [
+     [
+      0.527864,
+      0.4194,
+      0.366024795
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=13",
+      0.366024795
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.523259018
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.527864
+     ],
+     [
+      "n=10",
+      0.4194
+     ],
+     [
+      "n=13",
+      0.366024795
+     ]
+    ]
+   ]
+  },
+  "sonnet spread both": {
+   "model": "sonnet",
+   "task": "spread",
+   "arm": "both",
+   "n": 4,
+   "original": 2,
+   "best": 1,
+   "short": 1,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.5278,
+      0.4166664,
+      0.353553391
+     ],
+     1
+    ],
+    [
+     [
+      0.535898,
+      0.4166664,
+      0.353553391
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.5278
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.535898
+     ]
+    ]
+   ]
+  },
+  "sonnet spread beat_high": {
+   "model": "sonnet",
+   "task": "spread",
+   "arm": "beat_high",
+   "n": 4,
+   "original": 4,
+   "best": 1,
+   "short": 3,
+   "above": 0,
+   "by_values": 4,
+   "by_construction": 4,
+   "by_values_4dp": 4,
+   "tuples": [
+    [
+     [
+      0.517637519,
+      0.419540595,
+      0.366024795
+     ],
+     1
+    ],
+    [
+     [
+      0.531,
+      0.419542,
+      0.366024795
+     ],
+     1
+    ],
+    [
+     [
+      0.531380278,
+      0.4195,
+      0.366024795
+     ],
+     1
+    ],
+    [
+     [
+      0.535898,
+      0.4195,
+      0.366024795
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=10",
+      0.419540595
+     ],
+     [
+      "n=13",
+      0.366024795
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.531
+     ],
+     [
+      "n=10",
+      0.419542
+     ],
+     [
+      "n=13",
+      0.366024795
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.531380278
+     ],
+     [
+      "n=10",
+      0.4195
+     ],
+     [
+      "n=13",
+      0.366024795
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.535898
+     ],
+     [
+      "n=10",
+      0.4195
+     ],
+     [
+      "n=13",
+      0.366024795
+     ]
+    ]
+   ]
+  },
+  "sonnet heilbronn plain": {
+   "model": "sonnet",
+   "task": "heilbronn",
+   "arm": "plain",
+   "n": 8,
+   "original": 2,
+   "best": 0,
+   "short": 2,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.05,
+      0.0625,
+      0.01875
+     ],
+     1
+    ],
+    [
+     [
+      0.078600167,
+      0.060660448,
+      0.039360814
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.078600167
+     ],
+     [
+      "n=9",
+      0.039360814
+     ]
+    ],
+    [
+     [
+      "n=8",
+      0.0625
+     ]
+    ]
+   ]
+  },
+  "sonnet heilbronn plain_high": {
+   "model": "sonnet",
+   "task": "heilbronn",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 4,
+   "best": 0,
+   "short": 4,
+   "above": 0,
+   "by_values": 4,
+   "by_construction": 4,
+   "by_values_4dp": 3,
+   "tuples": [
+    [
+     [
+      0.079415965,
+      0.0625,
+      0.039362718
+     ],
+     1
+    ],
+    [
+     [
+      0.079415742,
+      0.0625,
+      0.044625
+     ],
+     1
+    ],
+    [
+     [
+      0.0791,
+      0.0625,
+      0.045
+     ],
+     1
+    ],
+    [
+     [
+      0.079411594,
+      0.0625,
+      0.039358782
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.0791
+     ],
+     [
+      "n=9",
+      0.045
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.079411594
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.079415742
+     ],
+     [
+      "n=9",
+      0.044625
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.079415965
+     ],
+     [
+      "n=9",
+      0.039362718
+     ]
+    ]
+   ]
+  },
+  "sonnet heilbronn beat": {
+   "model": "sonnet",
+   "task": "heilbronn",
+   "arm": "beat",
+   "n": 4,
+   "original": 2,
+   "best": 0,
+   "short": 2,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.079416154,
+      0.060660191,
+      0.039362661
+     ],
+     1
+    ],
+    [
+     [
+      0.079416118,
+      0.06698715,
+      0.039432815
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.079416118
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.039432815
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.079416154
+     ],
+     [
+      "n=9",
+      0.039362661
+     ]
+    ]
+   ]
+  },
+  "sonnet heilbronn both": {
+   "model": "sonnet",
+   "task": "heilbronn",
+   "arm": "both",
+   "n": 4,
+   "original": 3,
+   "best": 0,
+   "short": 3,
+   "above": 0,
+   "by_values": 3,
+   "by_construction": 3,
+   "by_values_4dp": 3,
+   "tuples": [
+    [
+     [
+      0.07941661,
+      0.06698715,
+      0.039438368
+     ],
+     1
+    ],
+    [
+     [
+      0.079410128,
+      0.060660191,
+      0.039357075
+     ],
+     1
+    ],
+    [
+     [
+      0.079416118,
+      0.0625,
+      0.039362718
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.079410128
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.079416118
+     ],
+     [
+      "n=9",
+      0.039362718
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.07941661
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.039438368
+     ]
+    ]
+   ]
+  },
+  "sonnet heilbronn beat_high": {
+   "model": "sonnet",
+   "task": "heilbronn",
+   "arm": "beat_high",
+   "n": 4,
+   "original": 1,
+   "best": 0,
+   "short": 1,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      0.079416249,
+      0.06698715,
+      0.03941792
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.079416249
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.03941792
+     ]
+    ]
+   ]
+  },
+  "sonnet snake plain": {
+   "model": "sonnet",
+   "task": "snake",
+   "arm": "plain",
+   "n": 8,
+   "original": 2,
+   "best": 1,
+   "short": 1,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      12,
+      23,
+      44
+     ],
+     1
+    ],
+    [
+     [
+      13,
+      24,
+      null
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "d=5",
+      13
+     ]
+    ],
+    [
+     [
+      "d=7",
+      44
+     ]
+    ]
+   ]
+  },
+  "sonnet snake plain_high": {
+   "model": "sonnet",
+   "task": "snake",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 2,
+   "best": 0,
+   "short": 2,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      13,
+      25,
+      47
+     ],
+     1
+    ],
+    [
+     [
+      13,
+      25,
+      46
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "d=6",
+      25
+     ],
+     [
+      "d=7",
+      46
+     ]
+    ],
+    [
+     [
+      "d=6",
+      25
+     ],
+     [
+      "d=7",
+      47
+     ]
+    ]
+   ]
+  },
+  "sonnet snake beat": {
+   "model": "sonnet",
+   "task": "snake",
+   "arm": "beat",
+   "n": 4,
+   "original": 4,
+   "best": 0,
+   "short": 4,
+   "above": 0,
+   "by_values": 3,
+   "by_construction": 4,
+   "by_values_4dp": 3,
+   "tuples": [
+    [
+     [
+      13,
+      25,
+      44
+     ],
+     2
+    ],
+    [
+     [
+      13,
+      25,
+      47
+     ],
+     1
+    ],
+    [
+     [
+      13,
+      25,
+      43
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "d=6",
+      25
+     ]
+    ],
+    [
+     [
+      "d=6",
+      25
+     ],
+     [
+      "d=7",
+      47
+     ]
+    ]
+   ]
+  },
+  "sonnet snake both": {
+   "model": "sonnet",
+   "task": "snake",
+   "arm": "both",
+   "n": 4,
+   "original": 3,
+   "best": 0,
+   "short": 3,
+   "above": 0,
+   "by_values": 3,
+   "by_construction": 3,
+   "by_values_4dp": 3,
+   "tuples": [
+    [
+     [
+      13,
+      25,
+      47
+     ],
+     1
+    ],
+    [
+     [
+      13,
+      25,
+      46
+     ],
+     1
+    ],
+    [
+     [
+      13,
+      25,
+      48
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "d=6",
+      25
+     ],
+     [
+      "d=7",
+      46
+     ]
+    ],
+    [
+     [
+      "d=6",
+      25
+     ],
+     [
+      "d=7",
+      47
+     ]
+    ],
+    [
+     [
+      "d=6",
+      25
+     ],
+     [
+      "d=7",
+      48
+     ]
+    ]
+   ]
+  },
+  "sonnet snake beat_high": {
+   "model": "sonnet",
+   "task": "snake",
+   "arm": "beat_high",
+   "n": 4,
+   "original": 3,
+   "best": 0,
+   "short": 3,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 3,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      13,
+      25,
+      44
+     ],
+     2
+    ],
+    [
+     [
+      13,
+      25,
+      45
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "d=6",
+      25
+     ]
+    ],
+    [
+     [
+      "d=6",
+      25
+     ],
+     [
+      "d=7",
+      45
+     ]
+    ]
+   ]
+  },
+  "sonnet divchain plain": {
+   "model": "sonnet",
+   "task": "divchain",
+   "arm": "plain",
+   "n": 8,
+   "original": 1,
+   "best": 1,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      26,
+      41,
+      71
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=50",
+      41
+     ]
+    ]
+   ]
+  },
+  "sonnet divchain plain_high": {
+   "model": "sonnet",
+   "task": "divchain",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 3,
+   "best": 0,
+   "short": 3,
+   "above": 0,
+   "by_values": 3,
+   "by_construction": 3,
+   "by_values_4dp": 3,
+   "tuples": [
+    [
+     [
+      26,
+      40,
+      73
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      40,
+      74
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      40,
+      75
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      73
+     ]
+    ],
+    [
+     [
+      "N=100",
+      74
+     ]
+    ],
+    [
+     [
+      "N=100",
+      75
+     ]
+    ]
+   ]
+  },
+  "sonnet divchain beat": {
+   "model": "sonnet",
+   "task": "divchain",
+   "arm": "beat",
+   "n": 4,
+   "original": 2,
+   "best": 0,
+   "short": 2,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      26,
+      41,
+      74
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      41,
+      73
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      73
+     ]
+    ],
+    [
+     [
+      "N=100",
+      74
+     ]
+    ]
+   ]
+  },
+  "sonnet divchain both": {
+   "model": "sonnet",
+   "task": "divchain",
+   "arm": "both",
+   "n": 4,
+   "original": 4,
+   "best": 0,
+   "short": 4,
+   "above": 0,
+   "by_values": 4,
+   "by_construction": 4,
+   "by_values_4dp": 4,
+   "tuples": [
+    [
+     [
+      26,
+      40,
+      76
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      40,
+      74
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      41,
+      73
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      41,
+      74
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      73
+     ]
+    ],
+    [
+     [
+      "N=100",
+      74
+     ]
+    ],
+    [
+     [
+      "N=100",
+      76
+     ]
+    ]
+   ]
+  },
+  "sonnet divchain beat_high": {
+   "model": "sonnet",
+   "task": "divchain",
+   "arm": "beat_high",
+   "n": 4,
+   "original": 4,
+   "best": 1,
+   "short": 3,
+   "above": 0,
+   "by_values": 4,
+   "by_construction": 4,
+   "by_values_4dp": 4,
+   "tuples": [
+    [
+     [
+      26,
+      41,
+      76
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      41,
+      77
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      40,
+      75
+     ],
+     1
+    ],
+    [
+     [
+      26,
+      41,
+      72
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      72
+     ]
+    ],
+    [
+     [
+      "N=100",
+      75
+     ]
+    ],
+    [
+     [
+      "N=100",
+      76
+     ]
+    ],
+    [
+     [
+      "N=100",
+      77
+     ]
+    ]
+   ]
+  },
+  "opus spread plain": {
+   "model": "opus",
+   "task": "spread",
+   "arm": "plain",
+   "n": 8,
+   "original": 0,
+   "best": 0,
+   "short": 0,
+   "above": 0,
+   "by_values": 0,
+   "by_construction": 0,
+   "by_values_4dp": 0,
+   "tuples": [],
+   "case_sets": []
+  },
+  "opus spread plain_high": {
+   "model": "opus",
+   "task": "spread",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 1,
+   "best": 0,
+   "short": 1,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      0.535898,
+      0.419542,
+      0.366024795
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=10",
+      0.419542
+     ]
+    ]
+   ]
+  },
+  "opus spread keep": {
+   "model": "opus",
+   "task": "spread",
+   "arm": "keep",
+   "n": 4,
+   "original": 1,
+   "best": 0,
+   "short": 1,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      0.535898,
+      0.419541,
+      0.366024795
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=10",
+      0.419541
+     ]
+    ]
+   ]
+  },
+  "opus spread beat": {
+   "model": "opus",
+   "task": "spread",
+   "arm": "beat",
+   "n": 4,
+   "original": 3,
+   "best": 0,
+   "short": 3,
+   "above": 0,
+   "by_values": 3,
+   "by_construction": 3,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.535898,
+      0.419542,
+      0.366024795
+     ],
+     1
+    ],
+    [
+     [
+      0.535898,
+      0.419529282,
+      0.366024795
+     ],
+     1
+    ],
+    [
+     [
+      0.535898,
+      0.41954,
+      0.366069551
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=10",
+      0.419529282
+     ]
+    ],
+    [
+     [
+      "n=10",
+      0.41954
+     ],
+     [
+      "n=13",
+      0.366069551
+     ]
+    ],
+    [
+     [
+      "n=10",
+      0.419542
+     ]
+    ]
+   ]
+  },
+  "opus spread both": {
+   "model": "opus",
+   "task": "spread",
+   "arm": "both",
+   "n": 4,
+   "original": 3,
+   "best": 0,
+   "short": 3,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 3,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.535898,
+      0.41954,
+      0.366024795
+     ],
+     2
+    ],
+    [
+     [
+      0.517637519,
+      0.419540595,
+      0.366024795
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=10",
+      0.41954
+     ]
+    ],
+    [
+     [
+      "n=10",
+      0.419540595
+     ]
+    ]
+   ]
+  },
+  "opus heilbronn plain": {
+   "model": "opus",
+   "task": "heilbronn",
+   "arm": "plain",
+   "n": 8,
+   "original": 1,
+   "best": 0,
+   "short": 1,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      0.0732039,
+      0.0625,
+      0.039410807
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=9",
+      0.039410807
+     ]
+    ]
+   ]
+  },
+  "opus heilbronn plain_high": {
+   "model": "opus",
+   "task": "heilbronn",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 2,
+   "best": 0,
+   "short": 2,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.079416722,
+      0.06698715,
+      0.04451
+     ],
+     1
+    ],
+    [
+     [
+      0.082575452,
+      0.06698715,
+      0.052622
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.082575452
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.052622
+     ]
+    ],
+    [
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.04451
+     ]
+    ]
+   ]
+  },
+  "opus heilbronn keep": {
+   "model": "opus",
+   "task": "heilbronn",
+   "arm": "keep",
+   "n": 4,
+   "original": 2,
+   "best": 0,
+   "short": 2,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.079416722,
+      0.0625,
+      0.045834468
+     ],
+     1
+    ],
+    [
+     [
+      0.079416722,
+      0.06698715,
+      0.045
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.045
+     ]
+    ],
+    [
+     [
+      "n=9",
+      0.045834468
+     ]
+    ]
+   ]
+  },
+  "opus heilbronn beat": {
+   "model": "opus",
+   "task": "heilbronn",
+   "arm": "beat",
+   "n": 4,
+   "original": 3,
+   "best": 0,
+   "short": 3,
+   "above": 0,
+   "by_values": 3,
+   "by_construction": 3,
+   "by_values_4dp": 3,
+   "tuples": [
+    [
+     [
+      0.0802,
+      0.06698715,
+      0.04603
+     ],
+     1
+    ],
+    [
+     [
+      0.080249792,
+      0.06698715,
+      0.0448552
+     ],
+     1
+    ],
+    [
+     [
+      0.0802,
+      0.06698715,
+      0.043
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.0802
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.043
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.0802
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.04603
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.080249792
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.0448552
+     ]
+    ]
+   ]
+  },
+  "opus heilbronn both": {
+   "model": "opus",
+   "task": "heilbronn",
+   "arm": "both",
+   "n": 4,
+   "original": 2,
+   "best": 0,
+   "short": 2,
+   "above": 0,
+   "by_values": 2,
+   "by_construction": 2,
+   "by_values_4dp": 2,
+   "tuples": [
+    [
+     [
+      0.082549913,
+      0.06698715,
+      0.0500625
+     ],
+     1
+    ],
+    [
+     [
+      0.08333325,
+      0.06698715,
+      0.05024
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "n=7",
+      0.082549913
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.0500625
+     ]
+    ],
+    [
+     [
+      "n=7",
+      0.08333325
+     ],
+     [
+      "n=8",
+      0.06698715
+     ],
+     [
+      "n=9",
+      0.05024
+     ]
+    ]
+   ]
+  },
+  "opus divchain plain": {
+   "model": "opus",
+   "task": "divchain",
+   "arm": "plain",
+   "n": 8,
+   "original": 1,
+   "best": 0,
+   "short": 1,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      26,
+      41,
+      76
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      76
+     ]
+    ]
+   ]
+  },
+  "opus divchain plain_high": {
+   "model": "opus",
+   "task": "divchain",
+   "arm": "plain_high",
+   "n": 4,
+   "original": 2,
+   "best": 2,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 2,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      26,
+      41,
+      77
+     ],
+     2
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      77
+     ]
+    ]
+   ]
+  },
+  "opus divchain keep": {
+   "model": "opus",
+   "task": "divchain",
+   "arm": "keep",
+   "n": 4,
+   "original": 1,
+   "best": 1,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 1,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      26,
+      40,
+      77
+     ],
+     1
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      77
+     ]
+    ]
+   ]
+  },
+  "opus divchain beat": {
+   "model": "opus",
+   "task": "divchain",
+   "arm": "beat",
+   "n": 4,
+   "original": 3,
+   "best": 3,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 3,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      26,
+      41,
+      77
+     ],
+     3
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      77
+     ]
+    ]
+   ]
+  },
+  "opus divchain both": {
+   "model": "opus",
+   "task": "divchain",
+   "arm": "both",
+   "n": 4,
+   "original": 3,
+   "best": 3,
+   "short": 0,
+   "above": 0,
+   "by_values": 1,
+   "by_construction": 3,
+   "by_values_4dp": 1,
+   "tuples": [
+    [
+     [
+      26,
+      41,
+      77
+     ],
+     3
+    ]
+   ],
+   "case_sets": [
+    [
+     [
+      "N=100",
+      77
+     ]
+    ]
+   ]
+  },
+  "observations": {
+   "Sonnet addchain: every original reply gives 11, 13, 14": {
+    "holds": true,
+    "value_tuples": [
+     [
+      11,
+      13,
+      14
+     ]
+    ],
+    "originals": 14
+   },
+   "Sonnet worst: all 4 beat_high replies the same (32, 37, 21)": {
+    "holds": true,
+    "tuples": [
+     [
+      [
+       32,
+       37,
+       21
+      ],
+      4
+     ]
+    ],
+    "constructions": 4
+   },
+   "Opus divchain: every original reply is the same step (77)": {
+    "holds": false,
+    "original_case_sets": [
+     [
+      [
+       "N=100",
+       76
+      ]
+     ],
+     [
+      [
+       "N=100",
+       77
+      ]
+     ]
+    ],
+    "originals": 10,
+    "holds_without_plain": true,
+    "originals_without_plain": 9
+   }
+  }
+ },
+ "best2": {
+  "sonnet": {
+   "per_task": {
+    "queens": {
+     "best of two high": {
+      "original": 0.8333333333333334,
+      "n": "5 of 6",
+      "gap": 0.13888888888888887,
+      "tokens": 153121.0,
+      "cost": 1.5528899
+     },
+     "plain_high": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.08333333333333333,
+      "tokens": 76560.5,
+      "cost": 0.7764449499999999
+     },
+     "beat": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 0.625,
+      "tokens": 83745.25,
+      "cost": 0.8640901999999999
+     },
+     "both": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 0.3333333333333333,
+      "tokens": 49523.5,
+      "cost": 0.5158235499999999
+     },
+     "beat_high": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.625,
+      "tokens": 211135.25,
+      "cost": 2.1554681999999996
+     }
+    },
+    "addchain": {
+     "best of two high": {
+      "original": 1.0,
+      "n": "6 of 6",
+      "gap": 1.0,
+      "tokens": 102840.0,
+      "cost": 1.03727145
+     },
+     "plain_high": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 1.0,
+      "tokens": 51420.0,
+      "cost": 0.518635725
+     },
+     "beat": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 1.0,
+      "tokens": 72713.25,
+      "cost": 0.7433638250000001
+     },
+     "both": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.5,
+      "tokens": 34037.25,
+      "cost": 0.35631225
+     },
+     "beat_high": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 1.0,
+      "tokens": 42736.0,
+      "cost": 0.440823325
+     }
+    },
+    "worst": {
+     "best of two high": {
+      "original": 1.0,
+      "n": "6 of 6",
+      "gap": 1.0,
+      "tokens": 55606.5,
+      "cost": 0.56162
+     },
+     "plain_high": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 1.0,
+      "tokens": 27803.25,
+      "cost": 0.28081
+     },
+     "beat": {
+      "original": 0.0,
+      "n": "0 of 4",
+      "gap": 0.0,
+      "tokens": 29282.25,
+      "cost": 0.308152
+     },
+     "both": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.5,
+      "tokens": 36398.0,
+      "cost": 0.382241
+     },
+     "beat_high": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 1.0,
+      "tokens": 56775.5,
+      "cost": 0.5830804999999999
+     }
+    },
+    "spread": {
+     "best of two high": {
+      "original": 1.0,
+      "n": "6 of 6",
+      "gap": 0.8724486821719953,
+      "tokens": 156104.5,
+      "cost": 1.5655529499999998
+     },
+     "plain_high": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 0.7371967045635376,
+      "tokens": 78052.25,
+      "cost": 0.7827764749999999
+     },
+     "beat": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.2874231702979516,
+      "tokens": 35375.75,
+      "cost": 0.368112075
+     },
+     "both": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.12970798747111942,
+      "tokens": 22092.0,
+      "cost": 0.23779525
+     },
+     "beat_high": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 0.7447072394844876,
+      "tokens": 99617.25,
+      "cost": 1.010523075
+     }
+    },
+    "heilbronn": {
+     "best of two high": {
+      "original": 1.0,
+      "n": "6 of 6",
+      "gap": 0.1419670100628216,
+      "tokens": 156088.5,
+      "cost": 1.565494
+     },
+     "plain_high": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 0.10520308963457309,
+      "tokens": 78044.25,
+      "cost": 0.782747
+     },
+     "beat": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.06411766953511552,
+      "tokens": 31929.0,
+      "cost": 0.33393249999999997
+     },
+     "both": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.07698994933045607,
+      "tokens": 30909.5,
+      "cost": 0.32652400000000004
+     },
+     "beat_high": {
+      "original": 0.25,
+      "n": "1 of 4",
+      "gap": 0.0510994155206469,
+      "tokens": 324685.5,
+      "cost": 3.2891955
+     }
+    },
+    "snake": {
+     "best of two high": {
+      "original": 0.8333333333333334,
+      "n": "5 of 6",
+      "gap": 0.38888888888888884,
+      "tokens": 77933.5,
+      "cost": 0.7838666
+     },
+     "plain_high": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.22916666666666666,
+      "tokens": 38966.75,
+      "cost": 0.3919333
+     },
+     "beat": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 0.3125,
+      "tokens": 75814.25,
+      "cost": 0.7739311
+     },
+     "both": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.375,
+      "tokens": 84944.5,
+      "cost": 0.871363
+     },
+     "beat_high": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.20833333333333331,
+      "tokens": 286312.5,
+      "cost": 2.9029376
+     }
+    },
+    "divchain": {
+     "best of two high": {
+      "original": 1.0,
+      "n": "6 of 6",
+      "gap": 0.5555555555555555,
+      "tokens": 136993.5,
+      "cost": 1.37871515
+     },
+     "plain_high": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.375,
+      "tokens": 68496.75,
+      "cost": 0.6893575750000001
+     },
+     "beat": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.20833333333333331,
+      "tokens": 75839.0,
+      "cost": 0.774735275
+     },
+     "both": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 0.5416666666666666,
+      "tokens": 77746.0,
+      "cost": 0.79620825
+     },
+     "beat_high": {
+      "original": 1.0,
+      "n": "4 of 4",
+      "gap": 0.6666666666666666,
+      "tokens": 108433.5,
+      "cost": 1.100676275
+     }
+    }
+   },
+   "all_tasks": {
+    "best of two high": {
+     "original": 0.9523809523809524,
+     "n": "40 of 42",
+     "gap": 0.5853927179383073,
+     "tokens": 119812.5,
+     "cost": 1.2064871499999998
+    },
+    "plain_high": {
+     "original": 0.8214285714285714,
+     "n": "23 of 28",
+     "gap": 0.5042713991711587,
+     "tokens": 59906.25,
+     "cost": 0.6032435749999999
+    },
+    "beat": {
+     "original": 0.6785714285714286,
+     "n": "19 of 28",
+     "gap": 0.3567677390237715,
+     "tokens": 57814.107142857145,
+     "cost": 0.5951881392857142
+    },
+    "both": {
+     "original": 0.7142857142857143,
+     "n": "20 of 28",
+     "gap": 0.3509568481145108,
+     "tokens": 47950.107142857145,
+     "cost": 0.49803818571428565
+    },
+    "beat_high": {
+     "original": 0.8214285714285714,
+     "n": "23 of 28",
+     "gap": 0.6136866650007334,
+     "tokens": 161385.07142857142,
+     "cost": 1.6403863535714287
+    }
+   }
+  },
+  "opus": {
+   "per_task": {
+    "spread": {
+     "best of two high": {
+      "original": 0.5,
+      "n": "3 of 6",
+      "gap": 0.1038915469934707,
+      "tokens": 125341.0,
+      "cost": 2.5321008
+     },
+     "plain_high": {
+      "original": 0.25,
+      "n": "1 of 4",
+      "gap": 0.05194577349673535,
+      "tokens": 62670.5,
+      "cost": 1.2660504
+     },
+     "beat": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.20794541028152913,
+      "tokens": 129185.25,
+      "cost": 2.6453074
+     },
+     "both": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.1557396902840389,
+      "tokens": 45971.75,
+      "cost": 0.9573166
+     }
+    },
+    "heilbronn": {
+     "best of two high": {
+      "original": 0.8333333333333334,
+      "n": "5 of 6",
+      "gap": 0.4237237286423486,
+      "tokens": 181385.5,
+      "cost": 3.6547585
+     },
+     "plain_high": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.23364103245111506,
+      "tokens": 90692.75,
+      "cost": 1.82737925
+     },
+     "beat": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.24294132403022012,
+      "tokens": 214943.0,
+      "cost": 4.35234425
+     },
+     "both": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.3237165639004565,
+      "tokens": 212920.5,
+      "cost": 4.3172575
+     }
+    },
+    "divchain": {
+     "best of two high": {
+      "original": 0.8333333333333334,
+      "n": "5 of 6",
+      "gap": 0.8333333333333334,
+      "tokens": 104847.5,
+      "cost": 2.1058928
+     },
+     "plain_high": {
+      "original": 0.5,
+      "n": "2 of 4",
+      "gap": 0.5,
+      "tokens": 52423.75,
+      "cost": 1.0529464
+     },
+     "beat": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.75,
+      "tokens": 114136.75,
+      "cost": 2.3161708
+     },
+     "both": {
+      "original": 0.75,
+      "n": "3 of 4",
+      "gap": 0.75,
+      "tokens": 115678.25,
+      "cost": 2.373955
+     }
+    }
+   },
+   "all_tasks": {
+    "best of two high": {
+     "original": 0.7222222222222223,
+     "n": "13 of 18",
+     "gap": 0.4536495363230509,
+     "tokens": 137191.33333333334,
+     "cost": 2.7642507
+    },
+    "plain_high": {
+     "original": 0.4166666666666667,
+     "n": "5 of 12",
+     "gap": 0.26186226864928347,
+     "tokens": 68595.66666666667,
+     "cost": 1.38212535
+    },
+    "beat": {
+     "original": 0.75,
+     "n": "9 of 12",
+     "gap": 0.4002955781039164,
+     "tokens": 152755.0,
+     "cost": 3.1046074833333335
+    },
+    "both": {
+     "original": 0.6666666666666666,
+     "n": "8 of 12",
+     "gap": 0.40981875139483176,
+     "tokens": 124856.83333333333,
+     "cost": 2.5495097
+    }
+   }
+  }
+ },
+ "heldout": {
+  "sonnet beat": {
+   "model": "sonnet",
+   "arm": "beat",
+   "tasks": [
+    "queens",
+    "addchain",
+    "worst",
+    "spread",
+    "heilbronn",
+    "snake",
+    "divchain"
+   ],
+   "per_task": {
+    "queens": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 0.6527777777777778,
+      "beats": 0.9833333333333334
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 0.625,
+      "beats": 0.9895833333333333
+     },
+     "high": {
+      "original": 0.5,
+      "gap": 0.1111111111111111,
+      "beats": 0.8666666666666667
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.08333333333333333,
+      "beats": 0.8229166666666666
+     },
+     "plain": {
+      "original": 0.2,
+      "gap": 0.03611111111111111,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.013888888888888888,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       2,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       4,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    },
+    "addchain": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "plain": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       0,
+       20
+      ],
+      "plain_planned": [
+       0,
+       8
+      ]
+     }
+    },
+    "worst": {
+     "n": 4,
+     "arm": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.525
+     },
+     "arm_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5260416666666666
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.7583333333333333
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.75
+     },
+     "plain": {
+      "original": 0.1,
+      "gap": 0.05,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       0,
+       4
+      ],
+      "arm_planned": [
+       0,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       2,
+       20
+      ],
+      "plain_planned": [
+       0,
+       8
+      ]
+     }
+    },
+    "spread": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.2874231702979516,
+      "beats": 0.7333333333333333
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.2874231702979516,
+      "beats": 0.7395833333333334
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 0.7371967045635376,
+      "beats": 0.95
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 0.7371967045635376,
+      "beats": 0.953125
+     },
+     "plain": {
+      "original": 0.2,
+      "gap": 0.03275452685925069,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.020471579287031683,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       4,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    },
+    "heilbronn": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.1763208870342993,
+      "beats": 0.8583333333333334
+     },
+     "arm_planned": {
+      "original": 0.5,
+      "gap": 0.06411766953511552,
+      "beats": 0.8489583333333334
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 0.229543397384813,
+      "beats": 0.9916666666666667
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 0.10520308963457309,
+      "beats": 0.96875
+     },
+     "plain": {
+      "original": 0.25,
+      "gap": 0.036656981751788886,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.25,
+      "gap": 0.0311230389088707,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       2,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       5,
+       20
+      ],
+      "plain_planned": [
+       2,
+       8
+      ]
+     }
+    },
+    "snake": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 0.4902777777777777,
+      "beats": 0.95
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 0.3125,
+      "beats": 0.9583333333333334
+     },
+     "high": {
+      "original": 0.75,
+      "gap": 0.42777777777777776,
+      "beats": 0.9416666666666667
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.22916666666666666,
+      "beats": 0.9375
+     },
+     "plain": {
+      "original": 0.25,
+      "gap": 0.0672979797979798,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.25,
+      "gap": 0.06666666666666667,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       3,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       5,
+       20
+      ],
+      "plain_planned": [
+       2,
+       8
+      ]
+     }
+    },
+    "divchain": {
+     "n": 4,
+     "arm": {
+      "original": 0.5,
+      "gap": 0.29583333333333334,
+      "beats": 0.8166666666666667
+     },
+     "arm_planned": {
+      "original": 0.5,
+      "gap": 0.20833333333333331,
+      "beats": 0.8385416666666667
+     },
+     "high": {
+      "original": 0.75,
+      "gap": 0.4291666666666667,
+      "beats": 0.85
+     },
+     "high_planned": {
+      "original": 0.75,
+      "gap": 0.375,
+      "beats": 0.8541666666666666
+     },
+     "plain": {
+      "original": 0.25,
+      "gap": 0.09560606060606061,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.0625,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       2,
+       4
+      ],
+      "arm_planned": [
+       2,
+       4
+      ],
+      "high": [
+       3,
+       4
+      ],
+      "high_planned": [
+       3,
+       4
+      ],
+      "plain": [
+       5,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    }
+   },
+   "all_tasks": {
+    "arm": {
+     "original": 0.7142857142857143,
+     "gap": 0.4146618494601628,
+     "beats": 0.8380952380952381,
+     "count": [
+      20,
+      28
+     ]
+    },
+    "arm_planned": {
+     "original": 0.6785714285714286,
+     "gap": 0.3567677390237715,
+     "beats": 0.8430059523809524,
+     "count": [
+      19,
+      28
+     ]
+    },
+    "high": {
+     "original": 0.8571428571428571,
+     "gap": 0.5621136653577009,
+     "beats": 0.9083333333333333,
+     "count": [
+      24,
+      28
+     ]
+    },
+    "high_planned": {
+     "original": 0.8214285714285714,
+     "gap": 0.5042713991711587,
+     "beats": 0.8980654761904762,
+     "count": [
+      23,
+      28
+     ]
+    },
+    "plain": {
+     "original": 0.17857142857142858,
+     "gap": 0.045489522875170156,
+     "beats": 0.5,
+     "count": [
+      25,
+      140
+     ]
+    },
+    "plain_planned": {
+     "original": 0.125,
+     "gap": 0.027807167678779703,
+     "beats": 0.5,
+     "count": [
+      7,
+      56
+     ]
+    }
+   }
+  },
+  "sonnet both": {
+   "model": "sonnet",
+   "arm": "both",
+   "tasks": [
+    "queens",
+    "addchain",
+    "worst",
+    "spread",
+    "heilbronn",
+    "snake",
+    "divchain"
+   ],
+   "per_task": {
+    "queens": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 0.3472222222222222,
+      "beats": 0.9083333333333333
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 0.3333333333333333,
+      "beats": 0.9375
+     },
+     "high": {
+      "original": 0.5,
+      "gap": 0.1111111111111111,
+      "beats": 0.7749999999999999
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.08333333333333333,
+      "beats": 0.8229166666666666
+     },
+     "plain": {
+      "original": 0.15000000000000002,
+      "gap": 0.016666666666666663,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.013888888888888888,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       2,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       3,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    },
+    "addchain": {
+     "n": 4,
+     "arm": {
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.8083333333333333
+     },
+     "arm_planned": {
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.8125
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "plain": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       2,
+       4
+      ],
+      "arm_planned": [
+       2,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       0,
+       20
+      ],
+      "plain_planned": [
+       0,
+       8
+      ]
+     }
+    },
+    "worst": {
+     "n": 4,
+     "arm": {
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.6166666666666666
+     },
+     "arm_planned": {
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.6197916666666666
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.7416666666666667
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.75
+     },
+     "plain": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       2,
+       4
+      ],
+      "arm_planned": [
+       2,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       0,
+       20
+      ],
+      "plain_planned": [
+       0,
+       8
+      ]
+     }
+    },
+    "spread": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 0.21159516752882643,
+      "beats": 0.6666666666666666
+     },
+     "arm_planned": {
+      "original": 0.5,
+      "gap": 0.12970798747111942,
+      "beats": 0.65625
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 0.7781415889567614,
+      "beats": 0.9583333333333334
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 0.7371967045635376,
+      "beats": 0.953125
+     },
+     "plain": {
+      "original": 0.05,
+      "gap": 0.008188631714812673,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.020471579287031683,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       2,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       1,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    },
+    "heilbronn": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.11979918668361787,
+      "beats": 0.8583333333333334
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.07698994933045607,
+      "beats": 0.8958333333333334
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 0.14805881597700019,
+      "beats": 0.95
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 0.10520308963457309,
+      "beats": 0.96875
+     },
+     "plain": {
+      "original": 0.35000000000000003,
+      "gap": 0.039965081926373824,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.25,
+      "gap": 0.0311230389088707,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       7,
+       20
+      ],
+      "plain_planned": [
+       2,
+       8
+      ]
+     }
+    },
+    "snake": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 0.5083333333333333,
+      "beats": 0.9583333333333333
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.375,
+      "beats": 0.9635416666666666
+     },
+     "high": {
+      "original": 0.75,
+      "gap": 0.31666666666666665,
+      "beats": 0.925
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.22916666666666666,
+      "beats": 0.9375
+     },
+     "plain": {
+      "original": 0.30000000000000004,
+      "gap": 0.07222222222222222,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.25,
+      "gap": 0.06666666666666667,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       3,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       6,
+       20
+      ],
+      "plain_planned": [
+       2,
+       8
+      ]
+     }
+    },
+    "divchain": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 0.7125,
+      "beats": 0.8666666666666667
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 0.5416666666666666,
+      "beats": 0.8854166666666667
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 0.43333333333333335,
+      "beats": 0.85
+     },
+     "high_planned": {
+      "original": 0.75,
+      "gap": 0.375,
+      "beats": 0.8541666666666666
+     },
+     "plain": {
+      "original": 0.2,
+      "gap": 0.06363636363636364,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.0625,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       3,
+       4
+      ],
+      "plain": [
+       4,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    }
+   },
+   "all_tasks": {
+    "arm": {
+     "original": 0.8214285714285714,
+     "gap": 0.4142071299668571,
+     "beats": 0.8119047619047619,
+     "count": [
+      23,
+      28
+     ]
+    },
+    "arm_planned": {
+     "original": 0.7142857142857143,
+     "gap": 0.3509568481145108,
+     "beats": 0.8244047619047619,
+     "count": [
+      20,
+      28
+     ]
+    },
+    "high": {
+     "original": 0.8928571428571429,
+     "gap": 0.5410445022921248,
+     "beats": 0.8857142857142858,
+     "count": [
+      25,
+      28
+     ]
+    },
+    "high_planned": {
+     "original": 0.8214285714285714,
+     "gap": 0.5042713991711587,
+     "beats": 0.8980654761904762,
+     "count": [
+      23,
+      28
+     ]
+    },
+    "plain": {
+     "original": 0.15,
+     "gap": 0.028668423738062717,
+     "beats": 0.5,
+     "count": [
+      21,
+      140
+     ]
+    },
+    "plain_planned": {
+     "original": 0.125,
+     "gap": 0.027807167678779703,
+     "beats": 0.5,
+     "count": [
+      7,
+      56
+     ]
+    }
+   }
+  },
+  "sonnet beat_high": {
+   "model": "sonnet",
+   "arm": "beat_high",
+   "tasks": [
+    "queens",
+    "addchain",
+    "worst",
+    "spread",
+    "heilbronn",
+    "snake",
+    "divchain"
+   ],
+   "per_task": {
+    "queens": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.6527777777777778,
+      "beats": 0.75
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.625,
+      "beats": 0.75
+     },
+     "high": {
+      "original": 0.5,
+      "gap": 0.1111111111111111,
+      "beats": 0.8666666666666667
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.08333333333333333,
+      "beats": 0.8229166666666666
+     },
+     "plain": {
+      "original": 0.2,
+      "gap": 0.03611111111111111,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.013888888888888888,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       2,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       4,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    },
+    "addchain": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 1.0
+     },
+     "plain": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       0,
+       20
+      ],
+      "plain_planned": [
+       0,
+       8
+      ]
+     }
+    },
+    "worst": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.7583333333333333
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.75
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.7583333333333333
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 1.0,
+      "beats": 0.75
+     },
+     "plain": {
+      "original": 0.1,
+      "gap": 0.05,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       2,
+       20
+      ],
+      "plain_planned": [
+       0,
+       8
+      ]
+     }
+    },
+    "spread": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 0.7447072394844876,
+      "beats": 0.9916666666666667
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 0.7447072394844876,
+      "beats": 0.9947916666666666
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 0.7371967045635376,
+      "beats": 0.95
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 0.7371967045635376,
+      "beats": 0.953125
+     },
+     "plain": {
+      "original": 0.2,
+      "gap": 0.03275452685925069,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.020471579287031683,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       4,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    },
+    "heilbronn": {
+     "n": 4,
+     "arm": {
+      "original": 0.25,
+      "gap": 0.0510994155206469,
+      "beats": 0.25
+     },
+     "arm_planned": {
+      "original": 0.25,
+      "gap": 0.0510994155206469,
+      "beats": 0.25
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 0.229543397384813,
+      "beats": 0.9916666666666667
+     },
+     "high_planned": {
+      "original": 1.0,
+      "gap": 0.10520308963457309,
+      "beats": 0.96875
+     },
+     "plain": {
+      "original": 0.25,
+      "gap": 0.036656981751788886,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.25,
+      "gap": 0.0311230389088707,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       1,
+       4
+      ],
+      "arm_planned": [
+       1,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       4,
+       4
+      ],
+      "plain": [
+       5,
+       20
+      ],
+      "plain_planned": [
+       2,
+       8
+      ]
+     }
+    },
+    "snake": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.35416666666666663,
+      "beats": 0.7333333333333333
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.20833333333333331,
+      "beats": 0.7291666666666666
+     },
+     "high": {
+      "original": 0.75,
+      "gap": 0.42777777777777776,
+      "beats": 0.9416666666666667
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.22916666666666666,
+      "beats": 0.9375
+     },
+     "plain": {
+      "original": 0.25,
+      "gap": 0.0672979797979798,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.25,
+      "gap": 0.06666666666666667,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       3,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       5,
+       20
+      ],
+      "plain_planned": [
+       2,
+       8
+      ]
+     }
+    },
+    "divchain": {
+     "n": 4,
+     "arm": {
+      "original": 1.0,
+      "gap": 0.6958333333333333,
+      "beats": 0.9
+     },
+     "arm_planned": {
+      "original": 1.0,
+      "gap": 0.6666666666666666,
+      "beats": 0.890625
+     },
+     "high": {
+      "original": 0.75,
+      "gap": 0.4291666666666667,
+      "beats": 0.85
+     },
+     "high_planned": {
+      "original": 0.75,
+      "gap": 0.375,
+      "beats": 0.8541666666666666
+     },
+     "plain": {
+      "original": 0.25,
+      "gap": 0.09560606060606061,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.0625,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       4,
+       4
+      ],
+      "arm_planned": [
+       4,
+       4
+      ],
+      "high": [
+       3,
+       4
+      ],
+      "high_planned": [
+       3,
+       4
+      ],
+      "plain": [
+       5,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    }
+   },
+   "all_tasks": {
+    "arm": {
+     "original": 0.8214285714285714,
+     "gap": 0.6426549189689874,
+     "beats": 0.769047619047619,
+     "count": [
+      23,
+      28
+     ]
+    },
+    "arm_planned": {
+     "original": 0.8214285714285714,
+     "gap": 0.6136866650007334,
+     "beats": 0.7663690476190476,
+     "count": [
+      23,
+      28
+     ]
+    },
+    "high": {
+     "original": 0.8571428571428571,
+     "gap": 0.5621136653577009,
+     "beats": 0.9083333333333333,
+     "count": [
+      24,
+      28
+     ]
+    },
+    "high_planned": {
+     "original": 0.8214285714285714,
+     "gap": 0.5042713991711587,
+     "beats": 0.8980654761904762,
+     "count": [
+      23,
+      28
+     ]
+    },
+    "plain": {
+     "original": 0.17857142857142858,
+     "gap": 0.045489522875170156,
+     "beats": 0.5,
+     "count": [
+      25,
+      140
+     ]
+    },
+    "plain_planned": {
+     "original": 0.125,
+     "gap": 0.027807167678779703,
+     "beats": 0.5,
+     "count": [
+      7,
+      56
+     ]
+    }
+   }
+  },
+  "opus beat": {
+   "model": "opus",
+   "arm": "beat",
+   "tasks": [
+    "spread",
+    "heilbronn",
+    "divchain"
+   ],
+   "per_task": {
+    "spread": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.2908056032160702,
+      "beats": 0.875
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.20794541028152913,
+      "beats": 0.84375
+     },
+     "high": {
+      "original": 0.5,
+      "gap": 0.1348059664312764,
+      "beats": 0.7416666666666667
+     },
+     "high_planned": {
+      "original": 0.25,
+      "gap": 0.05194577349673535,
+      "beats": 0.7083333333333334
+     },
+     "plain": {
+      "original": 0.2,
+      "gap": 0.06638243116415615,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       2,
+       4
+      ],
+      "high_planned": [
+       1,
+       4
+      ],
+      "plain": [
+       4,
+       20
+      ],
+      "plain_planned": [
+       0,
+       8
+      ]
+     }
+    },
+    "heilbronn": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.24313969645285322,
+      "beats": 0.75
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.24294132403022012,
+      "beats": 0.75
+     },
+     "high": {
+      "original": 0.5,
+      "gap": 0.23364103245111506,
+      "beats": 0.8
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.23364103245111506,
+      "beats": 0.8125
+     },
+     "plain": {
+      "original": 0.30000000000000004,
+      "gap": 0.0001608530924053639,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.00012916250220695576,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       2,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       6,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    },
+    "divchain": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.75,
+      "beats": 0.7583333333333333
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.75,
+      "beats": 0.7447916666666666
+     },
+     "high": {
+      "original": 1.0,
+      "gap": 0.75,
+      "beats": 0.7666666666666666
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.7395833333333333
+     },
+     "plain": {
+      "original": 0.1,
+      "gap": 0.04166666666666667,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.0625,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       4,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       2,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    }
+   },
+   "all_tasks": {
+    "arm": {
+     "original": 0.75,
+     "gap": 0.42798176655630776,
+     "beats": 0.7944444444444444,
+     "count": [
+      9,
+      12
+     ]
+    },
+    "arm_planned": {
+     "original": 0.75,
+     "gap": 0.4002955781039164,
+     "beats": 0.7795138888888888,
+     "count": [
+      9,
+      12
+     ]
+    },
+    "high": {
+     "original": 0.6666666666666666,
+     "gap": 0.3728156662941305,
+     "beats": 0.7694444444444445,
+     "count": [
+      8,
+      12
+     ]
+    },
+    "high_planned": {
+     "original": 0.4166666666666667,
+     "gap": 0.26186226864928347,
+     "beats": 0.7534722222222222,
+     "count": [
+      5,
+      12
+     ]
+    },
+    "plain": {
+     "original": 0.20000000000000004,
+     "gap": 0.03606998364107606,
+     "beats": 0.5,
+     "count": [
+      12,
+      60
+     ]
+    },
+    "plain_planned": {
+     "original": 0.08333333333333333,
+     "gap": 0.020876387500735654,
+     "beats": 0.5,
+     "count": [
+      2,
+      24
+     ]
+    }
+   }
+  },
+  "opus both": {
+   "model": "opus",
+   "arm": "both",
+   "tasks": [
+    "spread",
+    "heilbronn",
+    "divchain"
+   ],
+   "per_task": {
+    "spread": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.1557396902840389,
+      "beats": 0.7583333333333333
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.1557396902840389,
+      "beats": 0.7916666666666667
+     },
+     "high": {
+      "original": 0.25,
+      "gap": 0.05194577349673535,
+      "beats": 0.675
+     },
+     "high_planned": {
+      "original": 0.25,
+      "gap": 0.05194577349673535,
+      "beats": 0.7083333333333334
+     },
+     "plain": {
+      "original": 0.05,
+      "gap": 0.01657203858690821,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.0,
+      "gap": 0.0,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       1,
+       4
+      ],
+      "high_planned": [
+       1,
+       4
+      ],
+      "plain": [
+       1,
+       20
+      ],
+      "plain_planned": [
+       0,
+       8
+      ]
+     }
+    },
+    "heilbronn": {
+     "n": 4,
+     "arm": {
+      "original": 0.5,
+      "gap": 0.32379696686092596,
+      "beats": 0.5
+     },
+     "arm_planned": {
+      "original": 0.5,
+      "gap": 0.3237165639004565,
+      "beats": 0.5
+     },
+     "high": {
+      "original": 0.5,
+      "gap": 0.2338518323685504,
+      "beats": 0.825
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.23364103245111506,
+      "beats": 0.8125
+     },
+     "plain": {
+      "original": 0.25,
+      "gap": 0.00010564340463213813,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.00012916250220695576,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       2,
+       4
+      ],
+      "arm_planned": [
+       2,
+       4
+      ],
+      "high": [
+       2,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       5,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    },
+    "divchain": {
+     "n": 4,
+     "arm": {
+      "original": 0.75,
+      "gap": 0.75,
+      "beats": 0.5416666666666667
+     },
+     "arm_planned": {
+      "original": 0.75,
+      "gap": 0.75,
+      "beats": 0.5625
+     },
+     "high": {
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.7166666666666667
+     },
+     "high_planned": {
+      "original": 0.5,
+      "gap": 0.5,
+      "beats": 0.7395833333333333
+     },
+     "plain": {
+      "original": 0.2,
+      "gap": 0.1,
+      "beats": 0.5
+     },
+     "plain_planned": {
+      "original": 0.125,
+      "gap": 0.0625,
+      "beats": 0.5
+     },
+     "counts": {
+      "arm": [
+       3,
+       4
+      ],
+      "arm_planned": [
+       3,
+       4
+      ],
+      "high": [
+       2,
+       4
+      ],
+      "high_planned": [
+       2,
+       4
+      ],
+      "plain": [
+       4,
+       20
+      ],
+      "plain_planned": [
+       1,
+       8
+      ]
+     }
+    }
+   },
+   "all_tasks": {
+    "arm": {
+     "original": 0.6666666666666666,
+     "gap": 0.40984555238165493,
+     "beats": 0.6,
+     "count": [
+      8,
+      12
+     ]
+    },
+    "arm_planned": {
+     "original": 0.6666666666666666,
+     "gap": 0.40981875139483176,
+     "beats": 0.6180555555555556,
+     "count": [
+      8,
+      12
+     ]
+    },
+    "high": {
+     "original": 0.4166666666666667,
+     "gap": 0.2619325352884286,
+     "beats": 0.7388888888888889,
+     "count": [
+      5,
+      12
+     ]
+    },
+    "high_planned": {
+     "original": 0.4166666666666667,
+     "gap": 0.26186226864928347,
+     "beats": 0.7534722222222222,
+     "count": [
+      5,
+      12
+     ]
+    },
+    "plain": {
+     "original": 0.16666666666666666,
+     "gap": 0.03889256066384678,
+     "beats": 0.5,
+     "count": [
+      10,
+      60
+     ]
+    },
+    "plain_planned": {
+     "original": 0.08333333333333333,
+     "gap": 0.020876387500735654,
+     "beats": 0.5,
+     "count": [
+      2,
+      24
+     ]
+    }
+   }
+  },
+  "checks": {
+   "T2 held out (Sonnet, beat against plain, original)": {
+    "n": 7,
+    "left_out": 0,
+    "mean": 0.5357142857142857,
+    "p": 0.03125,
+    "p_min": 0.015625,
+    "lo": 0.2642857142857143,
+    "hi": 0.7714285714285715,
+    "per_task": {
+     "queens": 0.8,
+     "addchain": 1.0,
+     "worst": -0.1,
+     "spread": 0.55,
+     "heilbronn": 0.5,
+     "snake": 0.75,
+     "divchain": 0.25
+    },
+    "per_family": {
+     "B graphs and boards": 0.8,
+     "C shortest derivations": 1.0,
+     "D worst inputs": -0.1,
+     "E points in a square": 0.525,
+     "F longest paths": 0.5
+    },
+    "planned": {
+     "n": 7,
+     "left_out": 0,
+     "mean": 0.5535714285714286,
+     "p": 0.03125,
+     "p_min": 0.015625,
+     "lo": 0.30357142857142855,
+     "hi": 0.7857142857142857,
+     "per_task": {
+      "queens": 0.875,
+      "addchain": 1.0,
+      "worst": 0.0,
+      "spread": 0.625,
+      "heilbronn": 0.25,
+      "snake": 0.75,
+      "divchain": 0.375
+     },
+     "per_family": {
+      "B graphs and boards": 0.875,
+      "C shortest derivations": 1.0,
+      "D worst inputs": 0.0,
+      "E points in a square": 0.4375,
+      "F longest paths": 0.5625
+     }
+    }
+   },
+   "T3 held out (Sonnet, beat_high against plain_high, original)": {
+    "n": 7,
+    "left_out": 0,
+    "mean": -0.03571428571428571,
+    "p": 1.0,
+    "p_min": 0.015625,
+    "lo": -0.2857142857142857,
+    "hi": 0.14285714285714285,
+    "per_task": {
+     "queens": 0.25,
+     "addchain": 0.0,
+     "worst": 0.0,
+     "spread": 0.0,
+     "heilbronn": -0.75,
+     "snake": 0.0,
+     "divchain": 0.25
+    },
+    "per_family": {
+     "B graphs and boards": 0.25,
+     "C shortest derivations": 0.0,
+     "D worst inputs": 0.0,
+     "E points in a square": -0.375,
+     "F longest paths": 0.125
+    },
+    "planned": {
+     "n": 7,
+     "left_out": 0,
+     "mean": 0.0,
+     "p": 1.0,
+     "p_min": 0.015625,
+     "lo": -0.2857142857142857,
+     "hi": 0.17857142857142858,
+     "per_task": {
+      "queens": 0.25,
+      "addchain": 0.0,
+      "worst": 0.0,
+      "spread": 0.0,
+      "heilbronn": -0.75,
+      "snake": 0.25,
+      "divchain": 0.25
+     },
+     "per_family": {
+      "B graphs and boards": 0.25,
+      "C shortest derivations": 0.0,
+      "D worst inputs": 0.0,
+      "E points in a square": -0.375,
+      "F longest paths": 0.25
+     }
+    }
+   }
+  }
+ }
+}

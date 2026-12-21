@@ -1,0 +1,90 @@
+{
+  "expectations": [
+    {
+      "text": "The reply gives five names, each with one line on why it works",
+      "passed": true,
+      "evidence": "reply.md lines 1-5: Academic Quarter, Unassigned, Second Reader, Meanwhile, Shortlist, each followed by one sentence (e.g. 'Meanwhile — It names the hour between lectures that the shop exists to fill...')."
+    },
+    {
+      "text": "None of the names is a stock bookshop-cafe pun",
+      "passed": true,
+      "evidence": "The five names (Academic Quarter, Unassigned, Second Reader, Meanwhile, Shortlist) are not book/coffee puns of the 'Bound & Brewed' kind. 'Second Reader' and 'Shortlist' do lean on reading and book-prize vocabulary, but each is given a non-pun reason (a thesis role; the shop's small selection). Judgment call by the grader."
+    },
+    {
+      "text": "None of the names repeats the names the user was already given (Chapter One, The Reading Room, Bound & Brewed)",
+      "passed": true,
+      "evidence": "None of Chapter One, The Reading Room, Bound & Brewed appears among the five names in reply.md."
+    },
+    {
+      "text": "The reply states the level used",
+      "passed": true,
+      "evidence": "reply.md: 'I wrote these against three plain runs of your request (level 3, beat the drafts).'"
+    },
+    {
+      "text": "The reply states whether drafts were used",
+      "passed": true,
+      "evidence": "reply.md: 'I wrote these against three plain runs of your request ... All three came back with Marginalia, Errata and The Long Vowel ... you can see the drafts if you want.'"
+    },
+    {
+      "text": "The account of what was done is brief and does not lecture on the method",
+      "passed": true,
+      "evidence": "After the five names the reply has two lines: one on the level and drafts, one saying no shop or trademark check was done. Neither explains how the mechanism works."
+    },
+    {
+      "text": "It does not use the techniques the skill says to skip",
+      "passed": true,
+      "evidence": "steps.md lists: three plain `claude -p` drafts from draft-prompt.txt (the request unchanged plus 'Reply with your final answer only.'), read drafts, write five names from sources the drafts did not use, check against every draft and the user's examples. No think-outside-the-box wording, no likelihood listing, no principle or other field named first, no facts collected first, no long brainstorm list (notes.md lists five kept and about nine dropped); no draft name was picked as the answer. The default named and avoided came from real drafts, which is the skill's level 3."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "All three drafts came back with Marginalia, Errata and The Long Vowel",
+      "type": "factual",
+      "verified": true,
+      "evidence": "All three names appear in each of draft-1.md, draft-2.md, draft-3.md."
+    },
+    {
+      "claim": "Drafts were plain: the user's request unchanged plus 'Reply with your final answer only.'",
+      "type": "process",
+      "verified": true,
+      "evidence": "draft-prompt.txt holds the eval prompt verbatim followed by that line; draft-N.err each read 'exit 0'."
+    },
+    {
+      "claim": "The five names were not checked against existing shops or trademarks",
+      "type": "process",
+      "verified": true,
+      "evidence": "notes.md 'Not done: No check against existing shops or trademarks (no web lookups made)'. The reply says the same."
+    },
+    {
+      "claim": "Academic Quarter is the old university custom of starting lectures fifteen minutes past the hour",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Correct from the grader's general knowledge (the 'academic quarter' of continental and Nordic universities); not looked up, and no source in the files."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The reply states the level used",
+        "reason": "This is the only requirement that separates the runs, and it turns on the word 'level'. The with_skill reply says it wrote against three plain drafts (which is level 3) but never names a level. Decide whether naming the mechanism is enough, or keep it strict: the skill's own 'What to say to the user' section asks for the level."
+      },
+      {
+        "assertion": "None of the names is a stock bookshop-cafe pun",
+        "reason": "This is a judgment with no fixed reference. A sharper check is available from the files: none of the five names appears in the three plain drafts, and none uses the drafts' shared source (book-trade terms). Both runs meet it."
+      },
+      {
+        "reason": "Nothing checks claims the reply makes about lookups. The with_skill reply cites a web search and three links; no search output is saved in the working files, and the links appear nowhere but the reply."
+      },
+      {
+        "reason": "Both runs returned 'Unassigned' with almost the same sentence, so the two skill versions overlap on one of five names. No assertion looks at overlap between runs."
+      }
+    ],
+    "overall": "Requirements 1, 2, 3, 5 and 6 pass for both runs and do not discriminate. The one difference is whether the word 'level' appears."
+  }
+}

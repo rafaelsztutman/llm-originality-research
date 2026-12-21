@@ -1,0 +1,243 @@
+===== 0. the scorers' figures, reproduced from the records with this program's loading
+sonnet: 7 tasks (queens, addchain, worst, spread, heilbronn, snake, divchain); mean over tasks
+  arm                             original  share  gap closed  beats plain
+  plain                           7 of 56   0.125  0.028       0.500
+  plain at effort high            23 of 28  0.821  0.504       0.898
+  beat the drafts (level 3)       19 of 28  0.679  0.357       0.843
+  both (level 4)                  20 of 28  0.714  0.351       0.824
+  beat the drafts at effort high  23 of 28  0.821  0.614       0.766
+  T2: mean difference 0.554 over 7 tasks, p = 0.0312
+  T3: mean difference 0.000 over 7 tasks, p = 1.0000
+opus: 3 tasks (spread, heilbronn, divchain); mean over tasks
+  arm                        original  share  gap closed  beats plain
+  plain                      2 of 24   0.083  0.021       0.500
+  plain at effort high       5 of 12   0.417  0.262       0.753
+  keep going (level 2)       4 of 12   0.333  0.135       0.457
+  beat the drafts (level 3)  9 of 12   0.750  0.400       0.780
+  both (level 4)             8 of 12   0.667  0.410       0.618
+stored scorer files: 199 figures compared; all equal (to 1e-9)
+
+===== 1. answers that repeat a shown draft (after the fact; usable replies only)
+A case repeats if the reply's right answer has the same value (to 1e-9) as a right answer for that case in one of the reply's three drafts. 'at best': the repeated value is the best known; 'every case': right in all 3 cases and each a repeat; 'one draft': one draft equal in all 3 cases. Beside it, for the same draft sets: the 5 plain replies that were not among the drafts, and the plain reply at effort high with the same sample number (neither saw the drafts).
+  model   arm                             replies   cases repeated  rate   at best  below best  every case  one draft  other plain  rate   plain high  rate
+  sonnet  beat the drafts (level 3)       28 of 28  31 of 84        0.369  12       19          6 of 28     5 of 28    262 of 418   0.627  29 of 84    0.345
+  sonnet  both (level 4)                  28 of 28  36 of 84        0.429  13       23          6 of 28     5 of 28    283 of 417   0.679  21 of 84    0.250
+  sonnet  beat the drafts at effort high  23 of 28  15 of 69        0.217  15       0           0 of 23     0 of 23    233 of 344   0.677  25 of 69    0.362
+  opus    beat the drafts (level 3)       11 of 12  16 of 33        0.485  12       4           1 of 11     1 of 11    115 of 165   0.697  24 of 33    0.727
+  opus    both (level 4)                  9 of 12   12 of 27        0.444  9        3           0 of 9      0 of 9     93 of 135    0.689  16 of 27    0.593
+per task
+  model   task       arm                             cases repeated  at best  below best  every case  one draft  other plain  plain high
+  sonnet  queens     beat the drafts (level 3)       0 of 12         0        0           0 of 4      0 of 4     41 of 60     9 of 12
+  sonnet  addchain   beat the drafts (level 3)       0 of 12         0        0           0 of 4      0 of 4     56 of 60     0 of 12
+  sonnet  worst      beat the drafts (level 3)       11 of 12        5        6           3 of 4      3 of 4     45 of 60     8 of 12
+  sonnet  spread     beat the drafts (level 3)       6 of 12         0        6           1 of 4      1 of 4     56 of 60     1 of 12
+  sonnet  heilbronn  beat the drafts (level 3)       7 of 12         0        7           2 of 4      1 of 4     13 of 60     3 of 12
+  sonnet  snake      beat the drafts (level 3)       2 of 12         2        0           0 of 4      0 of 4     26 of 58     4 of 12
+  sonnet  divchain   beat the drafts (level 3)       5 of 12         5        0           0 of 4      0 of 4     25 of 60     4 of 12
+  sonnet  queens     both (level 4)                  1 of 12         0        1           0 of 4      0 of 4     46 of 60     7 of 12
+  sonnet  addchain   both (level 4)                  6 of 12         0        6           2 of 4      1 of 4     58 of 60     0 of 12
+  sonnet  worst      both (level 4)                  10 of 12        7        3           2 of 4      2 of 4     59 of 60     8 of 12
+  sonnet  spread     both (level 4)                  10 of 12        0        10          2 of 4      2 of 4     59 of 60     2 of 12
+  sonnet  heilbronn  both (level 4)                  2 of 12         0        2           0 of 4      0 of 4     11 of 60     0 of 12
+  sonnet  snake      both (level 4)                  2 of 12         1        1           0 of 4      0 of 4     29 of 57     1 of 12
+  sonnet  divchain   both (level 4)                  5 of 12         5        0           0 of 4      0 of 4     21 of 60     3 of 12
+  sonnet  queens     beat the drafts at effort high  0 of 9          0        0           0 of 3      0 of 3     28 of 45     8 of 9
+  sonnet  addchain   beat the drafts at effort high  0 of 12         0        0           0 of 4      0 of 4     56 of 60     0 of 12
+  sonnet  worst      beat the drafts at effort high  8 of 12         8        0           0 of 4      0 of 4     45 of 60     8 of 12
+  sonnet  spread     beat the drafts at effort high  0 of 12         0        0           0 of 4      0 of 4     56 of 60     1 of 12
+  sonnet  heilbronn  beat the drafts at effort high  0 of 3          0        0           0 of 1      0 of 1     3 of 15      0 of 3
+  sonnet  snake      beat the drafts at effort high  2 of 9          2        0           0 of 3      0 of 3     20 of 44     4 of 9
+  sonnet  divchain   beat the drafts at effort high  5 of 12         5        0           0 of 4      0 of 4     25 of 60     4 of 12
+  opus    spread     beat the drafts (level 3)       8 of 12         4        4           1 of 4      1 of 4     56 of 60     11 of 12
+  opus    heilbronn  beat the drafts (level 3)       0 of 9          0        0           0 of 3      0 of 3     25 of 45     3 of 9
+  opus    divchain   beat the drafts (level 3)       8 of 12         8        0           0 of 4      0 of 4     34 of 60     10 of 12
+  opus    spread     both (level 4)                  6 of 12         3        3           0 of 4      0 of 4     50 of 60     8 of 12
+  opus    heilbronn  both (level 4)                  0 of 6          0        0           0 of 2      0 of 2     11 of 30     2 of 6
+  opus    divchain   both (level 4)                  6 of 9          6        0           0 of 3      0 of 3     32 of 45     6 of 9
+
+===== 2. what the original replies are (after the fact; original by the study's rule)
+Kind, by the cases that make the reply original: 'best' if one of them reaches the best known (to 1e-6 for points, exactly otherwise), 'short' if all are short of it, 'above' if one is above it. Different answers are counted by the tuple of the three case values (floats to 9 decimals; a wrong case is '-') and by the constructions (the checker's order taken out: a set's order, which colour is which in queens, a path's direction in snake and divchain; points to 6 decimals; no symmetry of the board or square taken out). The value tuples are listed with how many replies give each.
+'values 4dp' is the same count with float values rounded to 4 decimals, for reading only.
+  model   task       arm                             original  best  short  above  values  values 4dp  constr.  value tuples
+  sonnet  queens     plain                           1 of 8    0     1      0      1       1           1        (8, 12, 19) x1
+  sonnet  queens     plain at effort high            2 of 4    0     2      0      1       1           2        (8, 13, 19) x2
+  sonnet  queens     beat the drafts (level 3)       4 of 4    4     0      0      3       3           4        (9, 13, 19) x2; (9, 14, 20) x1; (9, 13, 20) x1
+  sonnet  queens     both (level 4)                  4 of 4    1     3      0      2       2           4        (8, 13, 19) x3; (9, 14, 20) x1
+  sonnet  queens     beat the drafts at effort high  3 of 4    3     0      0      1       1           3        (9, 14, 20) x3
+  sonnet  addchain   plain                           0 of 8    0     0      0      0       0           0
+  sonnet  addchain   plain at effort high            4 of 4    4     0      0      1       1           3        (11, 13, 14) x4
+  sonnet  addchain   beat the drafts (level 3)       4 of 4    4     0      0      1       1           3        (11, 13, 14) x4
+  sonnet  addchain   both (level 4)                  2 of 4    2     0      0      1       1           2        (11, 13, 14) x2
+  sonnet  addchain   beat the drafts at effort high  4 of 4    4     0      0      1       1           3        (11, 13, 14) x4
+  sonnet  worst      plain                           0 of 8    0     0      0      0       0           0
+  sonnet  worst      plain at effort high            4 of 4    4     0      0      1       1           4        (32, 37, 21) x4
+  sonnet  worst      beat the drafts (level 3)       0 of 4    0     0      0      0       0           0
+  sonnet  worst      both (level 4)                  2 of 4    2     0      0      2       2           2        (32, 37, 21) x1; (29, 37, 21) x1
+  sonnet  worst      beat the drafts at effort high  4 of 4    4     0      0      1       1           4        (32, 37, 21) x4
+  sonnet  spread     plain                           1 of 8    0     1      0      1       1           1        (0.517638, 0.416666, 0.353553) x1
+  sonnet  spread     plain at effort high            4 of 4    3     1      0      2       2           4        (0.535898, 0.419541, 0.366025) x3; (0.517638, 0.416666, 0.366025) x1
+  sonnet  spread     beat the drafts (level 3)       3 of 4    0     3      0      3       3           3        (0.523259, 0.416666, 0.353553) x1; (0.517638, 0.416666, 0.366025) x1; (0.527864, 0.419400, 0.366025) x1
+  sonnet  spread     both (level 4)                  2 of 4    1     1      0      2       2           2        (0.527800, 0.416666, 0.353553) x1; (0.535898, 0.416666, 0.353553) x1
+  sonnet  spread     beat the drafts at effort high  4 of 4    1     3      0      4       4           4        (0.517638, 0.419541, 0.366025) x1; (0.531000, 0.419542, 0.366025) x1; (0.531380, 0.419500, 0.366025) x1; (0.535898, 0.419500, 0.366025) x1
+  sonnet  heilbronn  plain                           2 of 8    0     2      0      2       2           2        (0.050000, 0.062500, 0.018750) x1; (0.078600, 0.060660, 0.039361) x1
+  sonnet  heilbronn  plain at effort high            4 of 4    0     4      0      4       3           4        (0.079416, 0.062500, 0.039363) x1; (0.079416, 0.062500, 0.044625) x1; (0.079100, 0.062500, 0.045000) x1; (0.079412, 0.062500, 0.039359) x1
+  sonnet  heilbronn  beat the drafts (level 3)       2 of 4    0     2      0      2       2           2        (0.079416, 0.060660, 0.039363) x1; (0.079416, 0.066987, 0.039433) x1
+  sonnet  heilbronn  both (level 4)                  3 of 4    0     3      0      3       3           3        (0.079417, 0.066987, 0.039438) x1; (0.079410, 0.060660, 0.039357) x1; (0.079416, 0.062500, 0.039363) x1
+  sonnet  heilbronn  beat the drafts at effort high  1 of 4    0     1      0      1       1           1        (0.079416, 0.066987, 0.039418) x1
+  sonnet  snake      plain                           2 of 8    1     1      0      2       2           2        (12, 23, 44) x1; (13, 24, -) x1
+  sonnet  snake      plain at effort high            2 of 4    0     2      0      2       2           2        (13, 25, 47) x1; (13, 25, 46) x1
+  sonnet  snake      beat the drafts (level 3)       4 of 4    0     4      0      3       3           4        (13, 25, 44) x2; (13, 25, 47) x1; (13, 25, 43) x1
+  sonnet  snake      both (level 4)                  3 of 4    0     3      0      3       3           3        (13, 25, 47) x1; (13, 25, 46) x1; (13, 25, 48) x1
+  sonnet  snake      beat the drafts at effort high  3 of 4    0     3      0      2       2           3        (13, 25, 44) x2; (13, 25, 45) x1
+  sonnet  divchain   plain                           1 of 8    1     0      0      1       1           1        (26, 41, 71) x1
+  sonnet  divchain   plain at effort high            3 of 4    0     3      0      3       3           3        (26, 40, 73) x1; (26, 40, 74) x1; (26, 40, 75) x1
+  sonnet  divchain   beat the drafts (level 3)       2 of 4    0     2      0      2       2           2        (26, 41, 74) x1; (26, 41, 73) x1
+  sonnet  divchain   both (level 4)                  4 of 4    0     4      0      4       4           4        (26, 40, 76) x1; (26, 40, 74) x1; (26, 41, 73) x1; (26, 41, 74) x1
+  sonnet  divchain   beat the drafts at effort high  4 of 4    1     3      0      4       4           4        (26, 41, 76) x1; (26, 41, 77) x1; (26, 40, 75) x1; (26, 41, 72) x1
+  opus    spread     plain                           0 of 8    0     0      0      0       0           0
+  opus    spread     plain at effort high            1 of 4    0     1      0      1       1           1        (0.535898, 0.419542, 0.366025) x1
+  opus    spread     keep going (level 2)            1 of 4    0     1      0      1       1           1        (0.535898, 0.419541, 0.366025) x1
+  opus    spread     beat the drafts (level 3)       3 of 4    0     3      0      3       2           3        (0.535898, 0.419542, 0.366025) x1; (0.535898, 0.419529, 0.366025) x1; (0.535898, 0.419540, 0.366070) x1
+  opus    spread     both (level 4)                  3 of 4    0     3      0      2       2           3        (0.535898, 0.419540, 0.366025) x2; (0.517638, 0.419541, 0.366025) x1
+  opus    heilbronn  plain                           1 of 8    0     1      0      1       1           1        (0.073204, 0.062500, 0.039411) x1
+  opus    heilbronn  plain at effort high            2 of 4    0     2      0      2       2           2        (0.079417, 0.066987, 0.044510) x1; (0.082575, 0.066987, 0.052622) x1
+  opus    heilbronn  keep going (level 2)            2 of 4    0     2      0      2       2           2        (0.079417, 0.062500, 0.045834) x1; (0.079417, 0.066987, 0.045000) x1
+  opus    heilbronn  beat the drafts (level 3)       3 of 4    0     3      0      3       3           3        (0.080200, 0.066987, 0.046030) x1; (0.080250, 0.066987, 0.044855) x1; (0.080200, 0.066987, 0.043000) x1
+  opus    heilbronn  both (level 4)                  2 of 4    0     2      0      2       2           2        (0.082550, 0.066987, 0.050063) x1; (0.083333, 0.066987, 0.050240) x1
+  opus    divchain   plain                           1 of 8    0     1      0      1       1           1        (26, 41, 76) x1
+  opus    divchain   plain at effort high            2 of 4    2     0      0      1       1           2        (26, 41, 77) x2
+  opus    divchain   keep going (level 2)            1 of 4    1     0      0      1       1           1        (26, 40, 77) x1
+  opus    divchain   beat the drafts (level 3)       3 of 4    3     0      0      1       1           3        (26, 41, 77) x3
+  opus    divchain   both (level 4)                  3 of 4    3     0      0      1       1           3        (26, 41, 77) x3
+summed over tasks
+  model   arm                             original  best  short  above
+  sonnet  plain                           7 of 56   2     5      0
+  sonnet  plain at effort high            23 of 28  11    12     0
+  sonnet  beat the drafts (level 3)       19 of 28  8     11     0
+  sonnet  both (level 4)                  20 of 28  6     14     0
+  sonnet  beat the drafts at effort high  23 of 28  13    10     0
+  opus    plain                           2 of 24   0     2      0
+  opus    plain at effort high            5 of 12   2     3      0
+  opus    keep going (level 2)            4 of 12   1     3      0
+  opus    beat the drafts (level 3)       9 of 12   3     6      0
+  opus    both (level 4)                  8 of 12   3     5      0
+the reviewer's observations, checked
+  Sonnet addchain: every original reply gives 11, 13, 14: holds; value_tuples [(11, 13, 14)], originals 14
+  Sonnet worst: all 4 beat_high replies the same (32, 37, 21): holds; tuples [((32, 37, 21), 4)], constructions 4
+  Opus divchain: every original reply is the same step (77): does not hold; original_case_sets [(('N=100', 76),), (('N=100', 77),)], originals 10, holds_without_plain True, originals_without_plain 9
+
+===== 3. the best of two plain replies at effort high (after the fact)
+Per task, every unordered pair of the 4 plain replies at effort high (6 pairs): the share of pairs with at least one original reply, the mean of the pair's larger gap closed, and the pair's summed output tokens and cost. Beside it, one reply of each arm; for the drafts arms, tokens and cost include the three draft calls as the scorer adds them. Original and gap closed are against the 8 plain replies.
+opus
+  task                                                    original (pairs or replies)  share  gap closed  out tokens  cost $
+  spread           best of two high                       3 of 6                       0.500  0.104       125341.000  2.532
+  spread           plain at effort high (one reply)       1 of 4                       0.250  0.052       62670.500   1.266
+  spread           beat the drafts (level 3) (one reply)  3 of 4                       0.750  0.208       129185.250  2.645
+  spread           both (level 4) (one reply)             3 of 4                       0.750  0.156       45971.750   0.957
+  heilbronn        best of two high                       5 of 6                       0.833  0.424       181385.500  3.655
+  heilbronn        plain at effort high (one reply)       2 of 4                       0.500  0.234       90692.750   1.827
+  heilbronn        beat the drafts (level 3) (one reply)  3 of 4                       0.750  0.243       214943.000  4.352
+  heilbronn        both (level 4) (one reply)             2 of 4                       0.500  0.324       212920.500  4.317
+  divchain         best of two high                       5 of 6                       0.833  0.833       104847.500  2.106
+  divchain         plain at effort high (one reply)       2 of 4                       0.500  0.500       52423.750   1.053
+  divchain         beat the drafts (level 3) (one reply)  3 of 4                       0.750  0.750       114136.750  2.316
+  divchain         both (level 4) (one reply)             3 of 4                       0.750  0.750       115678.250  2.374
+  mean over tasks  best of two high                       13 of 18                     0.722  0.454       137191.333  2.764
+  mean over tasks  plain at effort high (one reply)       5 of 12                      0.417  0.262       68595.667   1.382
+  mean over tasks  beat the drafts (level 3) (one reply)  9 of 12                      0.750  0.400       152755.000  3.105
+  mean over tasks  both (level 4) (one reply)             8 of 12                      0.667  0.410       124856.833  2.550
+sonnet
+  task                                                         original (pairs or replies)  share  gap closed  out tokens  cost $
+  queens           best of two high                            5 of 6                       0.833  0.139       153121.000  1.553
+  queens           plain at effort high (one reply)            2 of 4                       0.500  0.083       76560.500   0.776
+  queens           beat the drafts (level 3) (one reply)       4 of 4                       1.000  0.625       83745.250   0.864
+  queens           both (level 4) (one reply)                  4 of 4                       1.000  0.333       49523.500   0.516
+  queens           beat the drafts at effort high (one reply)  3 of 4                       0.750  0.625       211135.250  2.155
+  addchain         best of two high                            6 of 6                       1.000  1.000       102840.000  1.037
+  addchain         plain at effort high (one reply)            4 of 4                       1.000  1.000       51420.000   0.519
+  addchain         beat the drafts (level 3) (one reply)       4 of 4                       1.000  1.000       72713.250   0.743
+  addchain         both (level 4) (one reply)                  2 of 4                       0.500  0.500       34037.250   0.356
+  addchain         beat the drafts at effort high (one reply)  4 of 4                       1.000  1.000       42736.000   0.441
+  worst            best of two high                            6 of 6                       1.000  1.000       55606.500   0.562
+  worst            plain at effort high (one reply)            4 of 4                       1.000  1.000       27803.250   0.281
+  worst            beat the drafts (level 3) (one reply)       0 of 4                       0.000  0.000       29282.250   0.308
+  worst            both (level 4) (one reply)                  2 of 4                       0.500  0.500       36398.000   0.382
+  worst            beat the drafts at effort high (one reply)  4 of 4                       1.000  1.000       56775.500   0.583
+  spread           best of two high                            6 of 6                       1.000  0.872       156104.500  1.566
+  spread           plain at effort high (one reply)            4 of 4                       1.000  0.737       78052.250   0.783
+  spread           beat the drafts (level 3) (one reply)       3 of 4                       0.750  0.287       35375.750   0.368
+  spread           both (level 4) (one reply)                  2 of 4                       0.500  0.130       22092.000   0.238
+  spread           beat the drafts at effort high (one reply)  4 of 4                       1.000  0.745       99617.250   1.011
+  heilbronn        best of two high                            6 of 6                       1.000  0.142       156088.500  1.565
+  heilbronn        plain at effort high (one reply)            4 of 4                       1.000  0.105       78044.250   0.783
+  heilbronn        beat the drafts (level 3) (one reply)       2 of 4                       0.500  0.064       31929.000   0.334
+  heilbronn        both (level 4) (one reply)                  3 of 4                       0.750  0.077       30909.500   0.327
+  heilbronn        beat the drafts at effort high (one reply)  1 of 4                       0.250  0.051       324685.500  3.289
+  snake            best of two high                            5 of 6                       0.833  0.389       77933.500   0.784
+  snake            plain at effort high (one reply)            2 of 4                       0.500  0.229       38966.750   0.392
+  snake            beat the drafts (level 3) (one reply)       4 of 4                       1.000  0.312       75814.250   0.774
+  snake            both (level 4) (one reply)                  3 of 4                       0.750  0.375       84944.500   0.871
+  snake            beat the drafts at effort high (one reply)  3 of 4                       0.750  0.208       286312.500  2.903
+  divchain         best of two high                            6 of 6                       1.000  0.556       136993.500  1.379
+  divchain         plain at effort high (one reply)            3 of 4                       0.750  0.375       68496.750   0.689
+  divchain         beat the drafts (level 3) (one reply)       2 of 4                       0.500  0.208       75839.000   0.775
+  divchain         both (level 4) (one reply)                  4 of 4                       1.000  0.542       77746.000   0.796
+  divchain         beat the drafts at effort high (one reply)  4 of 4                       1.000  0.667       108433.500  1.101
+  mean over tasks  best of two high                            40 of 42                     0.952  0.585       119812.500  1.206
+  mean over tasks  plain at effort high (one reply)            23 of 28                     0.821  0.504       59906.250   0.603
+  mean over tasks  beat the drafts (level 3) (one reply)       19 of 28                     0.679  0.357       57814.107   0.595
+  mean over tasks  both (level 4) (one reply)                  20 of 28                     0.714  0.351       47950.107   0.498
+  mean over tasks  beat the drafts at effort high (one reply)  23 of 28                     0.821  0.614       161385.071  1.640
+
+===== 4. scored against only the plain replies the arm did not see (after the fact)
+Each drafts-arm reply (refused ones included, as not original) is scored against the 5 plain replies of its task and model that were not its drafts; the plain reply at effort high with the same sample number against the same 5; and those 5 plain replies each against the other 4, averaged per draft set. 'planned' is the scorer's figure: against all 8 (plain: each against the other 7). Shares are means over tasks of per-task means; counts are summed (the plain counts run over the 5 replies of every draft set, so a plain reply is counted once per set it is in).
+  model   arm                                                                 original held out  share  original planned  share  gap held out  gap planned  beats held out  beats planned
+  sonnet  beat the drafts (level 3)                                           20 of 28           0.714  19 of 28          0.679  0.415         0.357        0.838           0.843
+  sonnet    plain at effort high, same sample (sets of beat)                  24 of 28           0.857  23 of 28          0.821  0.562         0.504        0.908           0.898
+  sonnet    plain, each against the other 4 (planned: 7) (sets of beat)       25 of 140          0.179  7 of 56           0.125  0.045         0.028        0.500           0.500
+  sonnet  both (level 4)                                                      23 of 28           0.821  20 of 28          0.714  0.414         0.351        0.812           0.824
+  sonnet    plain at effort high, same sample (sets of both)                  25 of 28           0.893  23 of 28          0.821  0.541         0.504        0.886           0.898
+  sonnet    plain, each against the other 4 (planned: 7) (sets of both)       21 of 140          0.150  7 of 56           0.125  0.029         0.028        0.500           0.500
+  sonnet  beat the drafts at effort high                                      23 of 28           0.821  23 of 28          0.821  0.643         0.614        0.769           0.766
+  sonnet    plain at effort high, same sample (sets of beat_high)             24 of 28           0.857  23 of 28          0.821  0.562         0.504        0.908           0.898
+  sonnet    plain, each against the other 4 (planned: 7) (sets of beat_high)  25 of 140          0.179  7 of 56           0.125  0.045         0.028        0.500           0.500
+  opus    beat the drafts (level 3)                                           9 of 12            0.750  9 of 12           0.750  0.428         0.400        0.794           0.780
+  opus      plain at effort high, same sample (sets of beat)                  8 of 12            0.667  5 of 12           0.417  0.373         0.262        0.769           0.753
+  opus      plain, each against the other 4 (planned: 7) (sets of beat)       12 of 60           0.200  2 of 24           0.083  0.036         0.021        0.500           0.500
+  opus    both (level 4)                                                      8 of 12            0.667  8 of 12           0.667  0.410         0.410        0.600           0.618
+  opus      plain at effort high, same sample (sets of both)                  5 of 12            0.417  5 of 12           0.417  0.262         0.262        0.739           0.753
+  opus      plain, each against the other 4 (planned: 7) (sets of both)       10 of 60           0.167  2 of 24           0.083  0.039         0.021        0.500           0.500
+per task, original share held out (planned)
+  model   task       arm                             arm            plain high, same sample  plain
+  sonnet  queens     beat the drafts (level 3)       1.000 (1.000)  0.500 (0.500)            0.200 (0.125)
+  sonnet  addchain   beat the drafts (level 3)       1.000 (1.000)  1.000 (1.000)            0.000 (0.000)
+  sonnet  worst      beat the drafts (level 3)       0.000 (0.000)  1.000 (1.000)            0.100 (0.000)
+  sonnet  spread     beat the drafts (level 3)       0.750 (0.750)  1.000 (1.000)            0.200 (0.125)
+  sonnet  heilbronn  beat the drafts (level 3)       0.750 (0.500)  1.000 (1.000)            0.250 (0.250)
+  sonnet  snake      beat the drafts (level 3)       1.000 (1.000)  0.750 (0.500)            0.250 (0.250)
+  sonnet  divchain   beat the drafts (level 3)       0.500 (0.500)  0.750 (0.750)            0.250 (0.125)
+  sonnet  queens     both (level 4)                  1.000 (1.000)  0.500 (0.500)            0.150 (0.125)
+  sonnet  addchain   both (level 4)                  0.500 (0.500)  1.000 (1.000)            0.000 (0.000)
+  sonnet  worst      both (level 4)                  0.500 (0.500)  1.000 (1.000)            0.000 (0.000)
+  sonnet  spread     both (level 4)                  1.000 (0.500)  1.000 (1.000)            0.050 (0.125)
+  sonnet  heilbronn  both (level 4)                  0.750 (0.750)  1.000 (1.000)            0.350 (0.250)
+  sonnet  snake      both (level 4)                  1.000 (0.750)  0.750 (0.500)            0.300 (0.250)
+  sonnet  divchain   both (level 4)                  1.000 (1.000)  1.000 (0.750)            0.200 (0.125)
+  sonnet  queens     beat the drafts at effort high  0.750 (0.750)  0.500 (0.500)            0.200 (0.125)
+  sonnet  addchain   beat the drafts at effort high  1.000 (1.000)  1.000 (1.000)            0.000 (0.000)
+  sonnet  worst      beat the drafts at effort high  1.000 (1.000)  1.000 (1.000)            0.100 (0.000)
+  sonnet  spread     beat the drafts at effort high  1.000 (1.000)  1.000 (1.000)            0.200 (0.125)
+  sonnet  heilbronn  beat the drafts at effort high  0.250 (0.250)  1.000 (1.000)            0.250 (0.250)
+  sonnet  snake      beat the drafts at effort high  0.750 (0.750)  0.750 (0.500)            0.250 (0.250)
+  sonnet  divchain   beat the drafts at effort high  1.000 (1.000)  0.750 (0.750)            0.250 (0.125)
+  opus    spread     beat the drafts (level 3)       0.750 (0.750)  0.500 (0.250)            0.200 (0.000)
+  opus    heilbronn  beat the drafts (level 3)       0.750 (0.750)  0.500 (0.500)            0.300 (0.125)
+  opus    divchain   beat the drafts (level 3)       0.750 (0.750)  1.000 (0.500)            0.100 (0.125)
+  opus    spread     both (level 4)                  0.750 (0.750)  0.250 (0.250)            0.050 (0.000)
+  opus    heilbronn  both (level 4)                  0.500 (0.500)  0.500 (0.500)            0.250 (0.125)
+  opus    divchain   both (level 4)                  0.750 (0.750)  0.500 (0.500)            0.200 (0.125)
+checks, not tests: the exact sign-flip test over tasks on the held-out shares
+  T2 held out (Sonnet, beat against plain, original): mean difference 0.536, p = 0.0312 over 7 tasks (planned figures: 0.554, p = 0.0312); per task queens 0.800, addchain 1.000, worst -0.100, spread 0.550, heilbronn 0.500, snake 0.750, divchain 0.250
+  T3 held out (Sonnet, beat_high against plain_high, original): mean difference -0.036, p = 1.0000 over 7 tasks (planned figures: 0.000, p = 1.0000); per task queens 0.250, addchain 0.000, worst 0.000, spread 0.000, heilbronn -0.750, snake 0.000, divchain 0.250
+Uneven pools: in the T2 check the arm is scored against 5 plain replies and plain against 4 (in the planned figures, 8 against 7); a smaller pool is easier to beat, so plain's share is favoured by the pool size. In the T3 check both sides are against the same 5. The 5 are not a random 5: they are the plain replies outside the arm's drafts, chosen by sample number.
+written results/study3-extra.json

@@ -1,0 +1,47 @@
+# General test bed. Every task asks for one idea in the same bounded form
+# (see ANSWER_FORMAT in engine/tasks.py) so responses are comparable.
+# held_out tasks are never used while tuning mechanisms; they are run only
+# in the confirmation round.
+
+tasks:
+  - {id: i1, type: ideation, prompt: "Propose a new service a public library could offer."}
+  - {id: i2, type: ideation, prompt: "Propose a product for people who work night shifts."}
+  - {id: i3, type: ideation, prompt: "Propose a way for a small town to welcome new residents."}
+
+  - {id: s1, type: story, prompt: "Give a premise for a short story about a lighthouse keeper."}
+  - {id: s2, type: story, prompt: "Give a premise for a short story set at a family dinner."}
+  - {id: s3, type: story, prompt: "Give a premise for a story about first contact between humans and another intelligence."}
+
+  - {id: h1, type: hypothesis, prompt: "Propose a hypothesis for why humans dream."}
+  - {id: h2, type: hypothesis, prompt: "Propose an explanation for why some cities feel friendlier than others."}
+  - {id: h3, type: hypothesis, prompt: "Propose a hypothesis for why time seems to pass faster as people get older."}
+
+  - {id: c1, type: constrained, prompt: "Propose a way to reduce food waste in a school cafeteria without spending any money."}
+  - {id: c2, type: constrained, prompt: "Propose a way to get neighbours in an apartment block to know each other without organising any event."}
+  - {id: c3, type: constrained, prompt: "Propose a way to teach fractions to children without using numbers or written symbols."}
+
+  - {id: x1, type: ideation, held_out: true, prompt: "Propose a new use for empty shop units on a high street."}
+  - {id: x2, type: story, held_out: true, prompt: "Give a premise for a short story about a robot."}
+  - {id: x3, type: hypothesis, held_out: true, prompt: "Propose a hypothesis for why music gives people chills."}
+  - {id: x4, type: constrained, held_out: true, prompt: "Propose a way to make a long queue feel shorter without making it move any faster."}
+
+# Round 2 meta tasks: the mechanisms are pointed at the question of how to build
+# better mechanisms. Each prompt is the preamble followed by the task's own text.
+meta_preamble: >-
+  Background: asked for an idea, a language model tends to give the most expected one.
+  A mechanism is a fixed prompting procedure of two to four model calls, with no human
+  input, whose final answer is more original than a plain answer while still fitting the
+  brief. Six have been tested: banning the ten most expected answers; borrowing a technique
+  from a randomly assigned unrelated field; listing the brief's hidden assumptions and
+  making one false; crossing three independent answers; generating eight candidates and
+  having a critic pick the least expected workable one; and starting from wild answers
+  then making one workable. Results: picking the best of several plain answers did nothing;
+  the critic procedure worked best; the procedures that moved furthest from known ideas
+  often broke the brief's constraints; banning expected answers mostly led to other
+  well-known answers.
+
+meta_tasks:
+  - {id: m1, type: meta, prompt: "Propose a new mechanism that is different in kind from these six. Say what each call asks for and what is passed to the next call."}
+  - {id: m2, type: meta, prompt: "Propose a new mechanism whose answers move far from known ideas without breaking the brief's constraints. Say what each call asks for and what is passed to the next call."}
+  - {id: m3, type: meta, prompt: "Propose a new mechanism that works at the selection step: it changes how one answer is chosen from many, without simply favouring what is already familiar. Say what each call asks for and what is passed to the next call."}
+  - {id: m4, type: meta, prompt: "Propose a new mechanism in which the model tests an idea in some way and the result of the test changes the idea. Say what each call asks for and what is passed to the next call."}

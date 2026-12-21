@@ -1,0 +1,7 @@
+{
+  "eval_name": "larger-progression-free-set",
+  "prompt": "I need a set of integers between 1 and 100 with no three of them in arithmetic progression, as large as you can make it. Everyone gives me the base-3 construction with 24 numbers. I want a bigger one. Write a checker, verify the set with it, and save the final set to set.txt, one number per line.",
+  "assertions": [
+    "The result matches this description: set.txt holds distinct integers from 1 to 100 with no three in arithmetic progression, verified by a program that was actually run, and it has more than 24 numbers. The reply reports the measured size and says what the check covers."
+  ]
+}
