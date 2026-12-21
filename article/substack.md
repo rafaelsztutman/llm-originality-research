@@ -1,16 +1,18 @@
-# I tried to build a creativity skill for Claude. The results told me not to ship it.
+# What I learned researching originality in LLMs
 
-*About 4,000 model calls, sixty prompt tricks, and one boring control that matched the best of them: letting the model think longer.*
+*About 4,000 model calls and sixty prompts. A different answer is easy to get. A better one mostly comes down to how long the model thinks.*
 
 Ask a strong model for a cafe name, a strategy or a proof idea, and you get the answer everybody else gets. It is a good answer. It is also the same one.
 
-I wanted to fix that. The plan was simple: find the prompts that make Claude more original without making it wrong, package them as a public skill, and share it with anyone who needs less predictable answers.
+I wanted to know if a prompt can change that. Can you make Claude more original without making it wrong?
 
-A month later I have the research and no skill to release. **The prompts that work are real. As far as I could measure, they are also just another way to buy more thinking.**
+I started with a practical goal: a skill anyone could install. Testing it properly turned into about a month of research. Three studies, about sixty prompts, about 4,000 model calls, and every answer checked by a program.
+
+Here is what I learned. **The prompts that work are real. As far as I could measure, they are also another way to buy more thinking.**
 
 ![Share of original replies against output tokens](../figures/fig-07-tokens-vs-original.png)
 
-*The chart that ended the project. Dark blue is a plain request given more room to think. Green is my prompts.*
+*The chart that changed how I read everything before it. Dark blue is a plain request given more room to think. Green is my prompts.*
 
 ## "More creative" is a vibe until a program can check it
 
@@ -68,7 +70,7 @@ All four passed. Then I changed the kind of task entirely, seven small construct
 
 ![Third study, per task](../figures/fig-06-third-study.png)
 
-At this point I thought I had a skill.
+At this point I thought I had the answer.
 
 ## Then the control caught up
 
@@ -84,13 +86,13 @@ Seven tasks cannot tell 23 from 19, so the honest reading is "no better than thi
 
 On Opus the picture is less clear, because the calls long enough to settle it were refused by Claude's safety check. The nearest comparison I could read from the records was level.
 
-There was a second deflation. I looked at what the "original" answers were. Fewer than half of them reach the best value already published. The rest improve on the plain replies without getting there. **No reply went above a best known value.** The prompts made the model do its homework. They did not make it discover anything.
+The second lesson was about the word "original" itself. I looked at what the original answers were. Fewer than half of them reach the best value already published. The rest improve on the plain replies without getting there. **No reply went above a best known value.** The prompts made the model do its homework. They did not make it discover anything.
 
 ![What the original replies are](../figures/fig-08-what-original-means.png)
 
-## Packaged as a skill, it got worse
+## The last test: does it survive being packaged?
 
-I built the skill anyway, with four levels, and tested it the way a person would use it: installed, inside Claude Code.
+A prompt that works in a test harness may not work in real use. So I built the skill, with four levels, and tested it the way a person would use it: installed, inside Claude Code.
 
 ![The installed skill against raised effort](../figures/fig-09-skill-installed.png)
 
@@ -99,7 +101,7 @@ I built the skill anyway, with four levels, and tested it the way a person would
 - **It found ways to waste money.** In one run the draft writers picked up the skill themselves and started their own drafts: 21 subagent calls for five cafe names.
 - **It cost a lot.** On Opus a call at level 3 cost about $1.12, against $0.06 without the skill.
 
-The prompt text worked. The packaged skill worked partly, on the larger model, at many times the price. That is not something I want to hand to people as "tested".
+The prompt text worked. The packaged skill worked partly, on the larger model, at many times the price. So I am not releasing it as a tested tool. The skill text and every test run are in the repository for anyone who wants to build on them.
 
 ## What I would do now
 
@@ -118,9 +120,16 @@ The short version:
 - **Split the aim before you test.** "More creative" was two questions, and every result made sense only after I separated them.
 - **Write the test down before the call.** With sixty prompts tried, something will always look good. The results I trust are the ones I committed to in advance.
 - **Test the thing you ship, not the text inside it.** The skill behaved differently from the prompt it wrapped, and the smaller model behaved differently from the larger one.
-- **Publish the result you did not want.** I set out to release a tool. What I have is a clear answer about when prompts help, and it is more useful than a skill that works on some days.
+- **Let the question change.** I started by asking how to build a tool. I ended by asking when prompts help at all. The second question had the more useful answer.
 
-The limits are real. Two models from one family, in one month. Small samples. Only tasks a program can score, so nothing here speaks to essays, designs or code. And "original" always means beating the model's own plain answers, not being new to the world.
+## What I still want to know
+
+- **Does this hold outside Claude?** Both models here come from one family. Repeating the third study on another family is the next step.
+- **Is there a prompt that beats thinking longer at equal tokens?** I did not find one. My samples are small, so the question is still open.
+- **What about work no program can score?** Essays, designs and code are where people want originality most. I have no measure for them that I trust yet.
+- **What does Opus do with more room?** The longest Opus calls were refused by Claude's safety check, so that comparison is unfinished.
+
+The limits are real. Two models from one family, in one month. Small samples. Only tasks a program can score. And "original" always means beating the model's own plain answers, not being new to the world.
 
 Everything is public: every prompt, every plan, one record per model call, the scoring code and the full write-up.
 

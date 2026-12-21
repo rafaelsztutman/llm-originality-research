@@ -10,7 +10,7 @@ Rafael Oliveira · 24 November to 17 December 2026
 
 Can a prompt make a strong language model give a more original answer without making the answer wrong? This work tested about sixty prompt mechanisms on two Claude models, in about 4,000 recorded model calls. Every answer was checked by a program. No answer was rated by a person or by a model.
 
-The plan was to package what worked as a public skill. The results did not support that, and the skill was not released. What the results do support:
+The work began with a practical aim: a public skill built from whatever worked. Testing that aim properly is what produced the findings below. The skill was tested as installed and is kept in this repository with its test runs, not as a release. What the results support:
 
 1. **Telling a model to think differently does not make its answers better.** "Think outside the box", brainstorm and select, analogies and five more instructions of that kind gave 0 to 2 original answers in 6 to 12 tries each. A plain request gave 1 in 96.
 2. **A different answer and a better answer are separate aims.** For a different answer to an open request, one added line moved replies about as far from the usual ones as any heavier method. For a better answer on a task with a score, that line did nothing.
