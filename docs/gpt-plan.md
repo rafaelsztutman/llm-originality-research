@@ -82,3 +82,17 @@ The initial revision check returned `6cc136a`. The plan commit's actual parent i
 and article only. The study materials and analysis are unchanged. This was discovered
 during the checkpoint A diff check, after one clean throwaway call and before any
 pilot or batch call. No design decision changed.
+
+## 21 December 2026 — checkpoint A amendments
+
+The user approved the pilot after the clean throwaway call. No study call had run
+and no study outcome was known. Two changes apply before the first pilot call.
+
+1. If exactly six tasks are kept, the smallest possible two-sided p is 0.03125,
+   above Holm's first threshold of 0.025. G1 cannot be confirmed. At checkpoint B
+   ask whether to run a descriptive batch only. Require explicit approval and
+   omit confirming tests in that case. The stop below six remains unchanged.
+2. Compare families.claims() before and after clean() for each reply and for the
+   prompt to be recorded. Also check individual prompt lines to cover all drafts
+   beyond the last three claims. On a difference, stop before writing the record
+   and report the call ID without exposing any reply text.

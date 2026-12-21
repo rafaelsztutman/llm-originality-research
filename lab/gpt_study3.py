@@ -113,6 +113,17 @@ def clean(text):
                   r'(?:sk-|eyJ)[\w.-]+|(?=[a-z0-9_-]*[a-z])[a-z0-9_-]{32,}(?:\.[\w-]+){0,2})', 'SESSION', text)
 
 
+def checked_clean(text, field):
+    saved = clean(text)
+    require(F.claims(text) == F.claims(saved), f'STOP: cleaning changed {field} claims')
+    if field == 'prompt':
+        # claims() returns only the last three. Protect every shown draft too.
+        def all_claims(value):
+            return [c for line in value.splitlines() for c in F.claims(line)]
+        require(all_claims(text) == all_claims(saved), 'STOP: cleaning changed draft claims')
+    return saved
+
+
 def inspect_log(raw, err, rc, seconds):
     trace, messages, usage = [], [], {}
     errors = [err.decode(errors='replace')]
@@ -149,7 +160,7 @@ def inspect_log(raw, err, rc, seconds):
     result = messages[-1] if complete and messages and not refused else None
     if result and result.strip():
         require('output_tokens' in usage and trace.count('turn.started') == 1, 'STOP: incomplete usage or log')
-        result = clean(result)
+        result = checked_clean(result, 'reply')
     else:
         result = None
     return dict(type='result', result=result, is_error=result is None, returncode=rc,
@@ -241,10 +252,11 @@ def run(part, calls, data):
             prompt, prior = S.prompt_for(c, plain)
             require(prompt is not None, 'STOP: fewer than three usable drafts')
             try:
+                recorded = checked_clean(prompt, 'prompt')
                 reply = call(data, prompt, c['effort'], 1800 if part == 'pilot' else 3600)
             except SystemExit as exc:
                 raise SystemExit(f'{i} attempt {tries[i] + 1}: {exc}') from None
-            r = dict(c, prompt=clean(prompt), prior_ids=prior, reply=reply, system='Codex default',
+            r = dict(c, prompt=recorded, prior_ids=prior, reply=reply, system='Codex default',
                      attempt=tries[i] + 1)
             with path(part).open('a') as f:
                 f.write(json.dumps(r) + '\n')
@@ -295,6 +307,10 @@ def report(tasks, calls, rows, done):
         print('Beat / high recorded output ratio', sum(figures[t]['beat']['tokens_d'] for t in tasks) / high)
     ds = [[figures[t]['beat']['original'] - figures[t][a]['original'] for t in tasks]
           for a in ('plain', 'plain_high')]
+    if len(tasks) == 6:
+        print('Six tasks, descriptive only. No confirming tests.')
+        print('Beat minus plain and beat minus high means', *map(R._mean, ds))
+        return
     ps = list(map(S.signflip, ds))
     for j, (d, p, adj) in enumerate(zip(ds, ps, S.holm(ps)), 1):
         mean = R._mean(d)
@@ -307,7 +323,9 @@ def report(tasks, calls, rows, done):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('action', choices='dry mock probe pilot kept batch score'.split())
-    action = ap.parse_args().action
+    ap.add_argument('--descriptive-only', action='store_true', help='after approval for six tasks')
+    args = ap.parse_args()
+    action = args.action
     if action == 'dry':
         for part in ('pilot', 'batch'):
             calls = spec(part, F.TASKS)
@@ -330,10 +348,13 @@ def main():
     calls = spec('batch', tasks)
     if action == 'kept':
         print('Kept', len(tasks), *tasks)
+        if len(tasks) == 6:
+            print('G1 cannot pass Holm (0.03125 > 0.025). Run a descriptive batch only, without confirming tests?')
         print(f'{len(calls)} calls, estimated {estimate} output tokens' if len(tasks) >= 6 else 'Stop after pilot')
         return
     require(len(tasks) >= 6 and not SCORE.exists(), 'Too few tasks or score already exists')
     if action == 'batch':
+        require((len(tasks) == 6) == args.descriptive_only, 'Six tasks require approval and --descriptive-only')
         run('batch', calls, preflight())
     else:
         rows, done = complete('batch', calls)
