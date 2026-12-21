@@ -121,3 +121,23 @@ Stop at B2 in every case. Below six tasks, no batch. With six, ask whether to ru
 a descriptive batch only, without confirming tests. With seven or more, report
 kept tasks and the batch estimate and await approval. The estimate, arms, counts,
 scoring and planned tests remain unchanged apart from the effort levels above.
+
+## 21 December 2026 — checkpoint B2, before the first batch call
+
+The user approved 112 calls on the seven tasks kept for `gpt-6.2-astra`.
+Only plain pilot results were known when this decision was made. No mechanism
+had been run on any OpenAI model and no batch call had been made.
+
+With seven tasks, passing Holm's first threshold of 0.025 requires all seven
+differences to have the same sign and none to be zero. This left almost no way
+to confirm a result. The following replaces the joint Holm correction for this
+batch and follows the Claude study's T2 design.
+
+- G1, beat the drafts minus plain at low effort, is the sole confirming test.
+  It is uncorrected and confirmed only if the exact two-sided sign-flip p is
+  below 0.05 and the mean task difference is positive.
+- G2, beat the drafts minus plain at medium effort, is secondary and uncorrected.
+  Report the mean task difference, exact two-sided sign-flip p and 95% interval.
+  At p of 0.05 or more, say “not shown to differ”.
+
+Everything else stands. Score once after all 112 slots finish, then stop at C.

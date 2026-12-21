@@ -317,13 +317,16 @@ def report(tasks, calls, rows, done):
         print('Six tasks, descriptive only. No confirming tests.')
         print('Beat minus plain and beat minus raised means', *map(R._mean, ds))
         return
-    ps = list(map(S.signflip, ds))
-    for j, (d, p, adj) in enumerate(zip(ds, ps, S.holm(ps)), 1):
-        mean = R._mean(d)
-        verdict = ('confirmed' if adj < .05 and mean > 0 else 'not shown to improve') if j == 1 else (
-            'not shown to differ' if adj >= .05 else 'higher' if mean > 0 else 'lower')
-        print(f'G{j} beat minus {"plain" if j == 1 else HIGH} over {len(tasks)} tasks, '
-              f'mean {mean}, p {p}, Holm {adj}, individual 95% interval {exact_interval(d)}, {verdict}')
+    for j, d in enumerate(ds, 1):
+        mean, p = R._mean(d), S.signflip(d)
+        if j == 1:
+            label, effort = 'sole confirming test', BASE
+            verdict = 'confirmed' if p < .05 and mean > 0 else 'not shown to improve'
+        else:
+            label, effort = 'secondary', HIGH
+            verdict = 'not shown to differ' if p >= .05 else 'higher' if mean > 0 else 'lower'
+        print(f'G{j} ({label}, uncorrected) beat minus plain at {effort} over {len(tasks)} tasks, '
+              f'mean {mean}, p {p}, individual 95% interval {exact_interval(d)}, {verdict}')
 
 
 def select_model(model):
