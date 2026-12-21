@@ -1,0 +1,34 @@
+gpt-6.2-astra codex-cli 0.171.0-alpha.13.2 low medium
+Descriptive, uncorrected. Output includes reasoning and selected draft calls.
+112 calls, 0 failed, 0 refused, 320453 output tokens (0 unknown), 7397.7 seconds
+Superseded attempts
+0 calls, 0 failed, 0 refused, 0 output tokens (0 unknown), 0.0 seconds
+  task       arm         original  gap    best  above  refused  unknown  mean out*
+  queens     plain       0 of 8    0.000  0     0      0        0        2087.875
+  queens     plain_high  1 of 4    0.208  1     0      0        0        7786.250
+  queens     beat        4 of 4    0.750  4     0      0        0        22773.750
+  no3line    plain       1 of 8    0.016  0     0      0        0        1998.375
+  no3line    plain_high  3 of 4    0.417  3     0      0        0        7751.250
+  no3line    beat        3 of 4    0.406  3     0      0        0        17343.250
+  addchain   plain       1 of 8    0.042  1     0      0        0        610.125
+  addchain   plain_high  3 of 4    0.750  3     0      0        0        1113.500
+  addchain   beat        4 of 4    1.000  4     0      0        0        3867.250
+  spread     plain       1 of 8    0.041  0     0      0        0        980.625
+  spread     plain_high  1 of 4    0.051  0     0      0        0        1928.500
+  spread     beat        4 of 4    0.160  0     0      0        0        4130.750
+  heilbronn  plain       0 of 8    0.000  0     0      0        0        889.250
+  heilbronn  plain_high  0 of 4    0.000  0     0      0        0        1805.000
+  heilbronn  beat        4 of 4    0.239  0     0      0        0        5960.000
+  snake      plain       1 of 8    0.010  0     0      0        0        1147.750
+  snake      plain_high  1 of 4    0.049  0     0      0        0        1798.250
+  snake      beat        3 of 4    0.449  3     0      0        0        5495.000
+  divchain   plain       1 of 8    0.036  0     0      0        0        1262.750
+  divchain   plain_high  1 of 4    0.042  0     0      0        0        2014.250
+  divchain   beat        4 of 4    0.583  4     0      0        0        5039.750
+  all        plain       5 of 56   0.021  1     0      0        0        1282.393
+  all        plain_high  10 of 28  0.217  7     0      0        0        3456.714
+  all        beat        26 of 28  0.512  18    0      0        0        9229.964
+* Recorded tokens only. Means with unknown usage are lower bounds.
+Beat / raised recorded output ratio 2.6701553911641938
+G1 (sole confirming test, uncorrected) beat minus plain at low over 7 tasks, mean 0.8392857142857143, p 0.015625, individual 95% interval (0.625, 1.0), confirmed
+G2 (secondary, uncorrected) beat minus plain at medium over 7 tasks, mean 0.5714285714285714, p 0.03125, individual 95% interval (0.25, 0.875), higher
