@@ -1,0 +1,76 @@
+# Study 3 on one OpenAI model
+
+21 December 2026, before the throwaway question and all study calls. The starting tree is
+`6cc136a`. Keep this plan fixed. Append any departure below with its date, reason and what
+was known at the decision.
+
+## Calls and isolation
+
+Use Codex CLI 0.171.0-alpha.13.2 on the ChatGPT subscription. The first visible model in
+the login's catalogue and the configured model are both `gpt-6.3-astra`. Set its catalogue
+default `medium` explicitly, and `high` for raised effort. Use the same Codex instructions
+throughout. Claude used a minimal replacement system prompt. Model defaults, hidden reasoning,
+tokenization and tasks selected separately can all affect comparisons between studies.
+
+Each call starts a fresh ephemeral exec in a new empty temporary directory outside the checkout.
+Ignore user config, disable search, apps, plugins, memory, hooks, agents and built-in tools.
+Use a temporary copy of this model's catalogue entry with tool support removed, retaining
+its instructions. Verify the outgoing tool list locally against a mock before live use.
+Require a clean throwaway call and user approval before the pilot. Check every JSON event.
+Any tool or command voids the call. Stop and report it. Stop also on unverifiable events.
+Keep only safe event types, numeric usage and sanitized records. Never retain raw logs,
+credentials, personal paths, email addresses or conversation identifiers.
+
+## Pilot and batch
+
+Run three new medium plain calls on each of all 12 tasks, 36 in total. Score only after
+all 36 slots finish. Apply the original pilot rule on this model alone. All three must
+reply and each must use at most 50,000 output tokens including reasoning. This is a
+selection limit, not a generation cutoff. At least one reply must be valid on two or
+more cases. At least two cases must have a valid pilot best strictly short of the
+reference, using the existing tolerance. Missing usage on a success stops the run.
+
+Report kept tasks and wait for approval. Stop if fewer than six survive. With six,
+even the minimum raw two-sided p of 0.03125 cannot pass the first Holm threshold of
+0.025. Estimate actual batch generation from each retained task's mean pilot output,
+assuming eight plain calls at that mean, four high at eight times it and four beat at
+five times it, roughly the Sonnet ratios. This is a planning estimate only. Drafts are
+reused within the batch and incur no extra calls.
+
+For each kept task in registry order, finish eight fresh medium plain slots, then
+four high plain and four medium beat slots. No other arms. Use study3.prompt_for,
+including its unchanged BEAT and drafts_for rotation over the eight new plain replies.
+Only mechanical CLAIM extraction is allowed before completion. If fewer than three
+drafts qualify, stop and report the obstruction before proceeding. Never inspect or rate
+reply text. During collection report only calls, failures, refusals, output tokens and
+elapsed time, plus any mandatory stop. Score the complete batch once and stop for review.
+
+## Failures and records
+
+Run serially. Allow 1,800 seconds per pilot attempt and 3,600 per batch attempt.
+A subscription limit pauses collection without consuming an attempt. Retry a missing
+non-refused reply once only. A CLI refusal is final. Use explicit refusal or safety
+signals, with no interpretation of prose. A returned answer without claims goes through
+the usual checker. Three consecutive failed attempts including refusals stop the runner
+pending review. Keep one record per attempt, using the successful reply or the last
+attempt per slot. Refusals and exhausted slots stay in denominators as wrong on all cases.
+Report missing token counts separately. Never infer zero spend from missing usage.
+
+## Analysis
+
+Use families.judge_reply through the existing scoring routines. Use study3.original
+unchanged, comparing plain with its other seven and each other arm with all eight.
+Give every task equal weight. G1 and G2 subtract the original share for plain and
+high plain respectively from that for beat. Use study3.signflip on each vector of
+paired differences, two-sided, and study3.holm jointly. Report means, raw and adjusted
+p and individual 95% intervals by test inversion on the study3follow grid (0.001).
+G1 is confirmed only for a positive mean and adjusted p below 0.05. For G2 report
+direction if significant and otherwise say “not shown to differ”.
+
+Descriptive, uncorrected results include original counts by task and arm, gap closed
+as in study3report.task_figures (omit undefined gaps), originals reaching the reference
+on an improving case by study3extra.kind, refusals, and mean output tokens per slot.
+Use the CLI output total including reasoning once, with all three selected draft
+totals added to each beat reply as in study3report.costs. Report extra failed attempts
+separately. Compare observed means directly and give their ratio. Unequal spending
+limits any claim about matching tokens. Do not tune efforts or select replies afterwards.
