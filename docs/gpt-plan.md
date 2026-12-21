@@ -74,3 +74,11 @@ Use the CLI output total including reasoning once, with all three selected draft
 totals added to each beat reply as in study3report.costs. Report extra failed attempts
 separately. Compare observed means directly and give their ratio. Unequal spending
 limits any claim about matching tokens. Do not tune efforts or select replies afterwards.
+
+## 21 December 2026 — starting revision correction
+
+The initial revision check returned `6cc136a`. The plan commit's actual parent is
+`07c461d`, also the local main tip. The intervening commit changed the README summary
+and article only. The study materials and analysis are unchanged. This was discovered
+during the checkpoint A diff check, after one clean throwaway call and before any
+pilot or batch call. No design decision changed.
