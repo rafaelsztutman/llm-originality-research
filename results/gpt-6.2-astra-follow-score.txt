@@ -1,0 +1,18 @@
+gpt-6.2-astra codex-cli 0.171.0-alpha.13.2 Follow-up decided after scoring the batch.
+56 calls, 0 failed, 0 refused, 827784 output tokens (0 unknown), 16775.8 seconds
+Superseded attempts
+0 calls, 0 failed, 0 refused, 0 output tokens (0 unknown), 0.0 seconds
+Beat including drafts at C averaged 9229.964 output tokens. Threshold 9230.
+Selected high
+high (matched), 28 of 28 original, mean recorded output 11945.642857142857, 0 unknown, 0 refused
+xhigh (descriptive only), 28 of 28 original, mean recorded output 17618.071428571428, 0 unknown, 0 refused
+Original replies out of four per task, descriptive and uncorrected
+  task       beat at C  high  xhigh
+  queens     4          4     4
+  no3line    3          4     4
+  addchain   4          4     4
+  spread     4          4     4
+  heilbronn  4          4     4
+  snake      3          4     4
+  divchain   4          4     4
+G3 (secondary, uncorrected) beat minus plain at high over seven tasks, mean -0.07142857142857142, exact two-sided p 0.5, 95% interval (-0.25, 0.0), not shown to differ
