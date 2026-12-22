@@ -3,11 +3,16 @@
 Handles only what the article uses: headings, paragraphs, bold, italics, links, images,
 block quotes and bullet lists. No packages needed.
 
+Images do not survive the paste. So each image in the page has a line of text above it,
+"[IMAGE 3 of 12: 03-fig-03-think-differently.png]", which does. The script also copies the
+images into article/upload/ under those numbered names, in the order the article uses them.
+
   python3 article/make_html.py
 """
 import html
 import pathlib
 import re
+import shutil
 
 HERE = pathlib.Path(__file__).resolve().parent
 
@@ -18,6 +23,8 @@ h2 { font: 700 24px/1.3 -apple-system, "Helvetica Neue", Arial, sans-serif; marg
 img { max-width: 100%; display: block; margin: 28px auto 6px; }
 blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; color: #374151; }
 .caption { font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #6B7280; text-align: center; }
+.marker { font: 700 15px/1.4 Menlo, monospace; color: #B45309; background: #FEF3C7; padding: 6px 10px; margin: 28px 0 0; }
+.marker + img { margin-top: 8px; }
 """
 
 
@@ -31,13 +38,17 @@ def inline(text):
     return text
 
 
-def convert(md):
+def convert(md, images):
     out, para, items, quote = [], [], [], []
 
     def flush():
         if para:
             body = inline(" ".join(para))
             if body.startswith("<img"):
+                src = re.search(r'src="([^"]+)"', body).group(1)
+                images.append(src)
+                out.append(f'<p class="marker">[IMAGE {len(images)} of {{total}}: '
+                           f'{len(images):02d}-{pathlib.Path(src).name}]</p>')
                 out.append(body)
             elif body.startswith("<em>") and body.endswith("</em>") and out and out[-1].startswith("<img"):
                 out.append(f'<p class="caption">{body}</p>')
@@ -71,18 +82,26 @@ def convert(md):
                 flush()
             para.append(line.strip())
     flush()
-    return "\n".join(out)
+    return "\n".join(out).replace("{total}", str(len(images)))
 
 
 def main():
     md = (HERE / "substack.md").read_text(encoding="utf-8")
     title = md.splitlines()[0].lstrip("# ").strip()
+    images = []
+    body = convert(md, images)
     page = (
         f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{html.escape(title)}</title>\n'
-        f"<style>{CSS}</style>\n</head>\n<body>\n{convert(md)}\n</body>\n</html>\n"
+        f"<style>{CSS}</style>\n</head>\n<body>\n{body}\n</body>\n</html>\n"
     )
     (HERE / "substack.html").write_text(page, encoding="utf-8")
     print("wrote", HERE / "substack.html")
+    upload = HERE / "upload"
+    shutil.rmtree(upload, ignore_errors=True)
+    upload.mkdir()
+    for n, src in enumerate(images, 1):
+        shutil.copyfile(HERE / src, upload / f"{n:02d}-{pathlib.Path(src).name}")
+        print(f"  {n:2d}  {src}")
 
 
 if __name__ == "__main__":

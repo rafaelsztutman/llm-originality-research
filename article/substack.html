@@ -10,6 +10,8 @@ h2 { font: 700 24px/1.3 -apple-system, "Helvetica Neue", Arial, sans-serif; marg
 img { max-width: 100%; display: block; margin: 28px auto 6px; }
 blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; color: #374151; }
 .caption { font: 14px/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #6B7280; text-align: center; }
+.marker { font: 700 15px/1.4 Menlo, monospace; color: #B45309; background: #FEF3C7; padding: 6px 10px; margin: 28px 0 0; }
+.marker + img { margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -19,6 +21,7 @@ blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; 
 <p>I wanted to know if a prompt can change that. Can you make Claude more original without making it wrong?</p>
 <p>I started with a practical goal: a skill anyone could install. Testing it properly turned into about a month of research. Three studies, about sixty prompts, about 4,000 model calls, and every answer checked by a program. At the end I repeated the last study on an OpenAI model.</p>
 <p>Here is what I learned. <strong>The prompts that work are real. As far as I could measure, they are also another way to buy more thinking.</strong></p>
+<p class="marker">[IMAGE 1 of 12: 01-fig-07-tokens-vs-original.png]</p>
 <img src="../figures/fig-07-tokens-vs-original.png" alt="Share of original replies against output tokens">
 <p class="caption"><em>The chart that changed how I read everything before it. Dark blue is a plain request given more room to think. Green is my prompts.</em></p>
 <h2>"More creative" is a vibe until a program can check it</h2>
@@ -26,16 +29,19 @@ blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; 
 <p>So I set one rule for everything that followed: <strong>every answer is checked by a program.</strong> No human ratings, no model judges.</p>
 <p>That meant picking tasks with a score. Bounds that a program can test on every case. Small constructions with a best known value, like placing queens on a board or finding a short addition chain. Short-answer puzzles with a list of known answers.</p>
 <p>"Original" got a strict meaning too. Ask the plain question 24 times and keep the answers. A new answer is original only if it is right on every case and beats every one of those plain answers on at least one case.</p>
+<p class="marker">[IMAGE 2 of 12: 02-fig-02-how-original-is-scored.png]</p>
 <img src="../figures/fig-02-how-original-is-scored.png" alt="How an answer is scored as original">
 <p>Open requests like "name my cafe" stayed in, with a humbler measure: how many of the items also show up in plain replies. That tells you if an answer is different. It does not tell you if it is good, and I stopped pretending anything could.</p>
 <h2>Telling the model to think differently did nothing</h2>
 <p>This was the first surprise. "Think outside the box." Brainstorm twelve ideas and pick the best. Start from an idea in another field. List answers with how likely other people are to give them.</p>
 <p>On scored tasks, these gave 0 to 2 original answers in 6 to 12 tries each. A plain request gave 1 in 96. Same thing.</p>
+<p class="marker">[IMAGE 3 of 12: 03-fig-03-think-differently.png]</p>
 <img src="../figures/fig-03-think-differently.png" alt="Instructions against mechanisms">
 <p>What moved the number was not an instruction. It was <strong>material</strong>: answers to beat, or a checker's report on where the last answer was weak.</p>
 <h2>Different and better are two separate jobs</h2>
 <p>For a while my first two studies disagreed with each other. The best method from the first one failed on the second one's tasks, and the other way round. The reason turned out to be the most useful thing I learned.</p>
 <p><strong>"More original" hides two aims.</strong> A different answer is one a plain request would not give. A better answer is one that beats the plain answer on a score. They need different prompts.</p>
+<p class="marker">[IMAGE 4 of 12: 04-fig-04-different-vs-better.png]</p>
 <img src="../figures/fig-04-different-vs-better.png" alt="Different against better">
 <p>For a different answer to an open request, one line was enough:</p>
 <blockquote><p>Give unusual answers that most people would not think of.</p></blockquote>
@@ -46,21 +52,26 @@ blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; 
 <p>The prompt that held up is almost embarrassingly simple. Ask the plain question three times. Then ask again, and show those three answers:</p>
 <blockquote><p>Other attempts at this question found these answers, and a program confirmed that each one holds: [three answers]. Give answers that beat all of them on at least some objects, not only by small adjustments. They must still be right everywhere.</p></blockquote>
 <p>I call it "beat the drafts". Since I had tried about sixty prompts by then, a win could easily be luck. So I wrote down four tests before running a single call, on two tasks the prompt had never touched.</p>
+<p class="marker">[IMAGE 5 of 12: 05-table-05-confirming-tests.png]</p>
 <img src="images/table-05-confirming-tests.png" alt="The confirming batch">
 <p>All four passed. Then I changed the kind of task entirely, seven small constructions this time, and wrote one more test in advance. It passed too: 19 of 28 original replies against 7 of 56 for a plain request.</p>
+<p class="marker">[IMAGE 6 of 12: 06-fig-06-third-study.png]</p>
 <img src="../figures/fig-06-third-study.png" alt="Third study, per task">
 <p>At this point I thought I had the answer.</p>
 <h2>Then the control caught up</h2>
 <p>A prompt like this makes the model write far more. Three drafts plus a long final answer came to about 58,000 output tokens a reply on Sonnet, against 7,000 for a plain request.</p>
 <p>So the fair comparison is not a plain request. It is a plain request that is allowed to think just as long. Claude has a setting for that, the thinking effort.</p>
 <p><strong>With the effort set to high and nothing else added, Sonnet gave 23 of 28 original replies. For the same tokens. My prompt gave 19.</strong></p>
+<p class="marker">[IMAGE 7 of 12: 07-table-08-equal-tokens.png]</p>
 <img src="images/table-08-equal-tokens.png" alt="Equal tokens">
 <p>Seven tasks cannot tell 23 from 19, so the honest reading is "no better than thinking longer", not "worse". I then ran both together, my prompt at high effort. It gave 23 of 28 again, at 2.7 times the tokens.</p>
 <p>On Opus the picture is less clear, because the calls long enough to settle it were refused by Claude's safety check. The nearest comparison I could read from the records was level.</p>
 <p>The second lesson was about the word "original" itself. I looked at what the original answers were. Fewer than half of them reach the best value already published. The rest improve on the plain replies without getting there. <strong>No reply went above a best known value.</strong> The prompts made the model do its homework. They did not make it discover anything.</p>
+<p class="marker">[IMAGE 8 of 12: 08-fig-08-what-original-means.png]</p>
 <img src="../figures/fig-08-what-original-means.png" alt="What the original replies are">
 <h2>The last test: does it survive being packaged?</h2>
 <p>A prompt that works in a test harness may not work in real use. So I built the skill, with four levels, and tested it the way a person would use it: installed, inside Claude Code.</p>
+<p class="marker">[IMAGE 9 of 12: 09-fig-09-skill-installed.png]</p>
 <img src="../figures/fig-09-skill-installed.png" alt="The installed skill against raised effort">
 <ul><li><strong>No level beat turning the effort up.</strong> With no skill and maximum effort, Sonnet was original in 6 of 8 calls and Opus in 7 of 8. The best skill level gave 2 of 8 and 6 of 8.</li><li><strong>The smaller model skipped the step that matters.</strong> The skill needs three drafts from separate calls. Unless I named the level, Sonnet never fetched them.</li><li><strong>It found ways to waste money.</strong> In one run the draft writers picked up the skill themselves and started their own drafts: 21 subagent calls for five cafe names.</li><li><strong>It cost a lot.</strong> On Opus a call at level 3 cost about $1.12, against $0.06 without the skill.</li></ul>
 <p>The prompt text worked. The packaged skill worked partly, on the larger model, at many times the price. So I am not releasing it as a tested tool. The skill text and every test run are in the repository for anyone who wants to build on them.</p>
@@ -69,12 +80,15 @@ blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; 
 <p>I repeated the third study on OpenAI models. Same tasks, same checkers, same prompt, and one test written down in advance.</p>
 <p>The first surprise came before any prompt. OpenAI's newest model, asked plainly, already reached the best known value on 9 of the 12 tasks. There was no room left to measure anything. I moved one model down, to gpt-6.2-astra, where seven tasks had room.</p>
 <p>There the pattern repeated.</p>
+<p class="marker">[IMAGE 10 of 12: 10-table-11-openai.png]</p>
 <img src="images/table-11-openai.png" alt="The replication on an OpenAI model">
 <ul><li><strong>The prompt worked.</strong> Beat the drafts gave 26 of 28 original replies, against 5 of 56 for a plain request. The planned test passed.</li><li><strong>Thinking longer caught up again.</strong> A plain request at high effort gave 28 of 28, for about 1.3 times the prompt's tokens. Seven tasks cannot tell 28 from 26. Its answers also got closer to the best known values.</li><li><strong>The prompt is a way to make the model think.</strong> At the same effort setting, the model reasoned about five times longer when I showed it the drafts.</li><li><strong>Still nothing new to the world.</strong> 18 of the 26 original replies reach a best known value. None goes above one.</li></ul>
+<p class="marker">[IMAGE 11 of 12: 11-fig-10-openai-replication.png]</p>
 <img src="../figures/fig-10-openai-replication.png" alt="Original replies and gap closed against output tokens on gpt-6.2-astra">
 <p>One caveat. I added the two highest effort levels after I saw the first results, so that comparison was not planned in advance.</p>
 <p>Two model families, the same shape.</p>
 <h2>What I would do now</h2>
+<p class="marker">[IMAGE 12 of 12: 12-table-10-what-to-do.png]</p>
 <img src="images/table-10-what-to-do.png" alt="What the results support">
 <p>The short version:</p>
 <ul><li><strong>Want a different answer?</strong> Add the one line. Skip the long prompts.</li><li><strong>Want a better answer?</strong> Turn the thinking effort up first.</li><li><strong>Cannot turn it up, or it costs too much?</strong> Show three plain answers and ask for one that beats them.</li><li><strong>Never ask the model only to differ.</strong> Ask it to beat.</li></ul>
