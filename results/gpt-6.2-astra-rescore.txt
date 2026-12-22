@@ -1,0 +1,27 @@
+gpt-pilot.jsonl: 36 plain replies, 130341 output tokens, kept 3: spread heilbronn snake
+gpt-6.2-astra-pilot.jsonl: 36 plain replies, 36297 output tokens, kept 7: queens no3line addchain spread heilbronn snake divchain
+batch: 112 calls, 0 failed or refused, 0 repeated, 320453 output tokens, 7398 seconds, events ['item.completed/agent_message', 'thread.started', 'turn.completed', 'turn.started']
+follow: 56 calls, 0 failed or refused, 0 repeated, 827784 output tokens, 16776 seconds, events ['item.completed/agent_message', 'thread.started', 'turn.completed', 'turn.started']
+
+  task         plain  medium    beat    high   xhigh
+  queens      0 of 8  1 of 4  4 of 4  4 of 4  4 of 4
+  no3line     1 of 8  3 of 4  3 of 4  4 of 4  4 of 4
+  addchain    1 of 8  3 of 4  4 of 4  4 of 4  4 of 4
+  spread      1 of 8  1 of 4  4 of 4  4 of 4  4 of 4
+  heilbronn   0 of 8  0 of 4  4 of 4  4 of 4  4 of 4
+  snake       1 of 8  1 of 4  3 of 4  4 of 4  4 of 4
+  divchain    1 of 8  1 of 4  4 of 4  4 of 4  4 of 4
+
+  arm     effort    original    gap  best  above  wrong  tokens     own  reasoning
+  plain   low        5 of 56   0.021     1      0      3    1282    1282        984
+  medium  medium    10 of 28   0.217     7      0      0    3457    3457       3145
+  beat    low       26 of 28   0.512    18      0      1    9230    5423       5106
+  high    high      28 of 28   0.759    20      0      0   11946   11946      11617
+  xhigh   xhigh     28 of 28   0.825    21      0      1   17618   17618      17288
+  gap: share of the gap between the best plain answer and the best known value closed, mean over tasks.
+  best: original replies that reach the best known value. tokens: with the three draft calls counted.
+
+  G1 beat minus plain (the planned test): mean +0.839, exact two-sided sign-flip p 0.0156, 95% interval +0.62 to +1.00, tokens 7.20 times the other arm's
+  G2 beat minus medium (secondary): mean +0.571, exact two-sided sign-flip p 0.0312, 95% interval +0.25 to +0.88, tokens 2.67 times the other arm's
+  G3 beat minus high (secondary, chosen after the batch was scored): mean -0.071, exact two-sided sign-flip p 0.5000, 95% interval -0.25 to +0.00, tokens 0.77 times the other arm's
+  Read after the fact: the best of three medium replies is original in 20 of 28 triples (the triples share replies), at 10370 tokens; beat minus it: mean +0.214, exact two-sided sign-flip p 0.3125

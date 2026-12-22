@@ -19,6 +19,7 @@ They keep their original file names, because they refer to each other, and the c
 | [`study3-plan.md`](study3-plan.md) | The third study: twelve candidate tasks, the pilot rule, the one planned test, the follow-up runs |
 | [`skilluse-plan.md`](skilluse-plan.md) | The first run of the installed skill |
 | [`skillfrozen-plan.md`](skillfrozen-plan.md) | The frozen-skill batch and the two retests |
+| [`gpt-plan.md`](gpt-plan.md) | The third study repeated on an OpenAI model: two pilots, the batch, the one planned test, and the follow-up chosen after the batch was scored |
 
 Departures from a plan are written into the plan with their date.
 

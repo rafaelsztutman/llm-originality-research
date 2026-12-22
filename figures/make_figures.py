@@ -133,6 +133,23 @@ FIG9 = [("No skill", 0, 0), ("Skill,\nlevel 2", 1, 3), ("Skill,\nlevel 3", 2, 5)
         ("Skill,\nlevel 4", 1, 6), ("No skill,\nmaximum effort", 6, 7)]
 
 
+# OpenAI replication (table-11-openai; results/gpt-6.2-astra-rescore.txt): gpt-6.2-astra, seven tasks.
+# (output tokens in thousands, original k, n, share of the gap closed, label, kind, then for the left
+# and the right panel the label's (offset in points, ha, va)).
+FIG10 = [
+    (1.3, 5, 56, 0.02, "Plain, effort low", "think",
+     ((14, -2), "left", "center"), ((14, 8), "left", "center")),
+    (3.5, 10, 28, 0.22, "Plain, effort medium", "think",
+     ((14, -4), "left", "center"), ((14, -8), "left", "center")),
+    (11.9, 28, 28, 0.76, "Plain, effort high", "think",
+     ((-6, 14), "center", "bottom"), ((-12, 8), "right", "bottom")),
+    (17.6, 28, 28, 0.83, "Plain, effort xhigh", "think",
+     ((0, -16), "center", "top"), ((-2, 14), "center", "bottom")),
+    (9.2, 26, 28, 0.51, "Beat the drafts,\neffort low", "mech",
+     ((-14, 4), "right", "center"), ((14, -8), "left", "center")),
+]
+
+
 # ---------------------------------------------------------------- helpers
 def count(k, n):
     return f"{k} of {n}"
@@ -482,6 +499,48 @@ def fig09():
     finish(fig, "fig-09-skill-installed.png")
 
 
+# ---------------------------------------------------------------- fig 10
+def fig10():
+    ph = 4.3
+    fig, H, top = make_fig("On an OpenAI model too, more thinking caught up with the prompt",
+                           "gpt-6.2-astra, seven tasks, output tokens a reply with draft calls counted. "
+                           "The two highest effort levels were run after the batch was scored",
+                           0.7 + 0.6 + ph)
+    pw = 3.0
+    lefts = (1.0, 4.65)
+    panels = (("Share of original replies", lambda p: 100 * p[1] / p[2], lambda p: count(p[1], p[2])),
+              ("Share of the gap to the best known closed", lambda p: 100 * p[3], lambda p: f"{p[3]:.2f}"))
+    for j, ((name, val, text), l) in enumerate(zip(panels, lefts)):
+        ax = axes_in(fig, H, l, 0.65, pw, ph)
+        ax.set_xlim(0, 21)
+        ax.set_ylim(-4, 122)
+        ax.set_xticks(range(0, 21, 5))
+        ax.set_yticks(range(0, 101, 25))
+        ax.set_yticklabels([f"{v}%" for v in range(0, 101, 25)])
+        ax.yaxis.grid(True, color=GRID, lw=0.8)
+        ax.tick_params(length=0, labelsize=9.5, colors=MUTED)
+        ax.spines["left"].set_color("#9AA3AF")
+        ax.spines["bottom"].set_color("#9AA3AF")
+        ax.set_xlabel("Output tokens a reply (thousands)", fontsize=9.5, color=TEXT, labelpad=6)
+        ax.set_title(name, loc="left", fontsize=10.5, fontweight="bold", pad=8)
+        line = sorted([p for p in FIG10 if p[5] == "think"], key=lambda p: p[0])
+        ax.plot([p[0] for p in line], [val(p) for p in line], color=THINK, lw=2, zorder=2)
+        for p in FIG10:
+            x, yv, kind_, (off, ha, va) = p[0], val(p), p[5], p[6 + j]
+            if kind_ == "think":
+                ax.scatter([x], [yv], s=120, color=THINK, zorder=4)
+            else:
+                ax.scatter([x], [yv], s=120, color=MECH, marker="s", zorder=4)
+            ax.annotate(f"{p[4]},\n{text(p)}", (x, yv), xytext=off, textcoords="offset points", ha=ha, va=va,
+                        fontsize=9, color=TEXT, linespacing=1.2, zorder=5,
+                        arrowprops=dict(arrowstyle="-", color="#9AA3AF", lw=0.8, shrinkA=1, shrinkB=7))
+    handles = [Line2D([0], [0], color=THINK, lw=2, marker="o", ms=8, label="Plain request, more thinking"),
+               Line2D([0], [0], color=MECH, lw=0, marker="s", ms=8, label="Prompt mechanism")]
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(lefts[0] / W, (H - top + 0.05) / H),
+               ncol=2, frameon=False, fontsize=10, borderaxespad=0, columnspacing=2.0)
+    finish(fig, "fig-10-openai-replication.png")
+
+
 if __name__ == "__main__":
-    for f in (fig03, fig04, fig05, fig06, fig07, fig08, fig09):
+    for f in (fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10):
         f()

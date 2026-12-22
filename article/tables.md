@@ -139,7 +139,19 @@ note: "Scored task" means a task where a program or a number says which answer i
 |---|---|---|
 | A different answer to an open request | Add one line: "Give unusual answers that most people would not think of." | Items shared with plain replies fell from 69% and 78% to 10% and 18%. Whether the answers are better was not measured |
 | Answers that differ from run to run | List the answers already given and ask for ones that differ from them too | Repeats between replies fell to 0% |
-| A better answer on a scored task | Raise the thinking effort first | Sonnet: 23 of 28 original replies against 7 of 56, for the same tokens as the prompts |
-| A better answer, and effort cannot be raised or costs too much | Show three plain answers and ask for one that beats all of them | Planned tests in two studies, all confirmed against a plain request |
+| A better answer on a scored task | Raise the thinking effort first | Sonnet: 23 of 28 original replies against 7 of 56, for the same tokens as the prompts. gpt-6.2-astra: 28 of 28 against 5 of 56, at about 1.3 times the prompt's tokens |
+| A better answer, and effort cannot be raised or costs too much | Show three plain answers and ask for one that beats all of them | Planned tests in two studies and in the OpenAI replication, all confirmed against a plain request |
 | To avoid wrong answers | Ask to beat shown answers, never only to differ from them | "Differ from these" gave 18 wrong answers of 40 where one answer is right |
 | Not worth trying on a scored task | "Think outside the box", brainstorm and select, analogies, the one line | 0 to 2 original answers in 6 to 12 tries each |
+
+## table-11-openai
+title: The third study repeated on an OpenAI model, gpt-6.2-astra
+note: Seven tasks, 168 calls, none refused. Tokens are output tokens a reply with draft calls counted. Effort low is this model's default. The last two rows were run after the first three were scored.
+
+| What was run | Output tokens | Original replies | Share of the gap to the best known value closed |
+|---|---|---|---|
+| Plain request, effort low | 1,300 | 5 of 56 | 0.02 |
+| Plain request, effort medium | 3,500 | 10 of 28 | 0.22 |
+| Beat the drafts, effort low | 9,200 | 26 of 28 | 0.51 |
+| **Plain request, effort high** | **11,900** | **28 of 28** | **0.76** |
+| Plain request, effort xhigh | 17,600 | 28 of 28 | 0.83 |

@@ -6,7 +6,7 @@ Ask a strong model for a cafe name, a strategy or a proof idea, and you get the 
 
 I wanted to know if a prompt can change that. Can you make Claude more original without making it wrong?
 
-I started with a practical goal: a skill anyone could install. Testing it properly turned into about a month of research. Three studies, about sixty prompts, about 4,000 model calls, and every answer checked by a program.
+I started with a practical goal: a skill anyone could install. Testing it properly turned into about a month of research. Three studies, about sixty prompts, about 4,000 model calls, and every answer checked by a program. At the end I repeated the last study on an OpenAI model.
 
 Here is what I learned. **The prompts that work are real. As far as I could measure, they are also another way to buy more thinking.**
 
@@ -103,6 +103,29 @@ A prompt that works in a test harness may not work in real use. So I built the s
 
 The prompt text worked. The packaged skill worked partly, on the larger model, at many times the price. So I am not releasing it as a tested tool. The skill text and every test run are in the repository for anyone who wants to build on them.
 
+## Then I tried a different model family
+
+Everything so far was Claude. So had I learned something about originality, or something about one company's models?
+
+I repeated the third study on OpenAI models. Same tasks, same checkers, same prompt, and one test written down in advance.
+
+The first surprise came before any prompt. OpenAI's newest model, asked plainly, already reached the best known value on 9 of the 12 tasks. There was no room left to measure anything. I moved one model down, to gpt-6.2-astra, where seven tasks had room.
+
+There the pattern repeated.
+
+![The replication on an OpenAI model](images/table-11-openai.png)
+
+- **The prompt worked.** Beat the drafts gave 26 of 28 original replies, against 5 of 56 for a plain request. The planned test passed.
+- **Thinking longer caught up again.** A plain request at high effort gave 28 of 28, for about 1.3 times the prompt's tokens. Seven tasks cannot tell 28 from 26. Its answers also got closer to the best known values.
+- **The prompt is a way to make the model think.** At the same effort setting, the model reasoned about five times longer when I showed it the drafts.
+- **Still nothing new to the world.** 18 of the 26 original replies reach a best known value. None goes above one.
+
+![Original replies and gap closed against output tokens on gpt-6.2-astra](../figures/fig-10-openai-replication.png)
+
+One caveat. I added the two highest effort levels after I saw the first results, so that comparison was not planned in advance.
+
+Two model families, the same shape.
+
 ## What I would do now
 
 ![What the results support](images/table-10-what-to-do.png)
@@ -124,12 +147,12 @@ The short version:
 
 ## What I still want to know
 
-- **Does this hold outside Claude?** Both models here come from one family. Repeating the third study on another family is the next step.
+- **Does this hold on the newest models?** OpenAI's newest model left no room on 9 of my 12 tasks. I need harder tasks to say anything there.
 - **Is there a prompt that beats thinking longer at equal tokens?** I did not find one. My samples are small, so the question is still open.
 - **What about work no program can score?** Essays, designs and code are where people want originality most. I have no measure for them that I trust yet.
 - **What does Opus do with more room?** The longest Opus calls were refused by Claude's safety check, so that comparison is unfinished.
 
-The limits are real. Two models from one family, in one month. Small samples. Only tasks a program can score. And "original" always means beating the model's own plain answers, not being new to the world.
+The limits are real. Three models from two families, in one month, with only the last study repeated on the second family. Small samples. Only tasks a program can score. And "original" always means beating the model's own plain answers, not being new to the world.
 
 Everything is public: every prompt, every plan, one record per model call, the scoring code and the full write-up.
 

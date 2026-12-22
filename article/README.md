@@ -27,6 +27,8 @@ The charts and diagrams the article uses are in [`../figures/`](../figures/).
 | 7 | `article/images/table-08-equal-tokens.png` |
 | 8 | `figures/fig-08-what-original-means.png` |
 | 9 | `figures/fig-09-skill-installed.png` |
-| 10 | `article/images/table-10-what-to-do.png` |
+| 10 | `article/images/table-11-openai.png` |
+| 11 | `figures/fig-10-openai-replication.png` |
+| 12 | `article/images/table-10-what-to-do.png` |
 
 The other table images (`table-01` to `table-04`, `table-06`, `table-07`, `table-09`) are there in case a longer version of the article wants them.

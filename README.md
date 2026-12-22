@@ -1,22 +1,22 @@
 # Prompting for originality: what holds when a program checks the answer
 
-**Three studies of prompt mechanisms on Claude Sonnet 5.5 and Claude Opus 5.5**
+**Three studies of prompt mechanisms on Claude Sonnet 5.5 and Claude Opus 5.5, and the third repeated on an OpenAI model**
 
-Rafael Oliveira · 24 November to 17 December 2026
+Rafael Oliveira · 24 November to 21 December 2026
 
 ---
 
 ## Summary
 
-Can a prompt make a strong language model give a more original answer without making the answer wrong? This work tested about sixty prompt mechanisms on two Claude models, in about 4,000 recorded model calls. Every answer was checked by a program. No answer was rated by a person or by a model.
+Can a prompt make a strong language model give a more original answer without making the answer wrong? This work tested about sixty prompt mechanisms on two Claude models, in about 4,000 recorded model calls. The third study was then repeated on an OpenAI model, gpt-6.2-astra, in 240 more calls. Every answer was checked by a program. No answer was rated by a person or by a model.
 
 The work began with a practical aim: a public skill built from whatever worked. Testing that aim properly is what produced the findings below. The skill was tested as installed and is kept in this repository with its test runs, not as a release. What the results support:
 
 1. **Telling a model to think differently does not make its answers better.** "Think outside the box", brainstorm and select, analogies and five more instructions of that kind gave 0 to 2 original answers in 6 to 12 tries each. A plain request gave 1 in 96.
 2. **A different answer and a better answer are separate aims.** For a different answer to an open request, one added line moved replies about as far from the usual ones as any heavier method. For a better answer on a task with a score, that line did nothing.
-3. **Showing three plain answers and asking for one that beats them works against a plain request.** This held on both models, in planned tests in two separate studies (Sonnet 17 of 40 against 0 of 48, Opus 22 of 40 against 1 of 48; and on seven new kinds of task, Sonnet 19 of 28 against 7 of 56, p = 0.031).
-4. **But no test shows it beating a plain request that was given the same number of tokens to think.** On the new kinds of task, raising Sonnet's thinking effort gave 23 of 28 original replies for the same tokens. On Opus the comparison could not be completed, and the nearest reading from the records is level.
-5. **"Original" here never meant new to the world.** No reply went above a best known value, and fewer than half of the original replies reached one. The measure is relative to the model's own plain replies.
+3. **Showing three plain answers and asking for one that beats them works against a plain request.** This held on both models, in planned tests in two separate studies (Sonnet 17 of 40 against 0 of 48, Opus 22 of 40 against 1 of 48; and on seven new kinds of task, Sonnet 19 of 28 against 7 of 56, p = 0.031). The same planned test on the OpenAI model gave 26 of 28 against 5 of 56, p = 0.016.
+4. **But no test shows it beating a plain request that was given the same number of tokens to think.** On the new kinds of task, raising Sonnet's thinking effort gave 23 of 28 original replies for the same tokens. On Opus the comparison could not be completed, and the nearest reading from the records is level. On the OpenAI model a plain request at effort `high` gave 28 of 28 against the prompt's 26 of 28, at about 1.3 times the tokens.
+5. **"Original" here never meant new to the world.** No reply went above a best known value on any model. On the Claude models fewer than half of the original replies reached one. The measure is relative to the model's own plain replies.
 6. **Packaged as a skill, the prompts cost more and behaved less reliably than the text they came from.** The smaller model skipped the step that matters unless told which level to run, and no level beat a plain request at maximum effort.
 
 ![Share of original replies against output tokens](figures/fig-07-tokens-vs-original.png)
@@ -110,9 +110,10 @@ The one line:
 ### 2.5 Controls and planning
 
 - **Models and setup.** Claude Sonnet 5.5 and Claude Opus 5.5, called through the `claude -p` command line with tools off. The skill tests ran the installed skill inside Claude Code with file reading and subagents, and no shell.
+- **The OpenAI replication.** gpt-6.2-astra, called through OpenAI's Codex command line on a ChatGPT subscription, with tools off and each call in a new empty folder. Codex's own system instructions stay in place. Its plan is [`docs/gpt-plan.md`](docs/gpt-plan.md).
 - **Two controls for spending.** A mechanism makes a model write more. So every study compared against the same plain request with the thinking effort raised (`high` or `xhigh`), and against keeping the best of several plain replies.
 - **Plans written before the calls.** The confirming batch, the third study, its follow-ups and the skill tests each have a plan with the arms, sizes, scoring and tests fixed before the first call: [`docs/confirm-plan.md`](docs/confirm-plan.md), [`docs/study3-plan.md`](docs/study3-plan.md), [`docs/skilluse-plan.md`](docs/skilluse-plan.md), [`docs/skillfrozen-plan.md`](docs/skillfrozen-plan.md). Departures from a plan are dated in it.
-- **Tests.** The confirming batch used Fisher's exact test, two-sided, corrected over its four tests by Holm's method. The third study used one exact two-sided sign-flip test with the task as the unit. Everything else is descriptive and is labelled so.
+- **Tests.** The confirming batch used Fisher's exact test, two-sided, corrected over its four tests by Holm's method. The third study used one exact two-sided sign-flip test with the task as the unit, and so did its replication. Everything else is descriptive and is labelled so.
 - **Exploration came first.** The first two studies were exploratory: about sixty arms, usually 5 or 6 answers each. Their single results are weak evidence. The confirming batch and the third study exist because of that.
 
 ### 2.6 The order of the work
@@ -268,14 +269,51 @@ The mechanisms were written up as a Claude skill with four levels (one line; can
 
 The skill text as last tested is in [`skill/`](skill/) for the record. It is not offered as a tool to install.
 
+### 3.9 The third study repeated on an OpenAI model
+
+Everything above was run on Claude. To see if the third study's result belongs to one vendor's models, it was repeated on OpenAI models: the same twelve candidate tasks, checkers, prompt texts, pilot rule, scoring and test. The plan was written before the first call and its changes are dated in it ([`docs/gpt-plan.md`](docs/gpt-plan.md)).
+
+- **The newest model left too little room.** On gpt-6.3-astra the plain replies of the pilot already reached the best known value on 9 of the 12 tasks. The pilot rule kept 3 tasks, too few for a test, so no mechanism was run on that model.
+- **The batch ran on gpt-6.2-astra.** That choice was made after the first pilot and before any mechanism call. Its pilot kept seven tasks. Six of them are among Sonnet's seven: points on a grid with no three in a line takes the place of worst inputs for a sort.
+- **Sizes.** 112 calls in the batch (8 plain, 4 plain one effort level up, 4 beat the drafts on each task) and 56 in a follow-up (4 plain at each of two higher levels). No call failed or was refused. `low` is this model's default effort.
+
+![The replication on gpt-6.2-astra](figures/fig-10-openai-replication.png)
+
+*Figure 10. gpt-6.2-astra, seven tasks. The line is a plain request at four effort levels. The square is beat the drafts at the default level.*
+
+| | Plain, effort `low` | Plain, effort `medium` | Beat the drafts, effort `low` | Plain, effort `high` | Plain, effort `xhigh` |
+|---|---|---|---|---|---|
+| Original replies, seven tasks | 5 of 56 | 10 of 28 | 26 of 28 | 28 of 28 | 28 of 28 |
+| Share of the gap to the best known value closed | 0.02 | 0.22 | 0.51 | 0.76 | 0.83 |
+| Original replies that reach the best known value | 1 | 7 | 18 | 20 | 21 |
+| Output tokens a reply, drafts counted | 1,300 | 3,500 | 9,200 | 11,900 | 17,600 |
+
+- **The one planned test was confirmed.** Beat the drafts against a plain request: mean difference in the share of original replies 0.84 over 7 tasks, exact two-sided sign-flip p = 0.016, 95% interval 0.62 to 1.00. Beat the drafts was ahead on every task.
+- **One level of effort up did less, for fewer tokens.** Effort `medium` gave 10 of 28. Beat the drafts minus effort `medium`: 0.57, p = 0.031, interval 0.25 to 0.88, a secondary test with no correction. Beat the drafts used 2.7 times the tokens of that arm, so this is not a comparison at equal tokens.
+- **Thinking longer did as well, at about 1.3 times the tokens.** The follow-up was chosen after the batch was scored, to give a plain arm that spends at least as much as the prompt. Effort `high` gave 28 of 28 at 11,900 tokens, against 26 of 28 at 9,200. Beat the drafts minus effort `high`: -0.07, p = 0.50, interval -0.25 to 0.00. The two are not shown to differ. On the graded measure effort `high` closed 0.76 of the gap against 0.51.
+- **Against more samples.** Read from the records after the fact, the best of three replies at effort `medium` (10,400 tokens) was original in 20 of 28 triples, against 26 of 28 for beat the drafts (p = 0.31). The triples share replies.
+- **The prompt drew more thinking at the same setting.** A beat the drafts call at effort `low` wrote 5,400 tokens of its own, 5,100 of them reasoning. A plain call at effort `low` wrote 1,300, with 980 of reasoning.
+- **No reply went above a best known value.** 18 of the 26 original replies from beat the drafts reach it, a larger share than on Claude.
+- **Wrong answers were rare:** 3 of 168 case answers in the plain arm, 1 of 84 with beat the drafts, 1 of 84 at effort `xhigh`, none in the other two arms.
+
+What limits this part:
+
+- **The equal-token arm was chosen after the batch was scored,** and it used 29% more tokens than the prompt, not the same number.
+- **The count of original replies is at its ceiling at effort `high`.** 28 of 28 cannot show how far ahead more thinking is. The gap closed is the measure with room left.
+- **One model, 4 replies a cell, calls made in one day.**
+- **The set-up differs from the Claude one.** Codex keeps its own system instructions, and its effort levels are not the same scale as Claude's. Figures should not be compared across the two vendors.
+- **Nothing was learned about gpt-6.3-astra** beyond its plain replies leaving room on 3 of 12 tasks.
+
+The records were scored once by the runner and again, independently, by [`lab/gpt_rescore.py`](lab/gpt_rescore.py). The two agree.
+
 ## 4. What the results support
 
 | You want | Do this | What it rests on |
 |---|---|---|
 | A different answer to an open request | Add one line: "Give unusual answers that most people would not think of." | Items shared with plain replies fell from 69% and 78% to 10% and 18%. Whether the answers are better was not measured |
 | Answers that differ from run to run | List the answers already given and ask for ones that differ from them too | Repeats between replies fell to 0% |
-| A better answer on a scored task | Raise the thinking effort first | Sonnet: 23 of 28 original replies against 7 of 56, for the same tokens as the prompts |
-| A better answer, and effort cannot be raised or costs too much | Show three plain answers and ask for one that beats all of them | Planned tests in two studies, all confirmed against a plain request |
+| A better answer on a scored task | Raise the thinking effort first | Sonnet: 23 of 28 original replies against 7 of 56, for the same tokens as the prompts. gpt-6.2-astra: 28 of 28 against 5 of 56, at about 1.3 times the prompt's tokens |
+| A better answer, and effort cannot be raised or costs too much | Show three plain answers and ask for one that beats all of them | Planned tests in two studies and in the OpenAI replication, all confirmed against a plain request |
 | To avoid wrong answers | Ask to beat shown answers, never only to differ from them | "Differ from these" gave 18 wrong answers of 40 where one answer is right |
 | Not worth trying on a scored task | "Think outside the box", brainstorm and select, analogies, the one line | 0 to 2 original answers in 6 to 12 tries each |
 
@@ -284,17 +322,17 @@ The skill text as last tested is in [`skill/`](skill/) for the record. It is not
 - **Quality on open requests was not measured.** On open requests the only measure is words shared with plain replies. "Better" is claimed only where a program scores the answer.
 - **"Original" is relative.** It means beating or leaving the model's own plain answers, not being new to the world. No reply went above a best known value.
 - **Tasks.** Bounds, conditions, small constructions, eleven short-answer puzzles and five open requests answered as short lists. Essays, designs, strategies, code and long work were not tested.
-- **Small samples.** Usually 5 or 6 answers per mechanism, model and task in the first two studies, and 4 in the third. About sixty arms were tried in the exploratory part, so a single exploratory result near p = 0.03 is weak. The planned tests are the confirming batch's four and the third study's one.
+- **Small samples.** Usually 5 or 6 answers per mechanism, model and task in the first two studies, and 4 in the third. About sixty arms were tried in the exploratory part, so a single exploratory result near p = 0.03 is weak. The planned tests are the confirming batch's four, the third study's one and its replication's one.
 - **The third study's planned test passed by the smallest margin its design allows** (7 tasks, p = 0.031), and its Sonnet task set was fixed after the pilot's plain replies were seen, by a rule written before them.
 - **The Opus part of the third study is not a test.** Three tasks, one dropped on cost, and the comparison against thinking longer rests on a reading made after the fact.
 - **Tokens were matched on average, not task by task.**
-- **Two models from one family, in one month.** Nothing here was run on other vendors' models.
+- **Three models from two vendors, in one month.** The first two studies and the skill tests ran on Claude only. The OpenAI replication covers the third study on one model, and its plain arm at about equal tokens was chosen after its batch was scored (section 3.9).
 - **The skill tests had no shell,** 3 to 8 calls a cell, and bars set by the author of the changes being tested.
 - **A reference value was corrected after scoring.** One best known value in the third study was entered wrongly and fixed once an Opus reply exceeded it. Only the gap-closed measure on that task used it. All 912 checked values were then compared with their references.
 
 ## 6. Related work
 
-None of the mechanisms is a new idea. What this work adds is a controlled measurement on two current models, with correctness checked by program, the split by aim, and the comparison against thinking longer.
+None of the mechanisms is a new idea. What this work adds is a controlled measurement on current models, with correctness checked by program, the split by aim, and the comparison against thinking longer.
 
 - **Beat the drafts** is close to optimisation by prompting (Yang et al., OPRO, arXiv 2309.03409) and to program search with a model in the loop (Romera-Paredes et al., FunSearch, Nature 2023; AlphaEvolve).
 - **Keep going** is close to Self-Refine (Madaan et al., arXiv 2303.17651). **The checker's report** is close to Reflexion (Shinn et al., arXiv 2303.11366) and to self-debugging.
@@ -313,7 +351,7 @@ None of the mechanisms is a new idea. What this work adds is a controlled measur
 | `figures/` | The figures, and the scripts that draw them |
 | `docs/research.md` | The full record: each study's setup, what it learned, what it changed, every result and its qualifications |
 | `docs/mechanisms.md`, `docs/all-mechanisms.md` | Each mechanism's exact text, results, costs and limits, and the full list of what was tried |
-| `docs/*-plan.md` | The plans written before the confirming batch, the third study and the skill tests |
+| `docs/*-plan.md` | The plans written before the confirming batch, the third study, the skill tests and the OpenAI replication |
 | `docs/decision-log.md`, `docs/reviews.md` | Working records: the lab notebook of the second and third studies, and six rounds of simulated reviews |
 | `lab/` | The bench: tasks and checkers, prompt builders, the runner, scorers |
 | `results/` | One JSON line per model call, with session identifiers removed, and the scorers' printed output |
@@ -333,10 +371,11 @@ python3 -B lab/study3report.py score --model sonnet         # third study, Sonne
 python3 -B lab/study3report.py score --model opus --drop snake
 python3 -B lab/study3follow.py score                        # the follow-up at effort high
 python3 -B lab/study3extra.py all                           # the readings made after the fact
+python3 -B lab/gpt_rescore.py                               # the OpenAI replication, scored again from its records
 python3 -B lab/skilluse.py fz4summary                       # the last retest of the installed skill
 ```
 
-The comments in `lab/` name documents such as `research.md` and `study3-plan.md`. They are in `docs/`. Running a batch again calls `claude -p` on a Claude subscription and is capped by `--max-cost`. The charts are drawn by the scripts in [`figures/`](figures/).
+The comments in `lab/` name documents such as `research.md` and `study3-plan.md`. They are in `docs/`. Running a batch again calls `claude -p` on a Claude subscription and is capped by `--max-cost`. The replication's runner, `lab/gpt_study3.py`, calls the Codex command line on a ChatGPT subscription. The charts are drawn by the scripts in [`figures/`](figures/).
 
 ## 9. Costs
 
@@ -348,12 +387,13 @@ Costs are the API prices the command line reports for each call. The calls ran o
 | Third study: pilot, pricing and batch | 315 | $171.81 |
 | Third study: two follow-ups | 32 | $46.10 |
 | The installed skill, four runs | 466 | $179.94 |
+| OpenAI replication: two pilots, batch and follow-up | 240 | No price recorded (1.31 million output tokens on a ChatGPT subscription) |
 
 The exploratory batches and cross-tests of the second study (about 2,400 calls) were cheap per call and their costs are in `docs/decision-log.md`.
 
 ## How the work was done
 
-The benches, runners and analyses were written and run with Claude Code. The author set the questions, approved each batch and its budget before it ran, and made the decisions recorded in the log. The review rounds in `docs/reviews.md` are by Claude subagents in role, not by people. Their requests are the reason several of the controls exist.
+The benches, runners and analyses were written and run with Claude Code. The OpenAI replication was run with OpenAI's Codex, which stopped at each checkpoint of its plan for review, and its records were scored again with Claude Code. The author set the questions, approved each batch and its budget before it ran, and made the decisions recorded in the log. The review rounds in `docs/reviews.md` are by Claude subagents in role, not by people. Their requests are the reason several of the controls exist.
 
 ## Licence
 

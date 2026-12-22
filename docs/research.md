@@ -1,8 +1,8 @@
 # The research
 
-Two studies asked the same question: how can a strong language model be made to give a more original answer without giving a wrong or useless one? The first study ended by writing a brief for the second. The second then tested the first's best method on its own bench, found that it failed there, and worked out why. This file gives each study's setup, what it learned, what it changed because of that, and its results, and then how the two were combined into the skill. A third study then ran the mechanisms on new kinds of task, with the task as the unit (Part 4). The skill's text was then changed and its fourth frozen text run as installed in 54 calls ("A second revision, and its retest").
+Two studies asked the same question: how can a strong language model be made to give a more original answer without giving a wrong or useless one? The first study ended by writing a brief for the second. The second then tested the first's best method on its own bench, found that it failed there, and worked out why. This file gives each study's setup, what it learned, what it changed because of that, and its results, and then how the two were combined into the skill. A third study then ran the mechanisms on new kinds of task, with the task as the unit (Part 4). The skill's text was then changed and its fourth frozen text run as installed in 54 calls ("A second revision, and its retest"). Last, on 21 December 2026, the third study was repeated on an OpenAI model (Part 5).
 
-All three studies used Claude Sonnet 5.5 and Opus 5.5 through `claude -p` on a subscription. Whether an answer is right was decided by programs, never by a model's opinion. Whether an original answer is also a good one was not measured (see Limits).
+All three studies used Claude Sonnet 5.5 and Opus 5.5 through `claude -p` on a subscription. Part 5 used OpenAI's gpt-6.2-astra through the Codex command line on a ChatGPT subscription. Whether an answer is right was decided by programs, never by a model's opinion. Whether an original answer is also a good one was not measured (see Limits).
 
 ## Contents
 
@@ -10,6 +10,7 @@ All three studies used Claude Sonnet 5.5 and Opus 5.5 through `claude -p` on a s
 - Part 2: beating the default (second study)
 - Part 3: the two together
 - Part 4: new kinds of task, with the task as the unit (third study)
+- Part 5: the third study repeated on an OpenAI model
 - The skill, tested (including the fourth text's retest)
 - Read from the records after review round 6 (no new calls)
 - What the reviews asked for, and what was done
@@ -256,6 +257,60 @@ Two small runs were added after the third study was scored. They were planned be
 - **Time.** All calls were made over two days.
 - **Cost.** Pilot 69 calls, $16.75; pricing 22 calls, $18.93; batch 224 calls, $136.13. In all 315 calls, $171.81. The two follow-ups run after scoring (Part 4) add 32 calls and $46.10 recorded, so 347 calls and $217.91 with them.
 
+## Part 5: the third study repeated on an OpenAI model (21 December 2026)
+
+Parts 1 to 4 ran on Claude models only. This part repeats Part 4 on an OpenAI model, to see if its two results (beat the drafts beats a plain request; a plain request that thinks longer does as well) belong to one vendor's models. It was run after the six review rounds, so no review covers it.
+
+**Setup.** Plan `gpt-plan.md`, written before the first call, with each change dated and with what was known when it was made. Runner `lab/gpt_study3.py`. The calls were made by OpenAI's Codex command line (0.171.0-alpha.13.2) on a ChatGPT subscription, and the batch was driven by Codex working from the plan and stopping at each checkpoint for review. Each call ran in a new empty folder with tools, search, memory, plugins and user settings off; a call with any event other than a message would have been void, and none was. Codex's own system instructions stay in place, where the Claude calls used a minimal replacement system prompt. Tasks, checkers, prompt texts, the rotation of drafts, the pilot rule and the definition of original are those of Part 4, unchanged: `lab/families.py` and `lab/study3.py`.
+
+**Two pilots.** The first pilot ran on gpt-6.3-astra, the first model in the login's list, at its default effort `medium`: 36 plain replies, 130,341 output tokens. Its plain replies reached the best known value on 9 of the 12 tasks, and the keep rule kept 3 (`spread`, `heilbronn`, `snake`). Three tasks cannot give a test, so no mechanism was run on that model. The second pilot ran on gpt-6.2-astra, the next model in the list, at its default effort `low`: 36 plain replies, 36,297 output tokens, 7 tasks kept (`queens`, `no3line`, `addchain`, `spread`, `heilbronn`, `snake`, `divchain`). Six of these are among Sonnet's seven; `no3line` takes the place of `worst`. Only plain replies had been scored when the model was changed.
+
+**The batch (112 calls).** On each kept task: 8 plain replies at effort `low`, 4 plain at effort `medium`, 4 beat the drafts at effort `low`, each shown three of the batch's plain replies in rotation. Before the first batch call the plan's two Holm-corrected tests were replaced by one confirming test, as in Part 4, because seven tasks could pass the first Holm threshold only if every task differed in the same direction.
+
+**The follow-up (56 calls).** Decided after the batch was scored, because beat the drafts had used 2.7 times the tokens of the raised arm. 4 plain replies a task at effort `high` and 4 at `xhigh`. The matched arm was fixed by rule before any new reply was judged: the lower level whose mean tokens reach those of beat the drafts with its drafts (9,230). That was `high`.
+
+| Arm | Effort | Original replies | Gap closed | Original replies at the best known value | Wrong case answers | Output tokens a reply, drafts counted | Of which reasoning in the call itself |
+|---|---|---|---|---|---|---|---|
+| Plain | `low` | 5 of 56 | 0.021 | 1 | 3 of 168 | 1,282 | 984 |
+| Plain | `medium` | 10 of 28 | 0.217 | 7 | 0 of 84 | 3,457 | 3,145 |
+| Beat the drafts | `low` | 26 of 28 | 0.512 | 18 | 1 of 84 | 9,230 (5,423 in the call itself) | 5,106 |
+| Plain | `high` | 28 of 28 | 0.759 | 20 | 0 of 84 | 11,946 | 11,617 |
+| Plain | `xhigh` | 28 of 28 | 0.825 | 21 | 1 of 84 | 17,618 | 17,288 |
+
+Original replies by task, of 8 for plain at `low` and of 4 elsewhere:
+
+| Task | Plain, `low` | Plain, `medium` | Beat the drafts | Plain, `high` | Plain, `xhigh` |
+|---|---|---|---|---|---|
+| `queens` | 0 | 1 | 4 | 4 | 4 |
+| `no3line` | 1 | 3 | 3 | 4 | 4 |
+| `addchain` | 1 | 3 | 4 | 4 | 4 |
+| `spread` | 1 | 1 | 4 | 4 | 4 |
+| `heilbronn` | 0 | 0 | 4 | 4 | 4 |
+| `snake` | 1 | 1 | 3 | 4 | 4 |
+| `divchain` | 1 | 1 | 4 | 4 | 4 |
+
+- **G1, the one confirming test: confirmed.** Beat the drafts minus plain at effort `low`, share of original replies by task: mean 0.84, exact two-sided sign-flip p = 0.016, 95% interval 0.62 to 1.00 by inverting the test. Beat the drafts used 7.2 times the tokens of a plain reply.
+- **G2, secondary, no correction.** Beat the drafts minus plain at effort `medium`: mean 0.57, p = 0.031, interval 0.25 to 0.88. Beat the drafts used 2.7 times the tokens, so G2 is not a comparison at equal tokens.
+- **G3, secondary, no correction, chosen after the batch was scored.** Beat the drafts minus plain at effort `high`: mean -0.07, p = 0.50, interval -0.25 to 0.00. **Not shown to differ.** Effort `high` used 1.29 times the tokens of beat the drafts. Its gap closed is 0.76 against 0.51; no test was planned on that measure.
+- **Read after the fact: more samples.** The best of three replies at effort `medium` (10,370 tokens) is original in 20 of 28 triples, against 26 of 28 for beat the drafts (mean difference 0.21, p = 0.31). The triples of a task share replies.
+- **The prompt drew reasoning at the same setting.** At effort `low` a beat the drafts call reasoned for 5,106 tokens against 984 for a plain call.
+- **No reply is above a best known value** in any arm. Of beat the drafts' 26 original replies, 18 reach the best known value. On `spread` and `heilbronn` one reply in all the arms reaches it (on `spread`, at effort `xhigh`).
+- **No call failed, was refused or was repeated** in the 168 calls of the batch and follow-up.
+
+**What it says.** On gpt-6.2-astra the two results of Part 4 come out the same way. Showing three plain answers and asking for one that beats them gives far more original replies than a plain request. A plain request given about as many tokens to think gives as many or more. On this model the prompt was the cheaper of the two by about a fifth, and effort `high` closed more of the gap.
+
+**Limits.**
+
+- **G3 and its arms were chosen after the batch's results were known.** The rule for picking the matched arm was written before the new replies were judged.
+- **Tokens are matched on average and only roughly:** effort `high` used 29% more than beat the drafts.
+- **The count of original replies is at its ceiling** at effort `high` and `xhigh`, so it cannot order those arms. Gap closed can.
+- **One model, 4 replies a cell, seven tasks kept after the pilot's plain replies were seen** (by the rule of Part 4). All calls on one day.
+- **Set-up differs from Part 4:** Codex's system instructions, a different scale of effort levels, different tokenisation. Figures are not to be compared across the two vendors.
+- **gpt-6.3-astra was not tested with any mechanism.** Its plain replies left room on 3 of 12 tasks.
+- **No price is recorded.** The subscription reports tokens only: 1,314,875 output tokens over the 240 calls of the two pilots, the batch and the follow-up.
+
+Records: `results/gpt-pilot.jsonl`, `results/gpt-6.2-astra-pilot.jsonl`, `results/gpt-6.2-astra-batch.jsonl`, `results/gpt-6.2-astra-follow.jsonl`. The runner's scores are `results/gpt-6.2-astra-score.txt` and `results/gpt-6.2-astra-follow-score.txt`. `python3 -B lab/gpt_rescore.py` scores all of it again from the records with the functions of Part 4, and its output, `results/gpt-6.2-astra-rescore.txt`, agrees with the runner's.
+
 ## The skill, tested
 
 Three test cases from 8 December 2026, before the skill was renamed and its levels renumbered, each run once with the combined skill of that date and once with the previous version of the skill, on Claude Fable 5.2 subagents (a model outside both studies), graded by a separate subagent against written requirements (`skill/test-results/`).
@@ -399,7 +454,7 @@ What round 6 found is also in `reviews.md`. The figures held again. The skill's 
 
 ## Related work
 
-None of the mechanisms is a new idea. What this work adds is a controlled measurement on two current Claude models, with correctness checked by program, and the finding that the mechanisms split by aim.
+None of the mechanisms is a new idea. What this work adds is a controlled measurement on two current Claude models, with correctness checked by program, the finding that the mechanisms split by aim, and a repeat of the third study on an OpenAI model.
 
 - **Beat the drafts** is close to optimisation by prompting (Yang et al., OPRO, arXiv 2309.03409) and to program search with a model in the loop (Romera-Paredes et al., FunSearch, Nature 2023; AlphaEvolve).
 - **Keep going** is close to Self-Refine (Madaan et al., arXiv 2303.17651). **The checker's report** is close to Reflexion (Shinn et al., arXiv 2303.11366) and to self-debugging.
@@ -415,7 +470,7 @@ None of the mechanisms is a new idea. What this work adds is a controlled measur
 - **Tasks.** Bounds, conditions, one construction task, eleven short-answer puzzles, five open requests answered as short lists, and the third study's seven small constructions (boards, shortest derivations, worst inputs, points in a square, longest paths). Essays, designs, strategies and long work were not tested.
 - **"Original" is relative.** It means beating or leaving the model's own plain answers, not being new to the world. A different model has a different default: in the skill's tests a third model's plain drafts opened with "Marginalia", a name the critic text gave Sonnet as the unexpected one in 5 of 6 replies.
 - **Small samples.** Usually 5 or 6 answers per mechanism, model and task. About sixty arms were tried across the first two studies, so a single result near p = 0.03 is weak. The confirming batch (20 per arm, tests fixed beforehand) covers only the mechanisms for scored tasks.
-- **Two models,** in one month. The skill's own tests ran on a third.
+- **Two Claude models,** in one month. The skill's own tests ran on a third. Only the third study was repeated on another vendor's model, and on one (Part 5).
 - **Third study (Part 4).** 4 replies a cell. Sonnet: 7 tasks, one planned test. Opus: 3 tasks in 2 families, one task dropped on cost, no test. The Sonnet task set was fixed after the pilot's plain replies were seen, by a rule written before them. "Original" is against the same model's own plain replies. The tasks are small mathematical and combinatorial constructions with a program as checker, so open-ended work is not covered. All its calls were made over two days.
 - **Simulated reviewers.** The reviews in `reviews.md` are by Claude subagents in role, not by people.
 
@@ -435,3 +490,6 @@ None of the mechanisms is a new idea. What this work adds is a controlled measur
 | Third study: pilot, pricing, Sonnet part and Opus part, with the reference-value correction | `decision-log.md`, "Third study, part (b)" and "part (c)" |
 | Third study: tasks and checkers, runner, scoring | `lab/families.py`, `lab/study3.py`, `lab/study3report.py` |
 | Third study: raw replies and scores | `results/study3-batch.jsonl`, `results/study3-pilot.jsonl`, `results/study3-price.jsonl`, `results/study3-score-sonnet.txt`, `results/study3-score-opus.txt` (the scorer's output; `python3 lab/study3report.py score --model sonnet` and `score --model opus --drop snake` write them again) |
+| OpenAI replication: the plan, written before its first call, with dated changes | `gpt-plan.md` |
+| OpenAI replication: runner, and the read-only rescoring | `lab/gpt_study3.py`, `lab/gpt_rescore.py` |
+| OpenAI replication: raw replies and scores | `results/gpt-pilot.jsonl`, `results/gpt-6.2-astra-pilot.jsonl`, `results/gpt-6.2-astra-batch.jsonl`, `results/gpt-6.2-astra-follow.jsonl`, `results/gpt-6.2-astra-score.txt`, `results/gpt-6.2-astra-follow-score.txt`, `results/gpt-6.2-astra-rescore.txt` |
