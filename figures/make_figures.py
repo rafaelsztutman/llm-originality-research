@@ -126,6 +126,10 @@ FIG8 = {
                ("Beat the drafts", 8, 11, 28), ("Level 4", 6, 14, 28)],
     "Opus": [("Plain", 0, 2, 24), ("Plain at effort high", 2, 3, 12),
              ("Beat the drafts", 3, 6, 12), ("Level 4", 3, 5, 12)],
+    # The OpenAI replication (results/gpt-6.2-astra-rescore.txt, columns "best" and "original").
+    "gpt-6.2-astra (OpenAI replication)": [("Plain (effort low)", 1, 4, 56), ("Plain at effort medium", 7, 3, 28),
+                      ("Plain at effort high", 20, 8, 28), ("Plain at effort xhigh", 21, 7, 28),
+                      ("Beat the drafts", 18, 8, 28)],
 }
 
 # Table 9 (table-09-skill-installed): original replies out of 8, (label, Sonnet, Opus).
@@ -433,11 +437,12 @@ def fig07():
 # ---------------------------------------------------------------- fig 08
 def fig08():
     c1, c2, c3 = "#1F7A6F", "#9BD3CB", GRID
-    unit = 0.5
-    ph = 4 * unit
+    unit, gap = 0.5, 0.7
+    heights = [unit * len(rows) for rows in FIG8.values()]
     fig, H, top = make_fig("No original reply went past what was already known",
-                           "Third study. Replies that reach the best known value, replies that only improve on the plain replies, and the rest",
-                           0.95 + 2 * ph + 0.5 + 0.7 + 0.4)
+                           "Third study and its repeat on an OpenAI model. Replies that reach the best known value, "
+                           "replies that only improve on the plain replies, and the rest",
+                           0.95 + sum(heights) + gap * (len(heights) - 1) + 0.9)
     left, aw = 1.95, 5.2
     handles = [Patch(facecolor=c1, label="Reaches the best known value"),
                Patch(facecolor=c2, label="Better than every plain reply, below the best known"),
@@ -446,9 +451,10 @@ def fig08():
                frameon=False, fontsize=9.5, handlelength=1.1, handleheight=1.0, borderaxespad=0,
                labelspacing=0.45)
     for ri, (model, rows) in enumerate(FIG8.items()):
-        bottom = 0.7 + (1 - ri) * (ph + 0.7)
+        ph = heights[ri]
+        bottom = 0.7 + sum(heights[ri + 1:]) + gap * (len(heights) - 1 - ri)
         ax = axes_in(fig, H, left, bottom, aw, ph)
-        ax.set_ylim(3.5, -0.5)
+        ax.set_ylim(len(rows) - 0.5, -0.5)
         ax.set_xlim(0, 100)
         for i, (arm, a, b, n) in enumerate(rows):
             va_, vb = 100 * a / n, 100 * b / n
@@ -460,7 +466,7 @@ def fig08():
                     ax.text(start + v / 2, i, str(cnt), ha="center", va="center", fontsize=9.5,
                             fontweight="bold", color=tc, zorder=4)
             ax.text(101.5, i, f"of {n}", ha="left", va="center", fontsize=9.5, color=MUTED, clip_on=False)
-        ax.set_yticks(range(4))
+        ax.set_yticks(range(len(rows)))
         ax.set_yticklabels([r[0] for r in rows], fontsize=10)
         ax.set_xticks([0, 25, 50, 75, 100])
         ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])

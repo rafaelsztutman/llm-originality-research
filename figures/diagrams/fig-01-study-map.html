@@ -14,11 +14,14 @@ h1{font-size:22px;margin:0 0 20px;line-height:1.3}
 .label{font-size:14px;font-weight:700;color:#1F2933;margin-bottom:12px}
 .cap{font-size:13px;color:#6B7280;margin:10px 0 2px;font-weight:600}
 .txt{font-size:15px;line-height:1.4}
+.wide{grid-column:1 / 4}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:24px}
+.cols .cap{margin-top:0}
 .band{margin-top:28px;background:#EEF2F7;padding:18px 22px;font-size:16px;line-height:1.45}
 .band b{font-weight:700}
 </style>
 <div class="wrap">
-<h1>Three studies and a skill, in order</h1>
+<h1>Three studies, a skill and a replication, in order</h1>
 <div class="grid">
  <div class="card" style="--c:#D9A441">
   <div class="label">Study 1 · 24 Nov to 3 Dec 2026</div>
@@ -31,7 +34,7 @@ h1{font-size:22px;margin:0 0 20px;line-height:1.3}
   <div class="label">Study 2 · 3 to 9 Dec 2026</div>
   <div class="cap" style="margin-top:0">Question</div><div class="txt">What makes an answer better than the default?</div>
   <div class="cap">Tasks</div><div class="txt">Bounds a program can test on every case, then a confirming batch on two new tasks.</div>
-  <div class="cap">Found</div><div class="txt">Instructions to think differently did nothing. Showing three plain answers and asking to beat them worked on both models.</div>
+  <div class="cap">Found</div><div class="txt">Instructions to think differently did nothing. Showing three plain answers and asking to beat them worked on both Claude models.</div>
  </div>
  <div class="elbow"><svg viewBox="0 0 744 48" preserveAspectRatio="none"><path d="M557 0V24H186V40" stroke="#6B7280" stroke-width="2" fill="none"/><path d="M180 34L186 43L192 34" stroke="#6B7280" stroke-width="2" fill="none"/></svg></div>
  <div class="card" style="--c:#2A9D8F">
@@ -47,6 +50,15 @@ h1{font-size:22px;margin:0 0 20px;line-height:1.3}
   <div class="cap">Tasks</div><div class="txt">The installed skill, run inside Claude Code.</div>
   <div class="cap">Found</div><div class="txt">Partly. The larger model followed it. The smaller model skipped the step that matters unless the level was named.</div>
  </div>
+ <div class="elbow"><svg viewBox="0 0 744 48" preserveAspectRatio="none"><path d="M186 0V40" stroke="#6B7280" stroke-width="2" fill="none"/><path d="M180 34L186 43L192 34" stroke="#6B7280" stroke-width="2" fill="none"/></svg></div>
+ <div class="card wide" style="--c:#665191">
+  <div class="label">Replication of study 3 · 21 Dec 2026</div>
+  <div class="cols">
+   <div><div class="cap">Question</div><div class="txt">Does the third study's result belong to one company's models?</div></div>
+   <div><div class="cap">Tasks</div><div class="txt">The same design on OpenAI's gpt-6.2-astra. Seven tasks, six of them shared with Sonnet.</div></div>
+   <div><div class="cap">Found</div><div class="txt">The same shape. The prompt beat a plain request. Raising the effort did as well, for 1.3 times the tokens.</div></div>
+  </div>
+ </div>
 </div>
-<div class="band"><b>Where it ended:</b> for a different answer, one line is enough. For a better answer, more thinking first, then drafts to beat. The skill was not released.</div>
+<div class="band"><b>Where it ended:</b> for a different answer, one line is enough. For a better answer, more thinking first, then drafts to beat. The skill was not released. The last study gave the same result on an OpenAI model.</div>
 </div>

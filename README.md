@@ -14,14 +14,14 @@ The work began with a practical aim: a public skill built from whatever worked. 
 
 1. **Telling a model to think differently does not make its answers better.** "Think outside the box", brainstorm and select, analogies and five more instructions of that kind gave 0 to 2 original answers in 6 to 12 tries each. A plain request gave 1 in 96.
 2. **A different answer and a better answer are separate aims.** For a different answer to an open request, one added line moved replies about as far from the usual ones as any heavier method. For a better answer on a task with a score, that line did nothing.
-3. **Showing three plain answers and asking for one that beats them works against a plain request.** This held on both models, in planned tests in two separate studies (Sonnet 17 of 40 against 0 of 48, Opus 22 of 40 against 1 of 48; and on seven new kinds of task, Sonnet 19 of 28 against 7 of 56, p = 0.031). The same planned test on the OpenAI model gave 26 of 28 against 5 of 56, p = 0.016.
+3. **Showing three plain answers and asking for one that beats them works against a plain request.** This held on both Claude models, in planned tests in two separate studies (Sonnet 17 of 40 against 0 of 48, Opus 22 of 40 against 1 of 48; and on seven new kinds of task, Sonnet 19 of 28 against 7 of 56, p = 0.031). The same planned test on the OpenAI model gave 26 of 28 against 5 of 56, p = 0.016.
 4. **But no test shows it beating a plain request that was given the same number of tokens to think.** On the new kinds of task, raising Sonnet's thinking effort gave 23 of 28 original replies for the same tokens. On Opus the comparison could not be completed, and the nearest reading from the records is level. On the OpenAI model a plain request at effort `high` gave 28 of 28 against the prompt's 26 of 28, at about 1.3 times the tokens.
 5. **"Original" here never meant new to the world.** No reply went above a best known value on any model. On the Claude models fewer than half of the original replies reached one. The measure is relative to the model's own plain replies.
 6. **Packaged as a skill, the prompts cost more and behaved less reliably than the text they came from.** The smaller model skipped the step that matters unless told which level to run, and no level beat a plain request at maximum effort.
 
 ![Share of original replies against output tokens](figures/fig-07-tokens-vs-original.png)
 
-*Figure 1. The third study on new kinds of task. On Sonnet the prompt mechanisms sit on the line that more thinking draws. On Opus the nearest plain comparison at equal tokens is the better of two replies at effort `high`, read from the records after the fact.*
+*Figure 1. The third study on new kinds of task. On Sonnet the prompt mechanisms sit on the line that more thinking draws. On Opus the nearest plain comparison at equal tokens is the better of two replies at effort `high`, read from the records after the fact. The same chart for the OpenAI model is Figure 10.*
 
 ## Contents
 
@@ -118,9 +118,9 @@ The one line:
 
 ### 2.6 The order of the work
 
-![Three studies and a skill, in order](figures/fig-01-study-map.png)
+![Three studies, a skill and a replication, in order](figures/fig-01-study-map.png)
 
-*Figure 3. Each study was run because of what the one before it could not answer.*
+*Figure 3. Each study was run because of what the one before it could not answer. The replication repeats the third study on an OpenAI model.*
 
 ## 3. Results
 
@@ -233,9 +233,9 @@ This is the result that decided the project. A mechanism makes the model write m
 
 ![What the original replies are](figures/fig-08-what-original-means.png)
 
-*Figure 8. Read from the third study's records after the fact.*
+*Figure 8. Read after the fact from the records of the third study and of its replication on gpt-6.2-astra (section 3.9).*
 
-- **No reply went above a best known value.** Fewer than half of the original replies reach the best known value (on Sonnet 25 of the 62 from the three non-plain arms, on Opus 8 of 22). The rest improve on the plain replies without reaching it.
+- **No reply went above a best known value.** On the Claude models fewer than half of the original replies reach the best known value (on Sonnet 25 of the 62 from the three non-plain arms, on Opus 8 of 22). The rest improve on the plain replies without reaching it. On the OpenAI model more of them reach it (18 of the 26 from beat the drafts, 20 of the 28 at effort `high`), and none goes above it.
 - **Many original replies are the same answer.** On Sonnet's addition-chain task all 14 original replies give the same three values.
 - **Some answers repeat a shown draft.** With beat the drafts on Sonnet, 31 of 84 case answers equal a shown draft's value. Plain replies that never saw the drafts match them more often still, because plain replies are much alike, so equal values are not proof of copying.
 - **Whether the model recalled these values or worked them out is not separated.**
@@ -293,7 +293,7 @@ Everything above was run on Claude. To see if the third study's result belongs t
 - **Thinking longer did as well, at about 1.3 times the tokens.** The follow-up was chosen after the batch was scored, to give a plain arm that spends at least as much as the prompt. Effort `high` gave 28 of 28 at 11,900 tokens, against 26 of 28 at 9,200. Beat the drafts minus effort `high`: -0.07, p = 0.50, interval -0.25 to 0.00. The two are not shown to differ. On the graded measure effort `high` closed 0.76 of the gap against 0.51.
 - **Against more samples.** Read from the records after the fact, the best of three replies at effort `medium` (10,400 tokens) was original in 20 of 28 triples, against 26 of 28 for beat the drafts (p = 0.31). The triples share replies.
 - **The prompt drew more thinking at the same setting.** A beat the drafts call at effort `low` wrote 5,400 tokens of its own, 5,100 of them reasoning. A plain call at effort `low` wrote 1,300, with 980 of reasoning.
-- **No reply went above a best known value.** 18 of the 26 original replies from beat the drafts reach it, a larger share than on Claude.
+- **No reply went above a best known value.** 18 of the 26 original replies from beat the drafts reach it, a larger share than on Claude (Figure 8, bottom panel).
 - **Wrong answers were rare:** 3 of 168 case answers in the plain arm, 1 of 84 with beat the drafts, 1 of 84 at effort `xhigh`, none in the other two arms.
 
 What limits this part:

@@ -16,7 +16,7 @@ blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; 
 </head>
 <body>
 <h1>What I learned researching originality in LLMs</h1>
-<p><em>About 4,000 model calls and sixty prompts. A different answer is easy to get. A better one mostly comes down to how long the model thinks.</em></p>
+<p><em>About 4,000 model calls, sixty prompts and two model families. A different answer is easy to get. A better one mostly comes down to how long the model thinks.</em></p>
 <p>Ask a strong model for a cafe name, a strategy or a proof idea, and you get the answer everybody else gets. It is a good answer. It is also the same one.</p>
 <p>I wanted to know if a prompt can change that. Can you make Claude more original without making it wrong?</p>
 <p>I started with a practical goal: a skill anyone could install. Testing it properly turned into about a month of research. Three studies, about sixty prompts, about 4,000 model calls, and every answer checked by a program. At the end I repeated the last study on an OpenAI model.</p>
@@ -69,6 +69,7 @@ blockquote { border-left: 4px solid #2A9D8F; margin: 20px 0; padding: 2px 18px; 
 <p>The second lesson was about the word "original" itself. I looked at what the original answers were. Fewer than half of them reach the best value already published. The rest improve on the plain replies without getting there. <strong>No reply went above a best known value.</strong> The prompts made the model do its homework. They did not make it discover anything.</p>
 <p class="marker">[IMAGE 8 of 12: 08-fig-08-what-original-means.png]</p>
 <img src="../figures/fig-08-what-original-means.png" alt="What the original replies are">
+<p class="caption"><em>The bottom panel is the OpenAI model I come to below.</em></p>
 <h2>The last test: does it survive being packaged?</h2>
 <p>A prompt that works in a test harness may not work in real use. So I built the skill, with four levels, and tested it the way a person would use it: installed, inside Claude Code.</p>
 <p class="marker">[IMAGE 9 of 12: 09-fig-09-skill-installed.png]</p>

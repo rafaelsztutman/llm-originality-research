@@ -285,3 +285,13 @@ The skill's text was changed in seven places and run as installed in 54 calls (`
 - **With no level named, Opus fetches drafts and Sonnet does not.** A draft writer was started in 5 of 6 Opus calls and 0 of 5 Sonnet calls. So on Sonnet, name the level. Opus was original in 5 of 6 calls with no level named, at a median $1.49 a call.
 - **Fetching drafts did not by itself make Sonnet's replies original.** Level 3 on Sonnet: 4 of 8, all on one task.
 - **Not tested (four of the seven changes):** the effort advice, the rule that a level and raised effort are one or the other, a declined level 4 call, and the note that picking the best of several plain answers is no longer listed as useless. Bars were set by the person who made the changes, with 3 or 4 calls a cell, and no significance test was run.
+
+
+## Added on 21 December 2026: the third study repeated on an OpenAI model
+
+The third study was run again on OpenAI's gpt-6.2-astra through the Codex command line (`gpt-plan.md`; `research.md`, Part 5). Seven tasks, 168 scored calls, none failed or refused. Code `lab/gpt_study3.py`, a second scoring `lab/gpt_rescore.py`, its output `results/gpt-6.2-astra-rescore.txt`.
+
+- **Beat the drafts against a plain request:** 26 of 28 original replies against 5 of 56. The one planned test was confirmed (mean difference over tasks 0.84, p = 0.016).
+- **Against thinking longer:** a plain request at effort `high` gave 28 of 28 at about 1.3 times the tokens (11,900 against 9,200 a reply, drafts counted). The two are not shown to differ (-0.07, p = 0.50). This arm was chosen after the batch was scored. One effort level up from the default (`medium`) gave 10 of 28 at 3,500 tokens.
+- **For someone applying the mechanisms,** the reading is the same as on Claude: raise the effort first, and show drafts to beat when that is not possible.
+- **Not run there:** keep going, level 4, the one line and the installed skill. On gpt-6.3-astra nothing was run beyond a plain pilot, where plain replies already reached the best known value on 9 of 12 tasks.

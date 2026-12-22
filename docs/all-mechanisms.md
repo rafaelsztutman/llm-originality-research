@@ -157,6 +157,8 @@ No new mechanism was tried. The study retested the skill's levels 2, 3 and 4 aga
 
 **The skill's fourth text, run as installed (17 December 2026).** Not a new mechanism. 54 calls, $37.38, five bars fixed in advance (`skillfrozen-plan.md`). Four were met. Bar 2 was not: with no level named, a draft writer was started in 5 of 11 bound-task calls where the skill ran (Opus 5 of 6, Sonnet 0 of 5). Level 3 named: Sonnet fetched drafts in 8 of 8 calls but was original in 4 of 8 (all on one task), Opus original in 6 of 8. Level 4 on Opus: 7 of 8. Four of the seven changes were not tested: the effort advice, the one-or-the-other rule for a level and raised effort, the declined level 4 instruction, and the note that picking the best of several plain answers is no longer listed as useless.
 
+**The third study repeated on an OpenAI model (21 December 2026).** Not a new mechanism. On gpt-6.2-astra, seven tasks, beat the drafts (level 3's text used as a prompt, not the installed skill) gave 26 of 28 original replies against 5 of 56 for a plain request. That was the one planned test and it was confirmed (p = 0.016). A plain request at effort `high` gave 28 of 28 at about 1.3 times the tokens. That arm was chosen after the batch was scored, and the two are not shown to differ (p = 0.50). Levels 2 and 4 and the installed skill were not run there (`research.md`, Part 5).
+
 ## What the skill leaves out although it worked
 
 - **"As many objects as possible"** (beat the drafts, Opus): the typical answer reached 12 times as far on one task. It only makes sense where an answer is scored on many cases.

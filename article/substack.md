@@ -1,6 +1,6 @@
 # What I learned researching originality in LLMs
 
-*About 4,000 model calls and sixty prompts. A different answer is easy to get. A better one mostly comes down to how long the model thinks.*
+*About 4,000 model calls, sixty prompts and two model families. A different answer is easy to get. A better one mostly comes down to how long the model thinks.*
 
 Ask a strong model for a cafe name, a strategy or a proof idea, and you get the answer everybody else gets. It is a good answer. It is also the same one.
 
@@ -89,6 +89,8 @@ On Opus the picture is less clear, because the calls long enough to settle it we
 The second lesson was about the word "original" itself. I looked at what the original answers were. Fewer than half of them reach the best value already published. The rest improve on the plain replies without getting there. **No reply went above a best known value.** The prompts made the model do its homework. They did not make it discover anything.
 
 ![What the original replies are](../figures/fig-08-what-original-means.png)
+
+*The bottom panel is the OpenAI model I come to below.*
 
 ## The last test: does it survive being packaged?
 
